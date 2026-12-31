@@ -46,15 +46,15 @@
   // Demo records mirror the fields in the user's Anki card template.
   // They are illustrative examples, not imported from the shared deck file.
   const ankiDemoCards = {
-    en:{deck:'English · Common greeting',word:'Hello',translation:'مرحبًا',meaning:'A common greeting used when meeting someone.',meaningTranslation:'تحية شائعة عند مقابلة شخص.',example:'Hello, Ahmed!',exampleTranslation:'مرحبًا يا أحمد.'},
-    de:{deck:'Deutsch · Common greeting',word:'Hallo',translation:'مرحبًا',meaning:'A common greeting used when meeting someone.',meaningTranslation:'تحية شائعة عند مقابلة شخص.',example:'Hallo, Ahmed!',exampleTranslation:'مرحبًا يا أحمد.'},
-    fr:{deck:'Français · Common greeting',word:'Bonjour',translation:'مرحبًا / صباح الخير',meaning:'A common greeting used when meeting someone.',meaningTranslation:'تحية شائعة عند مقابلة شخص.',example:'Bonjour, Ahmed !',exampleTranslation:'مرحبًا يا أحمد.'},
-    it:{deck:'Italiano · Common greeting',word:'Ciao',translation:'مرحبًا (غير رسمي)',meaning:'A common informal greeting used when meeting someone.',meaningTranslation:'تحية شائعة غير رسمية عند مقابلة شخص.',example:'Ciao, Ahmed!',exampleTranslation:'مرحبًا يا أحمد.'},
-    zh:{deck:'中文 · Common greeting',word:'你好',pronunciation:'nǐ hǎo',translation:'مرحبًا',meaning:'A common greeting used when meeting someone.',meaningTranslation:'تحية شائعة عند مقابلة شخص.',example:'你好，艾哈迈德！',exampleTranslation:'مرحبًا يا أحمد.'},
-    ja:{deck:'日本語 · Common greeting',word:'こんにちは',pronunciation:'konnichiwa',translation:'مرحبًا',meaning:'A common greeting used when meeting someone.',meaningTranslation:'تحية شائعة عند مقابلة شخص.',example:'こんにちは、アハマドさん。',exampleTranslation:'مرحبًا يا أحمد.'},
-    he:{deck:'עברית · Common greeting',word:'שלום',pronunciation:'shalom',translation:'مرحبًا / سلام',meaning:'A common greeting used when meeting someone.',meaningTranslation:'تحية شائعة عند مقابلة شخص.',example:'שלום, אחמד!',exampleTranslation:'مرحبًا يا أحمد.'},
-    es:{deck:'Español · Common greeting',word:'Hola',translation:'مرحبًا',meaning:'A common greeting used when meeting someone.',meaningTranslation:'تحية شائعة عند مقابلة شخص.',example:'¡Hola, Ahmed!',exampleTranslation:'مرحبًا يا أحمد.'},
-    tr:{deck:'Türkçe · Common greeting',word:'Merhaba',translation:'مرحبًا',meaning:'A common greeting used when meeting someone.',meaningTranslation:'تحية شائعة عند مقابلة شخص.',example:'Merhaba, Ahmed!',exampleTranslation:'مرحبًا يا أحمد.'}
+    en:{deck:'English · British food',word:'Fish and chips',translation:'سمك وبطاطس مقلية',meaning:'A classic British meal of battered fish served with chips.',meaningTranslation:'وجبة بريطانية شهيرة من السمك المغطى بالعجين والمقلي مع البطاطس.',example:'Fish and chips is a British classic.',exampleTranslation:'السمك والبطاطس المقلية من أشهر الأكلات البريطانية.'},
+    de:{deck:'Deutsch · German food',word:'Bratwurst',translation:'نقانق ألمانية مشوية',meaning:'A popular German sausage, often grilled.',meaningTranslation:'نوع شهير من النقانق الألمانية، وغالبًا ما يُشوى.',example:'Bratwurst is popular in Germany.',exampleTranslation:'نقانق برات فورست مشهورة في ألمانيا.'},
+    fr:{deck:'Français · French food',word:'Croissant',translation:'كرواسون',meaning:'A buttery, crescent-shaped French pastry.',meaningTranslation:'معجنات فرنسية هلالية الشكل وغنية بالزبدة.',example:'I enjoy a croissant for breakfast.',exampleTranslation:'أستمتع بتناول الكرواسون في الإفطار.'},
+    it:{deck:'Italiano · Italian food',word:'Pizza',translation:'بيتزا',meaning:'A famous Italian dish made with a flat dough base and toppings.',meaningTranslation:'أكلة إيطالية شهيرة من عجين مسطح تعلوه إضافات متنوعة.',example:'Pizza is famous all over the world.',exampleTranslation:'البيتزا مشهورة في جميع أنحاء العالم.'},
+    zh:{deck:'中文 · Beijing food',word:'北京烤鸭',pronunciation:'Běijīng kǎoyā',translation:'بط بكين المشوي',meaning:'A famous roasted duck dish from Beijing.',meaningTranslation:'طبق بط مشوي شهير من مدينة بكين.',example:'北京烤鸭是北京的名菜。',exampleTranslation:'بط بكين المشوي من أشهر أطباق بكين.'},
+    ja:{deck:'日本語 · Japanese food',word:'寿司',pronunciation:'sushi',translation:'سوشي',meaning:'A well-known Japanese dish made with vinegared rice.',meaningTranslation:'أكلة يابانية شهيرة تُحضّر من الأرز المتبّل بالخل.',example:'寿司は日本の有名な料理です。',exampleTranslation:'السوشي أكلة يابانية مشهورة.'},
+    he:{deck:'עברית · Famous place',word:'ירושלים',pronunciation:'Yerushalayim',translation:'القدس',meaning:'A historic city sacred to Judaism, Christianity and Islam.',meaningTranslation:'مدينة تاريخية مقدسة لدى اليهودية والمسيحية والإسلام.',example:'ירושלים היא עיר עתיקה.',exampleTranslation:'القدس مدينة تاريخية قديمة.'},
+    es:{deck:'Español · Spanish food',word:'Paella',translation:'باييّا · طبق أرز إسباني',meaning:'A famous rice dish from Valencia, Spain.',meaningTranslation:'طبق أرز إسباني شهير من منطقة فالنسيا.',example:'La paella es un plato típico de Valencia.',exampleTranslation:'الباييّا طبق تقليدي مشهور في فالنسيا.'},
+    tr:{deck:'Türkçe · Turkish food',word:'Döner kebap',pronunciation:'döner kebap',translation:'دونر كباب',meaning:'A popular Turkish dish of seasoned meat cooked on a vertical rotisserie.',meaningTranslation:'طبق تركي شهير من اللحم المتبّل والمطهو على سيخ دوّار.',example:'Döner kebap Türkiye’de çok sevilir.',exampleTranslation:'الدونر كباب محبوب جدًا في تركيا.'}
   };
 
   const ankiFront = document.querySelector('#ankiFront');
@@ -168,6 +168,7 @@
       ankiMeaningTranslation.hidden = true;
     }
     if (ankiExample) ankiExample.replaceChildren(highlightTargetWord(card.example, card.word));
+    if (ankiExample) ankiExample.dir = /[\\u0590-\\u05FF]/.test(card.example) ? 'rtl' : 'ltr';
     if (ankiExampleTranslation) {
       ankiExampleTranslation.textContent = card.exampleTranslation;
       ankiExampleTranslation.hidden = true;
