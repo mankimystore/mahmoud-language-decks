@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mankimystore.github.io/mahmoud-language-decks/sitemap.xml
