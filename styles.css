@@ -307,3 +307,18 @@ html.motion-ready .reveal-on-scroll.is-visible{opacity:1;transform:translate3d(0
 .anki-pronunciation{margin-top:7px;color:#8b949e;font:12px 'DM Sans',sans-serif;direction:ltr}
 .anki-phone-shell .inputCard input{direction:ltr}
 @media(max-width:420px){.anki-language-picker{padding:8px 10px}.anki-language-picker select{flex:1}}
+
+
+/* Three cards per language: optional front test and visible image on the back */
+.anki-front-options{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}
+.anki-front-options button,.anki-skip-from-test{min-height:42px;padding:9px 12px;border:1px solid #30363d;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.anki-optional-test{background:#25202a;color:#ff9be4;border-color:#704867!important}
+.anki-optional-test:hover{background:#352337;border-color:#ff80dd!important}
+.anki-reveal-skip{background:#21262d;color:#c9d1d9}
+.anki-reveal-skip:hover,.anki-skip-from-test:hover{border-color:#58a6ff;background:#1b2b3b}
+.anki-skip-from-test{display:block;width:min(95%,470px);margin:8px auto 0;background:#21262d;color:#c9d1d9}
+.anki-image-credit{display:inline-block;margin-top:8px;color:#8b949e;font-size:10px;text-decoration:underline;text-underline-offset:3px}
+.anki-phone-shell .imageBox{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.anki-phone-shell .anki-demo-image{display:block;width:100%;max-width:520px;height:clamp(170px,35vw,310px);min-height:0;object-fit:cover;border-radius:12px;background:#21262d;color:transparent}
+.anki-phone-shell .anki-demo-image:not([src]),.anki-phone-shell .anki-demo-image[src=""]{display:none}
+@media(max-width:420px){.anki-front-options{grid-template-columns:1fr}.anki-front-options button{min-height:40px}.anki-phone-shell .anki-demo-image{height:205px}}
