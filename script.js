@@ -25,6 +25,23 @@
     try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
   });
 
+  // Reveal content as it enters the viewport; keep all content visible if unsupported.
+  const motionTargets = document.querySelectorAll(
+    '.section-head, .deck-card, .method > *, .about > *, .custom > *, .guide-card, .quiz-card, .cta > *'
+  );
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    root.classList.add('motion-ready');
+    motionTargets.forEach((element) => element.classList.add('reveal-on-scroll'));
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+    motionTargets.forEach((element) => revealObserver.observe(element));
+  }
+
   const demoFlip = document.querySelector('#demoFlip');
   const flipHint = document.querySelector('#flipHint');
   demoFlip?.addEventListener('click', () => {
