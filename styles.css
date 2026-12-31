@@ -85,3 +85,15 @@ html[data-theme="dark"] .front hr{border-color:#414650}
 html[data-theme="dark"] .back{background:#f4c928;color:#17191d}
 @media(max-width:900px){.header-actions{gap:7px}.theme-toggle{padding:7px 9px}}
 @media(max-width:680px){.header-actions{margin-right:auto}.theme-label{display:none}.theme-toggle{width:36px;height:36px;justify-content:center;padding:0}.theme-icon{font-size:18px}}
+
+
+/* Theme control: tactile sliding switch */
+.theme-toggle{display:inline-flex;align-items:center;gap:9px;padding:7px 11px;border:1px solid #ffffff35;border-radius:999px;background:#ffffff0b;color:#f1f1ef;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s}
+.theme-toggle:hover{background:#ffffff16;border-color:#f4c928}
+.switch-track{position:relative;display:block;width:43px;height:24px;flex:0 0 43px;border-radius:999px;background:#626873;border:1px solid #858a94;transition:background .22s,border-color .22s}
+.switch-knob{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0005;transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.theme-toggle[aria-checked="true"] .switch-track{background:#f4c928;border-color:#f4c928}
+.theme-toggle[aria-checked="true"] .switch-knob{transform:translateX(19px);background:#17191d}
+.theme-toggle:focus-visible{outline:3px solid #477bd1;outline-offset:4px}
+.theme-label{font:700 10px 'DM Sans',sans-serif;direction:ltr}
+@media(max-width:680px){.theme-toggle{width:auto;height:36px;padding:5px 8px;gap:0}.theme-label{display:none}.switch-track{transform:scale(.92)}}
