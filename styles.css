@@ -97,3 +97,7 @@ html[data-theme="dark"] .back{background:#f4c928;color:#17191d}
 .theme-toggle:focus-visible{outline:3px solid #477bd1;outline-offset:4px}
 .theme-label{font:700 10px 'DM Sans',sans-serif;direction:ltr}
 @media(max-width:680px){.theme-toggle{width:auto;height:36px;padding:5px 8px;gap:0}.theme-label{display:none}.switch-track{transform:scale(.92)}}
+
+
+/* Render country flags as image assets so every operating system shows the flags, not GB/DE letter fallbacks. */
+.lang .flag-emoji{display:block;width:34px;height:26px;object-fit:contain;border:0;box-shadow:none}
