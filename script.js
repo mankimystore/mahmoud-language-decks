@@ -33,3 +33,31 @@ sampleModal?.addEventListener('click', (event) => { if (event.target === sampleM
 document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && sampleModal && !sampleModal.hidden) sampleModal.hidden = true; });
 
  
+
+
+// Reliable theme switch: this code lives in the same external file as the working page scripts.
+(() => {
+  const button = document.getElementById('themeToggle');
+  if (!button || button.dataset.switchReady === 'true') return;
+  button.dataset.switchReady = 'true';
+  const root = document.documentElement;
+  const label = button.querySelector('.theme-label');
+  const meta = document.querySelector('meta[name="theme-color"]');
+
+  const setTheme = (isDark) => {
+    root.dataset.theme = isDark ? 'dark' : 'light';
+    button.setAttribute('aria-checked', isDark ? 'true' : 'false');
+    if (label) label.textContent = isDark ? 'Light mode' : 'Dark mode';
+    if (meta) meta.content = isDark ? '#17191e' : '#101b2d';
+  };
+
+  let dark = false;
+  try { dark = localStorage.getItem('mahmoud-decks-theme') === 'dark'; } catch (error) {}
+  setTheme(dark);
+
+  button.addEventListener('click', () => {
+    dark = root.dataset.theme !== 'dark';
+    setTheme(dark);
+    try { localStorage.setItem('mahmoud-decks-theme', dark ? 'dark' : 'light'); } catch (error) {}
+  });
+})();
