@@ -189,3 +189,131 @@ html.motion-ready .reveal-on-scroll.is-visible{opacity:1;transform:translate3d(0
 @keyframes ambient-pulse{0%,100%{opacity:.65;box-shadow:0 0 30px 8px #f4c92824}50%{opacity:1;box-shadow:0 0 38px 12px #f4c92842}}
 @media(max-width:760px){html.motion-ready .reveal-on-scroll{transform:translate3d(0,14px,0)}.hero .front,.hero .back{animation:none}.deck-card:hover{transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){html.motion-ready .reveal-on-scroll{opacity:1;transform:none;transition:none} .hero .visual,.hero .front,.hero .back,.hero:after{animation:none!important}.deck-card{will-change:auto}}
+
+
+/* Pronunciation and meaning preview */
+.pronunciation-layout{display:grid;grid-template-columns:1.35fr .65fr;gap:18px;margin-top:28px}
+.pronunciation-card,.pronunciation-note{padding:26px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.pronunciation-controls{display:flex;align-items:center;gap:12px}
+.pronunciation-controls label,.sim-deck-row label{font-size:11px;font-weight:700;color:var(--muted)}
+.pronunciation-controls select,.sim-deck-row select{min-width:0;flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface-soft);color:var(--text);font:inherit;font-size:12px}
+.pronunciation-word{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;margin:17px 0;padding:20px;background:var(--surface-soft);border:1px solid var(--line);border-radius:14px}
+.word-label,.pronunciation-example>small{font:800 9px 'DM Sans';letter-spacing:1.5px;color:var(--blue)}
+.pronunciation-word strong{font:800 clamp(30px,5vw,45px) 'DM Sans';line-height:1.2}
+.word-translation{font-size:15px;color:var(--muted)}
+.pronunciation-example{padding:4px 3px}
+.pronunciation-example p{margin:7px 0;font-size:13px}
+.pronunciation-example p+p{color:var(--muted);font-size:12px}
+.pronunciation-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+.pronunciation-actions .secondary{border-color:var(--line);color:var(--text)}
+.pronunciation-status{min-height:20px;margin:12px 0 0;color:var(--muted);font-size:10px;line-height:1.8}
+.pronunciation-note{display:flex;flex-direction:column;justify-content:center;background:var(--surface-soft)}
+.note-icon{width:43px;height:43px;border-radius:13px;background:var(--accent);color:#191a1e;display:grid;place-items:center;font-size:23px}
+.pronunciation-note h3{font-size:19px;margin:14px 0 5px}
+.pronunciation-note p{color:var(--muted);font-size:12px;line-height:2}
+.note-divider{height:1px;background:var(--line);margin:9px 0}
+.pronunciation-note>b{font-size:12px}
+.pronunciation-note a{color:var(--blue);font-size:11px;font-weight:700;margin-top:8px}
+
+/* AnkiDroid browser simulator */
+.simulator-wrap{max-width:760px;margin:28px auto 0;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.simulator-topline{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;color:var(--text);margin-bottom:14px}
+.sim-live-dot{width:8px;height:8px;background:#27b36a;border-radius:50%;box-shadow:0 0 0 4px #27b36a1c}
+.sim-device-label{margin-right:auto;color:var(--muted);font-size:10px;font-weight:500}
+.sim-device{max-width:540px;margin:0 auto;border:1px solid #303943;border-radius:22px;overflow:hidden;background:#f5f7fb;color:#17202a;box-shadow:0 18px 48px #0002;direction:ltr}
+.sim-statusbar{height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 17px;background:#18232e;color:#fff;font:600 10px 'DM Sans'}
+.sim-appbar{display:flex;align-items:center;gap:13px;padding:13px 17px;background:#263b50;color:#fff}
+.sim-appbar>div{display:flex;flex-direction:column;gap:1px;flex:1}
+.sim-appbar strong{font:700 15px 'DM Sans'}
+.sim-appbar small{font:10px 'DM Sans';color:#cfdae4}
+.sim-menu,.sim-sync{font-size:19px;color:#e4edf6}
+.sim-content{padding:15px 17px 19px;direction:rtl}
+.sim-deck-row{display:flex;align-items:center;gap:8px}
+.sim-deck-row label{color:#526171;white-space:nowrap}
+.sim-deck-row select{background:#fff;border-color:#d9e0e8;color:#1b2a38;font-size:11px}
+.sim-reset{width:37px;height:37px;border:1px solid #d9e0e8;background:#fff;color:#34495e;border-radius:9px;font-size:20px;cursor:pointer}
+.sim-overview{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0 10px}
+.sim-overview>div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 5px;background:#fff;border:1px solid #e3e8ee;border-radius:10px}
+.sim-overview small{font-size:10px;color:#657385}
+.sim-overview strong{font:800 17px 'DM Sans';color:#294d6c}
+.sim-progress-track{height:7px;background:#dfe5eb;border-radius:99px;overflow:hidden}
+.sim-progress-track span{display:block;width:0;height:100%;background:#477bd1;transition:width .3s}
+.sim-progress-caption{display:flex;justify-content:space-between;margin:6px 1px 12px;font-size:9px;color:#687889}
+.sim-study-area{padding:11px;border-radius:14px;background:#eaf0f6}
+.sim-card{width:100%;height:238px;padding:0;border:0;background:transparent;perspective:1000px;cursor:pointer}
+.sim-card-inner{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.sim-card.is-flipped .sim-card-inner{transform:rotateY(180deg)}
+.sim-card-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:19px;background:#fff;border:1px solid #dce3eb;border-radius:13px;box-shadow:0 4px 12px #1c33440c;backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:center}
+.sim-card-face>small{font:800 9px 'DM Sans';letter-spacing:1.2px;color:#6b8298}
+.sim-card-face>strong{font-size:clamp(28px,5vw,39px);font-weight:800;color:#1e2c39}
+.sim-card-face>span:last-child{font-size:11px;color:#718091}
+.sim-card-back{transform:rotateY(180deg);background:#fffefa}
+.sim-card-back>strong{color:#244f7a}
+.sim-card-back .sim-card-example{font:500 13px 'DM Sans';color:#31475c}
+.sim-card-back .sim-card-example-ar{font-size:12px;color:#68788a}
+.sim-show-answer{display:block;width:100%;margin-top:10px;padding:12px;border:0;border-radius:9px;background:#477bd1;color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.sim-ratings{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+.sim-ratings[hidden],.sim-finished[hidden]{display:none}
+.sim-ratings button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border:1px solid #dce3eb;border-radius:9px;background:#fff;color:#23364a;cursor:pointer;transition:transform .18s,border-color .18s}
+.sim-ratings button:hover{transform:translateY(-2px);border-color:#477bd1}
+.sim-ratings button b{font-size:11px}
+.sim-ratings button small{font-size:9px;color:#778594}
+.sim-ratings button[data-rating="again"]{border-bottom:3px solid #d86c61}
+.sim-ratings button[data-rating="hard"]{border-bottom:3px solid #e4a24b}
+.sim-ratings button[data-rating="good"]{border-bottom:3px solid #4b9b83}
+.sim-ratings button[data-rating="easy"]{border-bottom:3px solid #477bd1}
+.sim-finished{text-align:center;padding:26px 10px 18px;color:#23364a}
+.sim-finished strong{font-size:19px}
+.sim-finished p{font-size:11px;color:#6d7b89}
+.sim-finished .btn{margin-top:8px}
+.sim-bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);padding:9px 5px;background:#fff;border-top:1px solid #e0e6ed}
+.sim-bottom-nav span{display:flex;flex-direction:column;align-items:center;gap:3px;color:#8090a0;font-size:16px}
+.sim-bottom-nav span.active{color:#477bd1}
+.sim-bottom-nav small{font-size:9px}
+.sim-disclaimer{max-width:540px;margin:14px auto 0;color:var(--muted);font-size:10px;line-height:1.9}
+.sim-disclaimer strong{color:var(--text)}
+
+/* Installation guides for Android, iOS and desktop */
+.device-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 13px}
+.device-tab{padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font:700 11px 'DM Sans';cursor:pointer;transition:.2s}
+.device-tab:hover{border-color:var(--blue);color:var(--blue)}
+.device-tab.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+.device-panel{padding:27px;background:var(--surface);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
+.device-panel[hidden]{display:none}
+.device-panel-heading{display:flex;align-items:center;gap:15px;margin-bottom:14px}
+.device-icon{width:49px;height:49px;display:grid;place-items:center;border-radius:14px;background:var(--surface-soft);font-size:24px}
+.device-panel h3{font-size:19px;margin:0}
+.device-panel-heading p{font-size:11px;color:var(--muted);margin:3px 0 0}
+.device-panel ol{padding-right:23px;margin:16px 0;color:var(--muted);font-size:12px;line-height:2.1}
+.device-panel li{padding-right:3px;margin:0 0 7px}
+.device-panel li b{color:var(--text)}
+.device-actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:17px}
+.device-doc-link{color:var(--blue);font-size:11px;font-weight:700}
+.device-note{padding:12px 15px;border-radius:10px;background:var(--surface-soft);color:var(--muted);font-size:10px;line-height:1.9;margin:15px 0 0}
+.device-note a{color:var(--blue);font-weight:700}
+@media(max-width:760px){
+ .pronunciation-layout{grid-template-columns:1fr}
+ .pronunciation-card,.pronunciation-note{padding:19px}
+ .pronunciation-note{display:block}
+ .simulator-wrap{padding:11px}
+ .sim-device{border-radius:17px}
+ .sim-content{padding:12px 10px 14px}
+ .sim-card{height:215px}
+ .device-panel{padding:19px}
+ .device-tabs{gap:6px}
+ .device-tab{padding:9px 12px;font-size:10px}
+ .device-panel h3{font-size:16px}
+ .simulator-topline{font-size:10px}
+ .sim-device-label{font-size:9px}
+}
+@media(max-width:420px){
+ .pronunciation-controls{align-items:stretch;flex-direction:column;gap:6px}
+ .pronunciation-actions .btn{flex:1;font-size:10px;padding:11px}
+ .sim-ratings{gap:5px}
+ .sim-ratings button{padding:9px 2px}
+ .sim-ratings button b{font-size:10px}
+ .sim-ratings button small{font-size:8px}
+ .sim-card{height:195px}
+ .sim-device-label{display:none}
+ .device-actions{gap:10px}
+}
