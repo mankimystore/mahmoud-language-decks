@@ -170,3 +170,22 @@ footer a{color:var(--accent);font-weight:700}
 .quiz-result{min-height:24px}
 .quiz-link[hidden]{display:none}
 @media(max-width:760px){.beginner-grid,.quiz-card{grid-template-columns:1fr}.guide-card,.quiz-card{padding:19px}.flip-card{height:190px}.beginner .section-head{display:block}}
+
+
+/* Smooth browsing motion: reveal, subtle depth and ambient hero movement */
+html.motion-ready .reveal-on-scroll{opacity:0;transform:translate3d(0,22px,0);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+html.motion-ready .reveal-on-scroll.is-visible{opacity:1;transform:translate3d(0,0,0)}
+.hero .visual{animation:visual-arrive .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .front{animation:card-drift 6s ease-in-out 1s infinite}
+.hero .back{animation:card-drift-back 7s ease-in-out 1.2s infinite}
+.hero:after{animation:ambient-pulse 4s ease-in-out infinite}
+.deck-card{transform:translateZ(0);will-change:transform}
+.deck-card:hover{transform:translateY(-6px) scale(1.012)}
+.btn,.filter,.sample-trigger,.all-link,.theme-toggle{will-change:transform}
+.btn:active,.filter:active,.sample-trigger:active,.all-link:active{transform:translateY(1px) scale(.98)}
+@keyframes visual-arrive{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes card-drift{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes card-drift-back{0%,100%{translate:0 0}50%{translate:0 8px}}
+@keyframes ambient-pulse{0%,100%{opacity:.65;box-shadow:0 0 30px 8px #f4c92824}50%{opacity:1;box-shadow:0 0 38px 12px #f4c92842}}
+@media(max-width:760px){html.motion-ready .reveal-on-scroll{transform:translate3d(0,14px,0)}.hero .front,.hero .back{animation:none}.deck-card:hover{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){html.motion-ready .reveal-on-scroll{opacity:1;transform:none;transition:none} .hero .visual,.hero .front,.hero .back,.hero:after{animation:none!important}.deck-card{will-change:auto}}
