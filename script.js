@@ -218,9 +218,17 @@
     }
     if (ankiImageSection && ankiImage) {
       ankiImageSection.hidden = !card.image;
-      ankiImage.style.backgroundImage = "url('" + card.image + "')";
-      ankiImage.style.backgroundPosition = card.imagePosition || '50% 50%';
-      ankiImage.setAttribute('aria-label',card.imageAlt || 'صورة توضيحية');
+      ankiImage.classList.remove('is-fallback');
+      ankiImage.onerror = () => {
+        if (ankiImage.dataset.fallbackUsed === 'yes') return;
+        ankiImage.dataset.fallbackUsed = 'yes';
+        ankiImage.classList.add('is-fallback');
+        ankiImage.src = './assets/cards/fallback.svg';
+      };
+      ankiImage.onload = () => { ankiImage.dataset.fallbackUsed = ''; };
+      ankiImage.src = card.image;
+      ankiImage.alt = card.imageAlt || card.word;
+      ankiImage.style.transform = 'translateX(-' + ((card.panelIndex / 27) * 100) + '%)';
     }
     document.querySelector('#meaningToggle')?.setAttribute('aria-expanded','false');
     document.querySelector('#exampleToggle')?.setAttribute('aria-expanded','false');
@@ -287,14 +295,14 @@
 
   const restartAnkiDemo = () => {
     const language = ankiDemoCards[ankiLanguageSelect?.value] ? ankiLanguageSelect.value : 'en';
-    const gridPositions = {en:'0% 0%',de:'50% 0%',fr:'100% 0%',it:'0% 50%',zh:'50% 50%',ja:'100% 50%',he:'0% 100%',es:'50% 100%',tr:'100% 100%'};
+    const languageOrder = {en:0,de:1,fr:2,it:3,zh:4,ja:5,he:6,es:7,tr:8};
     ankiQueue = ankiDemoCards[language].cards.map((card,index) => ({
       ...card,
       index,
-      image:'./assets/cards/country-grid.webp',
-      imagePosition:gridPositions[language] || '50% 50%',
+      image:'./assets/cards/country-panels.svg',
+      panelIndex:languageOrder[language] * 3 + index,
       imageSource:'',
-      imageAlt:'صورة تمثيلية مرتبطة بهذه اللغة'
+      imageAlt:card.word
     }));
     ankiPosition = 0;
     ankiCompleted = 0;
