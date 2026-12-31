@@ -50,9 +50,9 @@
     de:{deck:'Deutsch · Common greeting',word:'Hallo',translation:'مرحبًا',meaning:'A common greeting used when meeting someone.',meaningTranslation:'تحية شائعة عند مقابلة شخص.',example:'Hallo, Ahmed!',exampleTranslation:'مرحبًا يا أحمد.'},
     fr:{deck:'Français · Common greeting',word:'Bonjour',translation:'مرحبًا / صباح الخير',meaning:'A common greeting used when meeting someone.',meaningTranslation:'تحية شائعة عند مقابلة شخص.',example:'Bonjour, Ahmed !',exampleTranslation:'مرحبًا يا أحمد.'},
     it:{deck:'Italiano · Common greeting',word:'Ciao',translation:'مرحبًا (غير رسمي)',meaning:'A common informal greeting used when meeting someone.',meaningTranslation:'تحية شائعة غير رسمية عند مقابلة شخص.',example:'Ciao, Ahmed!',exampleTranslation:'مرحبًا يا أحمد.'},
-    zh:{deck:'中文 · Common greeting',word:'你好',translation:'مرحبًا',meaning:'A common greeting used when meeting someone.',meaningTranslation:'تحية شائعة عند مقابلة شخص.',example:'你好，艾哈迈德！',exampleTranslation:'مرحبًا يا أحمد.'},
-    ja:{deck:'日本語 · Common greeting',word:'こんにちは',translation:'مرحبًا',meaning:'A common greeting used when meeting someone.',meaningTranslation:'تحية شائعة عند مقابلة شخص.',example:'こんにちは、アハマドさん。',exampleTranslation:'مرحبًا يا أحمد.'},
-    he:{deck:'עברית · Common greeting',word:'שלום',translation:'مرحبًا / سلام',meaning:'A common greeting used when meeting someone.',meaningTranslation:'تحية شائعة عند مقابلة شخص.',example:'שלום, אחמד!',exampleTranslation:'مرحبًا يا أحمد.'},
+    zh:{deck:'中文 · Common greeting',word:'你好',pronunciation:'nǐ hǎo',translation:'مرحبًا',meaning:'A common greeting used when meeting someone.',meaningTranslation:'تحية شائعة عند مقابلة شخص.',example:'你好，艾哈迈德！',exampleTranslation:'مرحبًا يا أحمد.'},
+    ja:{deck:'日本語 · Common greeting',word:'こんにちは',pronunciation:'konnichiwa',translation:'مرحبًا',meaning:'A common greeting used when meeting someone.',meaningTranslation:'تحية شائعة عند مقابلة شخص.',example:'こんにちは、アハマドさん。',exampleTranslation:'مرحبًا يا أحمد.'},
+    he:{deck:'עברית · Common greeting',word:'שלום',pronunciation:'shalom',translation:'مرحبًا / سلام',meaning:'A common greeting used when meeting someone.',meaningTranslation:'تحية شائعة عند مقابلة شخص.',example:'שלום, אחמד!',exampleTranslation:'مرحبًا يا أحمد.'},
     es:{deck:'Español · Common greeting',word:'Hola',translation:'مرحبًا',meaning:'A common greeting used when meeting someone.',meaningTranslation:'تحية شائعة عند مقابلة شخص.',example:'¡Hola, Ahmed!',exampleTranslation:'مرحبًا يا أحمد.'},
     tr:{deck:'Türkçe · Common greeting',word:'Merhaba',translation:'مرحبًا',meaning:'A common greeting used when meeting someone.',meaningTranslation:'تحية شائعة عند مقابلة شخص.',example:'Merhaba, Ahmed!',exampleTranslation:'مرحبًا يا أحمد.'}
   };
@@ -63,6 +63,7 @@
   const ankiResult = document.querySelector('#result');
   const ankiSubmit = document.querySelector('#ankiSubmit');
   const ankiFrontWord = document.querySelector('#ankiFrontWord');
+  const ankiPronunciation = document.querySelector('#ankiPronunciation');
   const ankiBackWord = document.querySelector('#ankiBackWord');
   const ankiTranslation = document.querySelector('#ankiTranslation');
   const ankiMeaning = document.querySelector('#meaningText');
@@ -159,6 +160,7 @@
     if (ankiBack) ankiBack.hidden = false;
     if (ankiFrontWord) ankiFrontWord.textContent = card.word;
     if (ankiBackWord) ankiBackWord.textContent = card.word;
+    if (ankiPronunciation) { ankiPronunciation.textContent = card.pronunciation || ''; ankiPronunciation.hidden = !card.pronunciation; }
     if (ankiTranslation) ankiTranslation.textContent = card.translation;
     if (ankiMeaning) ankiMeaning.textContent = card.meaning;
     if (ankiMeaningTranslation) {
