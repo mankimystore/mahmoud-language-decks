@@ -45,35 +45,17 @@
 
   // Demo records mirror the fields in the user's Anki card template.
   // They are illustrative examples, not imported from the shared deck file.
-  const ankiDemoCards = [
-    {
-      word:'curiosity',
-      translation:'الفضول · حب الاستطلاع',
-      meaning:'a strong desire to know or learn something',
-      meaningTranslation:'رغبة قوية في معرفة شيء أو تعلّمه.',
-      example:'The child looked at the stars with curiosity.',
-      exampleTranslation:'نظر الطفل إلى النجوم بفضول.',
-      image:'🔭'
-    },
-    {
-      word:'discover',
-      translation:'يكتشف',
-      meaning:'to find or learn something for the first time',
-      meaningTranslation:'أن تعثر على شيء أو تتعلمه للمرة الأولى.',
-      example:'Scientists hope to discover a new planet.',
-      exampleTranslation:'يأمل العلماء اكتشاف كوكب جديد.',
-      image:'🪐'
-    },
-    {
-      word:'ancient',
-      translation:'قديم · عتيق',
-      meaning:'belonging to a time long ago',
-      meaningTranslation:'ينتمي إلى زمن بعيد في الماضي.',
-      example:'We visited an ancient city during our trip.',
-      exampleTranslation:'زرنا مدينة أثرية قديمة خلال رحلتنا.',
-      image:'🏛️'
-    }
-  ];
+  const ankiDemoCards = {
+    en:{deck:'English · Common greeting',word:'Hello',translation:'مرحبًا',meaning:'A common greeting used when meeting someone.',meaningTranslation:'تحية شائعة عند مقابلة شخص.',example:'Hello, Ahmed!',exampleTranslation:'مرحبًا يا أحمد.'},
+    de:{deck:'Deutsch · Common greeting',word:'Hallo',translation:'مرحبًا',meaning:'A common greeting used when meeting someone.',meaningTranslation:'تحية شائعة عند مقابلة شخص.',example:'Hallo, Ahmed!',exampleTranslation:'مرحبًا يا أحمد.'},
+    fr:{deck:'Français · Common greeting',word:'Bonjour',translation:'مرحبًا / صباح الخير',meaning:'A common greeting used when meeting someone.',meaningTranslation:'تحية شائعة عند مقابلة شخص.',example:'Bonjour, Ahmed !',exampleTranslation:'مرحبًا يا أحمد.'},
+    it:{deck:'Italiano · Common greeting',word:'Ciao',translation:'مرحبًا (غير رسمي)',meaning:'A common informal greeting used when meeting someone.',meaningTranslation:'تحية شائعة غير رسمية عند مقابلة شخص.',example:'Ciao, Ahmed!',exampleTranslation:'مرحبًا يا أحمد.'},
+    zh:{deck:'中文 · Common greeting',word:'你好',translation:'مرحبًا',meaning:'A common greeting used when meeting someone.',meaningTranslation:'تحية شائعة عند مقابلة شخص.',example:'你好，艾哈迈德！',exampleTranslation:'مرحبًا يا أحمد.'},
+    ja:{deck:'日本語 · Common greeting',word:'こんにちは',translation:'مرحبًا',meaning:'A common greeting used when meeting someone.',meaningTranslation:'تحية شائعة عند مقابلة شخص.',example:'こんにちは、アハマドさん。',exampleTranslation:'مرحبًا يا أحمد.'},
+    he:{deck:'עברית · Common greeting',word:'שלום',translation:'مرحبًا / سلام',meaning:'A common greeting used when meeting someone.',meaningTranslation:'تحية شائعة عند مقابلة شخص.',example:'שלום, אחמד!',exampleTranslation:'مرحبًا يا أحمد.'},
+    es:{deck:'Español · Common greeting',word:'Hola',translation:'مرحبًا',meaning:'A common greeting used when meeting someone.',meaningTranslation:'تحية شائعة عند مقابلة شخص.',example:'¡Hola, Ahmed!',exampleTranslation:'مرحبًا يا أحمد.'},
+    tr:{deck:'Türkçe · Common greeting',word:'Merhaba',translation:'مرحبًا',meaning:'A common greeting used when meeting someone.',meaningTranslation:'تحية شائعة عند مقابلة شخص.',example:'Merhaba, Ahmed!',exampleTranslation:'مرحبًا يا أحمد.'}
+  };
 
   const ankiFront = document.querySelector('#ankiFront');
   const ankiBack = document.querySelector('#ankiBack');
@@ -96,6 +78,8 @@
   let ankiQueue = [];
   let ankiPosition = 0;
   let ankiSubmitted = false;
+  const ankiLanguageSelect = document.querySelector('#ankiLanguageSelect');
+  const ankiDeckLabel = document.querySelector('#ankiDeckLabel');
 
   const appendCompareSpan = (parent, className, value) => {
     const span = document.createElement('span');
@@ -248,13 +232,15 @@
     if (ankiFinished) ankiFinished.hidden = true;
     if (ankiFrontWord) ankiFrontWord.textContent = card.word;
     if (ankiBackWord) ankiBackWord.textContent = card.word;
-    if (ankiCardCount) ankiCardCount.textContent = 'Card ' + (card.index + 1) + ' / 3';
+    if (ankiCardCount) ankiCardCount.textContent = 'Card 1 / 1';
     resetAnkiFront();
   };
 
   const restartAnkiDemo = () => {
-    ankiQueue = ankiDemoCards.map((card,index) => ({...card,index}));
+    const language = ankiDemoCards[ankiLanguageSelect?.value] ? ankiLanguageSelect.value : 'en';
+    ankiQueue = [{...ankiDemoCards[language],index:0}];
     ankiPosition = 0;
+    if (ankiDeckLabel) ankiDeckLabel.textContent = ankiDemoCards[language].deck;
     renderAnkiCard();
   };
 
@@ -291,6 +277,7 @@
     });
   });
   document.querySelector('#ankiRestart')?.addEventListener('click',restartAnkiDemo);
+  ankiLanguageSelect?.addEventListener('change',restartAnkiDemo);
   restartAnkiDemo();
 
   // Switch platform-specific installation instructions accessibly.
