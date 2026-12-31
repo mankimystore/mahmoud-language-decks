@@ -108,7 +108,7 @@
   const ankiExampleTranslation = document.querySelector('#exampleTranslation');
   const ankiImageSection = document.querySelector('#ankiImageSection');
   const ankiImage = document.querySelector('#ankiImage');
-  const ankiImageCredit = document.querySelector('#ankiImageCredit');
+
   const ankiOptionalTest = document.querySelector('#ankiOptionalTest');
   const ankiToggleTest = document.querySelector('#ankiToggleTest');
   const ankiCardCount = document.querySelector('#ankiCardCount');
@@ -218,19 +218,9 @@
     }
     if (ankiImageSection && ankiImage) {
       ankiImageSection.hidden = !card.image;
-      if (card.image) {
-        ankiImage.src = card.image;
-        ankiImage.alt = card.imageAlt || card.word;
-        ankiImage.hidden = false;
-        ankiImage.onerror = () => { ankiImage.hidden = true; ankiImage.alt = 'تعذّر تحميل الصورة'; };
-      } else {
-        ankiImage.removeAttribute('src');
-        ankiImage.hidden = true;
-      }
-      if (ankiImageCredit) {
-        ankiImageCredit.href = card.imageSource || card.image || '#';
-        ankiImageCredit.hidden = !card.imageSource;
-      }
+      ankiImage.style.backgroundImage = "url('" + card.image + "')";
+      ankiImage.style.backgroundPosition = card.imagePosition || '50% 50%';
+      ankiImage.setAttribute('aria-label',card.imageAlt || 'صورة توضيحية');
     }
     document.querySelector('#meaningToggle')?.setAttribute('aria-expanded','false');
     document.querySelector('#exampleToggle')?.setAttribute('aria-expanded','false');
@@ -297,7 +287,15 @@
 
   const restartAnkiDemo = () => {
     const language = ankiDemoCards[ankiLanguageSelect?.value] ? ankiLanguageSelect.value : 'en';
-    ankiQueue = ankiDemoCards[language].cards.map((card,index) => ({...card,index}));
+    const gridPositions = {en:'0% 0%',de:'50% 0%',fr:'100% 0%',it:'0% 50%',zh:'50% 50%',ja:'100% 50%',he:'0% 100%',es:'50% 100%',tr:'100% 100%'};
+    ankiQueue = ankiDemoCards[language].cards.map((card,index) => ({
+      ...card,
+      index,
+      image:'./assets/cards/country-grid.webp',
+      imagePosition:gridPositions[language] || '50% 50%',
+      imageSource:'',
+      imageAlt:'صورة تمثيلية مرتبطة بهذه اللغة'
+    }));
     ankiPosition = 0;
     ankiCompleted = 0;
     if (ankiDeckLabel) ankiDeckLabel.textContent = ankiDemoCards[language].deck;
