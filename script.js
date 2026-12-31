@@ -46,15 +46,51 @@
   // Demo records mirror the fields in the user's Anki card template.
   // They are illustrative examples, not imported from the shared deck file.
   const ankiDemoCards = {
-    en:{deck:'English · United Kingdom',word:'Big Ben',translation:'بيغ بن · برج الساعة في لندن',meaning:'The famous clock tower in London.',meaningTranslation:'برج الساعة الشهير في لندن.',example:'Big Ben is a famous London landmark.',exampleTranslation:'بيغ بن معلم شهير في لندن.'},
-    de:{deck:'Deutsch · Germany',word:'Mercedes-Benz',translation:'مرسيدس-بنز · علامة سيارات ألمانية',meaning:'A world-famous German car brand.',meaningTranslation:'علامة سيارات ألمانية مشهورة عالميًا.',example:'Mercedes-Benz is a German car brand.',exampleTranslation:'مرسيدس-بنز علامة سيارات ألمانية.'},
-    fr:{deck:'Français · France',word:'Tour Eiffel',translation:'برج إيفل',meaning:'The famous iron tower in Paris.',meaningTranslation:'البرج الحديدي الشهير في باريس.',example:'La tour Eiffel se trouve à Paris.',exampleTranslation:'يقع برج إيفل في باريس.'},
-    it:{deck:'Italiano · Italy',word:'Pizza',translation:'بيتزا',meaning:'A famous Italian dish known around the world.',meaningTranslation:'أكلة إيطالية مشهورة حول العالم.',example:'La pizza è famosa in tutto il mondo.',exampleTranslation:'البيتزا مشهورة في جميع أنحاء العالم.'},
-    zh:{deck:'中文 · China',word:'长城',pronunciation:'Chángchéng',translation:'سور الصين العظيم',meaning:'The famous historic wall in China.',meaningTranslation:'السور التاريخي الشهير في الصين.',example:'长城是中国著名的古迹。',exampleTranslation:'سور الصين العظيم معلم تاريخي مشهور في الصين.'},
-    ja:{deck:'日本語 · Japan',word:'寿司',pronunciation:'sushi',translation:'سوشي',meaning:'A famous Japanese dish made with vinegared rice.',meaningTranslation:'أكلة يابانية شهيرة تُحضّر من الأرز المتبّل بالخل.',example:'寿司は日本の有名な料理です。',exampleTranslation:'السوشي أكلة يابانية مشهورة.'},
-    he:{deck:'עברית · Jerusalem',word:'ירושלים',pronunciation:'Yerushalayim',translation:'القدس',meaning:'A historic city known around the world.',meaningTranslation:'مدينة تاريخية معروفة حول العالم.',example:'ירושלים היא עיר היסטורית.',exampleTranslation:'القدس مدينة تاريخية.'},
-    es:{deck:'Español · Spain',word:'Paella',translation:'باييّا · طبق أرز إسباني',meaning:'A famous rice dish from Valencia, Spain.',meaningTranslation:'طبق أرز شهير من فالنسيا في إسبانيا.',example:'La paella es un plato típico de Valencia.',exampleTranslation:'الباييّا طبق تقليدي من فالنسيا.'},
-    tr:{deck:'Türkçe · Turkey',word:'Döner kebap',pronunciation:'döner kebap',translation:'دونر كباب',meaning:'A popular Turkish dish made with seasoned meat.',meaningTranslation:'طبق تركي شهير يُحضّر من اللحم المتبّل.',example:'Döner kebap Türkiye’de çok popülerdir.',exampleTranslation:'الدونر كباب مشهور جدًا في تركيا.'}
+    en:{deck:'English · United Kingdom',cards:[
+      {word:'Big Ben',translation:'بيغ بن · برج الساعة في لندن',meaning:'The famous clock tower in London.',meaningTranslation:'برج الساعة الشهير في لندن.',example:'Big Ben is a famous London landmark.',exampleTranslation:'بيغ بن معلم شهير في لندن.',image:'https://upload.wikimedia.org/wikipedia/commons/2/2d/Big_Ben_and_Palace_of_Westminister_London_2016_09.JPG',imageAlt:'Big Ben and the Palace of Westminster in London',imageSource:'https://commons.wikimedia.org/wiki/File:Big_Ben_and_Palace_of_Westminister_London_2016_09.JPG'},
+      {word:'Fish and chips',translation:'سمك وبطاطس مقلية',meaning:'A classic British meal of battered fish and fried potatoes.',meaningTranslation:'وجبة بريطانية شهيرة من السمك المقلي والبطاطس.',example:'Fish and chips is a classic British meal.',exampleTranslation:'السمك والبطاطس المقلية وجبة بريطانية تقليدية.',image:'https://harryramsdens.co.uk/sites/harryramsdens/files/styles/large/public/images/61673161af85c8b8c942b79fbb1b566d9f9fbe84-1500x1000.jpg?itok=5JK1kBDt',imageAlt:'Traditional British fish and chips',imageSource:'https://harryramsdens.co.uk/locations?service=1'},
+      {word:'Double-decker bus',translation:'حافلة لندن ذات الطابقين',meaning:'The famous red two-level bus seen on London streets.',meaningTranslation:'الحافلة الحمراء الشهيرة ذات الطابقين في شوارع لندن.',example:'A red double-decker bus is passing the station.',exampleTranslation:'تمر حافلة حمراء ذات طابقين بجوار المحطة.',image:'https://images.delfi.lt/media-api-image-cropper/v1/7ce77430-7baf-11ed-a628-f15cb6709fa2.jpg?fx=0.5&fy=0.25&h=800&w=1200',imageAlt:'A red London double-decker bus',imageSource:'https://www.delfi.lt/'}
+    ]},
+    de:{deck:'Deutsch · Germany',cards:[
+      {word:'Bratwurst',translation:'نقانق ألمانية مشوية',meaning:'A traditional German sausage, often grilled.',meaningTranslation:'نقانق ألمانية تقليدية، وغالبًا ما تكون مشوية.',example:'Bratwurst is popular at German markets.',exampleTranslation:'نقانق برات فورست مشهورة في الأسواق الألمانية.',image:'https://a.cdn-hotels.com/gdcs/production124/d128/075041f0-5e41-4aa0-aa8f-7bc74a6c15db.jpg',imageAlt:'German bratwurst served with sauerkraut and potatoes',imageSource:'https://www.hotels.com/go/germany/great-restaurants-nuremberg'},
+      {word:'Brandenburger Tor',translation:'بوابة براندنبورغ في برلين',meaning:'A famous historic gate and symbol of Berlin.',meaningTranslation:'بوابة تاريخية شهيرة ورمز لمدينة برلين.',example:'Das Brandenburger Tor steht in Berlin.',exampleTranslation:'تقع بوابة براندنبورغ في برلين.',image:'https://www.reisroutes.nl/userfiles/fotos/brandenburger-tor_3094_xl.jpg',imageAlt:'Brandenburg Gate in Berlin',imageSource:'https://www.reisroutes.nl/blog/berlijn/bezienswaardigheden-berlijn/'},
+      {word:'Schloss Neuschwanstein',translation:'قلعة نويشفانشتاين',meaning:'A famous fairytale-like castle in Bavaria.',meaningTranslation:'قلعة شهيرة في بافاريا تبدو كأنها من القصص الخيالية.',example:'Schloss Neuschwanstein liegt in Bayern.',exampleTranslation:'تقع قلعة نويشفانشتاين في بافاريا.',image:'https://www.sncf-connect.com/assets/styles/scale_max_width_961/public/media/2023-03/chateau-de-neuschwanstein-allemagne_0.jpg?itok=n732HQMv',imageAlt:'Neuschwanstein Castle in Bavaria',imageSource:'https://www.sncf-connect.com/fr-ch/article/top-10-des-plus-beaux-chateaux-d-allemagne'}
+    ]},
+    fr:{deck:'Français · France',cards:[
+      {word:'Tour Eiffel',translation:'برج إيفل',meaning:'The famous iron tower in Paris.',meaningTranslation:'البرج الحديدي الشهير في باريس.',example:'La tour Eiffel se trouve à Paris.',exampleTranslation:'يقع برج إيفل في باريس.',image:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Eiffel_Tower_from_Champ-de-Mars_by_Thomas_Depenbusch.jpg/960px-Eiffel_Tower_from_Champ-de-Mars_by_Thomas_Depenbusch.jpg',imageAlt:'The Eiffel Tower in Paris',imageSource:'https://commons.wikimedia.org/wiki/File:Eiffel_Tower_from_Champ-de-Mars_by_Thomas_Depenbusch.jpg'},
+      {word:'Croissant',translation:'كرواسون',meaning:'A buttery, crescent-shaped French pastry.',meaningTranslation:'معجنات فرنسية هلالية الشكل وغنية بالزبدة.',example:'Je mange un croissant au petit-déjeuner.',exampleTranslation:'أتناول كرواسون في الإفطار.',image:'https://www.recettes.com/wp-content/uploads/2025/05/croissant-au-beurre-2048x1454.jpg',imageAlt:'A traditional French butter croissant',imageSource:'https://www.recettes.com/recettes/recette-croissant-au-beurre-traditionnel/'},
+      {word:'Musée du Louvre',translation:'متحف اللوفر',meaning:'One of the best-known art museums in Paris.',meaningTranslation:'أحد أشهر متاحف الفن في باريس.',example:'Le musée du Louvre est à Paris.',exampleTranslation:'يقع متحف اللوفر في باريس.',image:'https://img1.advisor.travel/fs1600x1200px-Louvre_Pyramid_30.jpg',imageAlt:'The Louvre pyramid in Paris',imageSource:'https://en.advisor.travel/poi/Louvre-Pyramid-128'}
+    ]},
+    it:{deck:'Italiano · Italy',cards:[
+      {word:'Pizza',translation:'بيتزا',meaning:'A famous Italian dish made with dough, tomato and cheese.',meaningTranslation:'أكلة إيطالية شهيرة من العجين والطماطم والجبن.',example:'La pizza è famosa in tutto il mondo.',exampleTranslation:'البيتزا مشهورة في جميع أنحاء العالم.',image:'https://assets.thegreat.pizza/images/2022/01/FFD98018-E1FE-4473-86BE-5E7573BC0E4A-1080x1080.jpeg?h=1080&w=1080',imageAlt:'A classic Italian margherita pizza',imageSource:'https://thegreat.pizza/recensioni/le-migliori-pizzerie-a-due-passi-dalla-stazione-centrale-di-napoli/'},
+      {word:'Colosseo',translation:'الكولوسيوم في روما',meaning:'The ancient amphitheatre in the city of Rome.',meaningTranslation:'مدرج روماني أثري في مدينة روما.',example:'Il Colosseo si trova a Roma.',exampleTranslation:'يقع الكولوسيوم في روما.',image:'https://cdn-imgix.headout.com/media/images/59d4ef22d864fbdb71574fe03f538195-7148-Rome-EntrytoColosseum-PalatineHill-RomanForum-17.jpg',imageAlt:'The Colosseum in Rome',imageSource:'https://www.tickets-rome.com/fr/colosseum/inside-colosseum/'},
+      {word:'Torre di Pisa',translation:'برج بيزا المائل',meaning:'The famous leaning bell tower in Pisa.',meaningTranslation:'برج الأجراس الشهير المائل في مدينة بيزا.',example:'La Torre di Pisa è molto famosa.',exampleTranslation:'برج بيزا مشهور جدًا.',image:'https://upload.wikimedia.org/wikipedia/commons/c/c1/Pisa_-_Campo_Santo_-_Campanile_1_-_2005-08-08_10-15_4638.JPG',imageAlt:'The Leaning Tower of Pisa',imageSource:'https://commons.wikimedia.org/wiki/File:Pisa_-_Campo_Santo_-_Campanile_1_-_2005-08-08_10-15_4638.JPG'}
+    ]},
+    zh:{deck:'中文 · China',cards:[
+      {word:'长城',pronunciation:'Chángchéng',translation:'سور الصين العظيم',meaning:'The famous historic wall that crosses northern China.',meaningTranslation:'السور التاريخي الشهير الذي يمتد عبر شمال الصين.',example:'长城是中国著名的古迹。',exampleTranslation:'سور الصين العظيم معلم تاريخي مشهور في الصين.',image:'https://plus-one.ru/files/news/2023/04/17056-rss.jpg',imageAlt:'The Great Wall of China across green mountains',imageSource:'https://plus-one.ru/news/2023/04/27/kitay-postroil-sistemu-krasnoy-linii-dlya-zashchity-prirody-na-30-svoey-territorii'},
+      {word:'北京烤鸭',pronunciation:'Běijīng kǎoyā',translation:'بط بكين المشوي',meaning:'A famous roasted duck dish from Beijing.',meaningTranslation:'طبق بط مشوي شهير من مدينة بكين.',example:'北京烤鸭是北京的名菜。',exampleTranslation:'بط بكين المشوي من أشهر أطباق بكين.',image:'https://german.beijing.gov.cn/consuminginbeijing/onedayinbeijing/abiteofbeijing/updatesofabiteofbeijing/202504/W020250430507417440458.jpg',imageAlt:'Peking duck served with pancakes and vegetables',imageSource:'https://german.beijing.gov.cn/consuminginbeijing/onedayinbeijing/abiteofbeijing/updatesofabiteofbeijing/202504/t20250430_4079069.html'},
+      {word:'大熊猫',pronunciation:'Dà xióngmāo',translation:'الباندا العملاقة',meaning:'The black-and-white bear native to China.',meaningTranslation:'الدب الأبيض والأسود الذي موطنه الأصلي الصين.',example:'大熊猫生活在中国。',exampleTranslation:'يعيش الباندا العملاق في الصين.',image:'https://i.natgeofe.com/n/9a9b7ab4-df80-4eae-a58a-92990ef4a2c2/95379.jpg',imageAlt:'A giant panda in a misty forest',imageSource:'https://www.nationalgeographic.com/photography/article/photo-of-the-day-best-of-august'}
+    ]},
+    ja:{deck:'日本語 · Japan',cards:[
+      {word:'寿司',pronunciation:'sushi',translation:'سوشي',meaning:'A famous Japanese dish made with vinegared rice.',meaningTranslation:'أكلة يابانية شهيرة تُحضّر من الأرز المتبّل بالخل.',example:'寿司は日本の有名な料理です。',exampleTranslation:'السوشي أكلة يابانية مشهورة.',image:'https://bizweb.dktcdn.net/100/474/559/files/sushi-mon-an-quoc-dan-cua-nguoi-nhat-2-0e59dde6-1e17-4f76-8bda-bbe955d7c77f.jpg?v=1676000828399',imageAlt:'An assortment of Japanese sushi',imageSource:'https://vietchilltravel.com.vn/am-thuc-nhat-ban-top-15-mon-dac-san'},
+      {word:'富士山',pronunciation:'Fujisan',translation:'جبل فوجي',meaning:'Japan’s famous volcanic mountain.',meaningTranslation:'الجبل البركاني الشهير في اليابان.',example:'富士山は日本で有名です。',exampleTranslation:'جبل فوجي مشهور في اليابان.',image:'https://i0.wp.com/aglobewelltravelled.com/wp-content/uploads/2025/06/Mt-Fuji-from-Kawaguchiko.jpg?fit=2200%2C1467&ssl=1',imageAlt:'Snow-capped Mount Fuji in Japan',imageSource:'https://aglobewelltravelled.com/2025/08/22/how-to-see-mt-fuji-from-tokyo/'},
+      {word:'渋谷スクランブル交差点',pronunciation:'Shibuya sukランブル kōsaten',translation:'تقاطع شيبويا الشهير في طوكيو',meaning:'The famous pedestrian crossing in Tokyo.',meaningTranslation:'ممر المشاة الشهير في مدينة طوكيو.',example:'渋谷の交差点はとても有名です。',exampleTranslation:'تقاطع شيبويا مشهور جدًا.',image:'https://www.datocms-assets.com/101439/1759150039-shibuya-crossing.jpg?dpr=0.75&fit=crop&fm=webp&h=920&w=1200',imageAlt:'Crowds crossing Shibuya Crossing in Tokyo',imageSource:'https://www.triptojapan.com/blog/japan-in-2026-new-tourist-rules-you-need-to-know-before-visiting'}
+    ]},
+    he:{deck:'עברית · Landmarks & food',cards:[
+      {word:'כיפת הסלע',pronunciation:'Kippat ha-Sela',translation:'قبة الصخرة في القدس',meaning:'The golden-domed shrine in Jerusalem’s Old City.',meaningTranslation:'المبنى ذو القبة الذهبية في البلدة القديمة بالقدس.',example:'כיפת הסלע נמצאת בירושלים.',exampleTranslation:'تقع قبة الصخرة في القدس.',image:'https://st3.depositphotos.com/1915353/35932/i/450/depositphotos_359327192-stock-photo-dome-of-the-rock-temple.jpg',imageAlt:'The Dome of the Rock in Jerusalem',imageSource:'https://depositphotos.com/gr/photo/jerusalem-omar-mosque-141368602.html'},
+      {word:'ים המלח',pronunciation:'Yam ha-Melaḥ',translation:'البحر الميت',meaning:'A very salty lake in the Jordan Rift Valley.',meaningTranslation:'بحيرة شديدة الملوحة في غور الأردن.',example:'ים המלח ידוע במים המלוחים שלו.',exampleTranslation:'يشتهر البحر الميت بمياهه شديدة الملوحة.',image:'https://www.sawadee.nl/media/ds0hih0j/main_shutterstock_457499104_dode_zee_israel.jpg?v=1dcc7ebbd998870&width=1024',imageAlt:'The Dead Sea and its salt-covered shoreline',imageSource:'https://www.sawadee.nl/groepsrondreizen/midden-oosten-en-noord-afrika/israel/joi-rondreis-israel-en-jordanie/'},
+      {word:'פלאפל',pronunciation:'Falafel',translation:'فلافل',meaning:'Fried balls or patties made mainly from chickpeas or fava beans.',meaningTranslation:'كرات أو أقراص مقلية تُحضّر أساسًا من الحمص أو الفول.',example:'אני אוהב לאכול פלאפל בפיתה.',exampleTranslation:'أحب تناول الفلافل في خبز البيتا.',image:'https://static.wixstatic.com/media/79d34e_9b0419203f1448eea66f018acca30a33~mv2.jpg/v1/fill/w_560%2Ch_560%2Cal_c%2Cq_80%2Cusm_0.66_1.00_0.01%2Cenc_auto/79d34e_9b0419203f1448eea66f018acca30a33~mv2.jpg',imageAlt:'Falafel stuffed in pita bread',imageSource:'https://www.yossefslaffamilia.com/our-food?menu=yossefs-menu'}
+    ]},
+    es:{deck:'Español · Spain',cards:[
+      {word:'Paella',translation:'باييّا · طبق أرز إسباني',meaning:'A famous rice dish from Valencia, Spain.',meaningTranslation:'طبق أرز إسباني شهير من منطقة فالنسيا.',example:'La paella es un plato típico de Valencia.',exampleTranslation:'الباييّا طبق تقليدي مشهور في فالنسيا.',image:'https://www.ciee.org/sites/default/files/styles/960w/public/blog/2019-12/paella_gettyimages-510244381.jpg?itok=RYcSgowm',imageAlt:'Spanish seafood paella with rice and shellfish',imageSource:'https://www.ciee.org/go-abroad/college-study-abroad/blog/eat-drink-explore-barcelona'},
+      {word:'Sagrada Familia',translation:'كنيسة ساغرادا فاميليا في برشلونة',meaning:'The famous basilica designed by Antoni Gaudí.',meaningTranslation:'الكنيسة الشهيرة التي صممها أنطوني غاودي.',example:'La Sagrada Familia está en Barcelona.',exampleTranslation:'تقع ساغرادا فاميليا في برشلونة.',image:'https://www.espanafascinante.com/media/espanafascinante/images/2018/07/05/20180705094139241570.jpg',imageAlt:'The Sagrada Familia basilica in Barcelona',imageSource:'https://www.espanafascinante.com/articulo/lugares/las-catedrales-mas-espectaculares-de-espana/20200211114335273605.html'},
+      {word:'Flamenco',translation:'فلامنكو · رقصة إسبانية تقليدية',meaning:'A traditional Spanish music and dance style from Andalusia.',meaningTranslation:'فن موسيقي ورقص إسباني تقليدي من الأندلس.',example:'El flamenco es muy popular en Andalucía.',exampleTranslation:'الفلامنكو مشهور جدًا في الأندلس.',image:'https://media.traveldepartment.co.uk/image/upload/g_auto%2Cf_auto%2Cq_auto%3Abest%2Cc_fill%2Cw_960%2Ch_636/v1748443449/Woman_dancing_flamenco_in_a_square_in_Seville_01317c0f0b',imageAlt:'A flamenco dancer in Seville, Spain',imageSource:'https://www.traveldepartment.co.uk/holiday/seville-city-break'}
+    ]},
+    tr:{deck:'Türkçe · Turkey',cards:[
+      {word:'Döner kebap',pronunciation:'döner kebap',translation:'دونر كباب',meaning:'A popular Turkish dish made with seasoned meat cooked on a vertical spit.',meaningTranslation:'طبق تركي شهير من اللحم المتبّل والمطهو على سيخ رأسي دوّار.',example:'Döner kebap Türkiye’de çok sevilir.',exampleTranslation:'الدونر كباب محبوب جدًا في تركيا.',image:'https://menu.myqrcodemenu.com/files/products/a9400bbd-bfa8-41a6-8a44-424183e309f9.jpeg',imageAlt:'A Turkish doner kebab wrap',imageSource:'https://menu.myqrcodemenu.com/menu/ankara-sofrasi-ff6a22/en/categories/ee221e05-1c46-49ed-b735-4bcbc4d93ad5'},
+      {word:'Türk çayı',pronunciation:'Türk çayı',translation:'الشاي التركي',meaning:'Strong black tea traditionally served in a small tulip-shaped glass.',meaningTranslation:'شاي أسود مركز يُقدّم عادة في كأس صغير على شكل زهرة التوليب.',example:'Türk çayı küçük bardaklarda servis edilir.',exampleTranslation:'يُقدّم الشاي التركي في أكواب صغيرة.',image:'https://images.prod.bumorca.cloud.fcse.io/PHPbE1WB3Vaq4vuSu6wIZjghoFs%3D/989x653/d13d0f5of5vzfo.cloudfront.net%2Fimages%2Fproducts%2F8a0092ff9a0f091e019a10a7ccec042c%2Flarge_8a0092ff95a76ebc0195a8d0352709ae-Tuerkei-Istanbul-Tee-.jpg',imageAlt:'Turkish tea served in a tulip-shaped glass',imageSource:'https://www.aldi-reisen.de/reisen/tuerkei-kultur-natur-und-straende-im-orient-erleben'},
+      {word:'Sultanahmet Camii',translation:'جامع السلطان أحمد · الجامع الأزرق',meaning:'The famous Ottoman mosque in Istanbul.',meaningTranslation:'المسجد العثماني الشهير في إسطنبول.',example:'Sultanahmet Camii İstanbul’dadır.',exampleTranslation:'يقع جامع السلطان أحمد في إسطنبول.',image:'https://leger.imgix.net/Destinations/Turkey_D37/Istanbul_P433/BlueMosque_P646/blue-mosque-453.jpg?auto=compress&crop=edges&fit=crop&h=1080&w=1080',imageAlt:'The Blue Mosque in Istanbul',imageSource:'https://www.stitchtopia.co.uk/holiday/textiles-traditional-crafts-of-turkey'}
+    ]}
   };
 
   const ankiFront = document.querySelector('#ankiFront');
@@ -72,6 +108,9 @@
   const ankiExampleTranslation = document.querySelector('#exampleTranslation');
   const ankiImageSection = document.querySelector('#ankiImageSection');
   const ankiImage = document.querySelector('#ankiImage');
+  const ankiImageCredit = document.querySelector('#ankiImageCredit');
+  const ankiOptionalTest = document.querySelector('#ankiOptionalTest');
+  const ankiToggleTest = document.querySelector('#ankiToggleTest');
   const ankiCardCount = document.querySelector('#ankiCardCount');
   const ankiReviewState = document.querySelector('#ankiReviewState');
   const ankiReviewActions = document.querySelector('#ankiReviewActions');
@@ -79,6 +118,7 @@
   let ankiQueue = [];
   let ankiPosition = 0;
   let ankiSubmitted = false;
+  let ankiCompleted = 0;
   const ankiLanguageSelect = document.querySelector('#ankiLanguageSelect');
   const ankiDeckLabel = document.querySelector('#ankiDeckLabel');
 
@@ -127,11 +167,13 @@
     if (ankiBack) ankiBack.hidden = true;
     if (ankiInput) { ankiInput.value = ''; ankiInput.disabled = false; }
     if (ankiSubmit) { ankiSubmit.hidden = false; ankiSubmit.textContent = 'تحقّق من الإجابة ↵'; }
+    if (ankiOptionalTest) ankiOptionalTest.hidden = true;
+    if (ankiToggleTest) { ankiToggleTest.textContent = 'اختبر نفسك (اختياري)'; ankiToggleTest.setAttribute('aria-expanded','false'); }
     clearAnkiResult();
     ankiReviewActions?.removeAttribute('hidden');
     ankiFinished?.setAttribute('hidden','');
     if (ankiReviewState) ankiReviewState.textContent = 'NEW · DEMO';
-    if (ankiInput) ankiInput.focus({preventScroll:true});
+
   };
 
   const highlightTargetWord = (text, target) => {
@@ -155,7 +197,8 @@
 
   const showAnkiBack = () => {
     const card = ankiQueue[0];
-    if (!card || !ankiSubmitted) return;
+    if (!card) return;
+    ankiSubmitted = true;
     if (ankiFront) ankiFront.hidden = true;
     if (ankiBack) ankiBack.hidden = false;
     if (ankiFrontWord) ankiFrontWord.textContent = card.word;
@@ -175,7 +218,19 @@
     }
     if (ankiImageSection && ankiImage) {
       ankiImageSection.hidden = !card.image;
-      ankiImage.textContent = card.image || '';
+      if (card.image) {
+        ankiImage.src = card.image;
+        ankiImage.alt = card.imageAlt || card.word;
+        ankiImage.hidden = false;
+        ankiImage.onerror = () => { ankiImage.hidden = true; ankiImage.alt = 'تعذّر تحميل الصورة'; };
+      } else {
+        ankiImage.removeAttribute('src');
+        ankiImage.hidden = true;
+      }
+      if (ankiImageCredit) {
+        ankiImageCredit.href = card.imageSource || card.image || '#';
+        ankiImageCredit.hidden = !card.imageSource;
+      }
     }
     document.querySelector('#meaningToggle')?.setAttribute('aria-expanded','false');
     document.querySelector('#exampleToggle')?.setAttribute('aria-expanded','false');
@@ -227,7 +282,7 @@
       if (ankiFront) ankiFront.hidden = true;
       if (ankiBack) ankiBack.hidden = true;
       if (ankiFinished) ankiFinished.hidden = false;
-      if (ankiCardCount) ankiCardCount.textContent = 'Completed';
+      if (ankiCardCount) ankiCardCount.textContent = '3 / 3 completed';
       if (ankiReviewState) ankiReviewState.textContent = 'ROUND FINISHED';
       return;
     }
@@ -236,19 +291,31 @@
     if (ankiBackWord) ankiBackWord.textContent = card.word;
     if (ankiPronunciation) { ankiPronunciation.textContent = card.pronunciation || ''; ankiPronunciation.hidden = !card.pronunciation; }
     if (ankiInput) ankiInput.dir = /[\u0590-\u05FF]/.test(card.word) ? 'rtl' : 'ltr';
-    if (ankiCardCount) ankiCardCount.textContent = 'Card 1 / 1';
+    if (ankiCardCount) ankiCardCount.textContent = 'Card ' + Math.min(ankiCompleted + 1, 3) + ' / 3';
     resetAnkiFront();
   };
 
   const restartAnkiDemo = () => {
     const language = ankiDemoCards[ankiLanguageSelect?.value] ? ankiLanguageSelect.value : 'en';
-    ankiQueue = [{...ankiDemoCards[language],index:0}];
+    ankiQueue = ankiDemoCards[language].cards.map((card,index) => ({...card,index}));
     ankiPosition = 0;
+    ankiCompleted = 0;
     if (ankiDeckLabel) ankiDeckLabel.textContent = ankiDemoCards[language].deck;
+    if (ankiCardCount) ankiCardCount.textContent = 'Card 1 / ' + ankiQueue.length;
     renderAnkiCard();
   };
 
-  ankiSubmit?.addEventListener('click', submitAnkiAnswer);
+  ankiToggleTest?.addEventListener('click', () => {
+    if (!ankiOptionalTest) return;
+    ankiOptionalTest.hidden = !ankiOptionalTest.hidden;
+    const expanded = !ankiOptionalTest.hidden;
+    ankiToggleTest.setAttribute('aria-expanded',String(expanded));
+    ankiToggleTest.textContent = expanded ? 'إخفاء الاختبار الاختياري' : 'اختبر نفسك (اختياري)';
+    if (expanded) ankiInput?.focus();
+  });
+  document.querySelector('#ankiSkipTest')?.addEventListener('click',showAnkiBack);
+  document.querySelector('#ankiSkipFromTest')?.addEventListener('click',showAnkiBack);
+    ankiSubmit?.addEventListener('click', submitAnkiAnswer);
   ankiInput?.addEventListener('keydown', (event) => {
     if (event.key !== 'Enter') return;
     event.preventDefault();
@@ -276,6 +343,7 @@
       const current = ankiQueue.shift();
       if (!current) return;
       if (button.dataset.ankiRating === 'again') ankiQueue.push(current);
+      else ankiCompleted++;
       ankiPosition++;
       renderAnkiCard();
     });
