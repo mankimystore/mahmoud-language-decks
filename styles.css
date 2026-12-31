@@ -25,3 +25,24 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
 @media(max-width:680px){.header{height:auto;min-height:70px;padding:10px 5vw;flex-wrap:wrap;gap:8px}.header nav{order:3;width:100%;overflow-x:auto;white-space:nowrap;flex-wrap:nowrap;gap:20px;padding:8px 1px 5px;border-top:1px solid #ffffff12}.header nav a{flex:0 0 auto}.all-link{font-size:9px;padding:7px 10px}.hero{grid-template-columns:1fr;padding:50px 7vw 24px;gap:0}.hero h1{font-size:46px}.hero>div:first-child>p{font-size:13px}.visual{height:300px;transform:scale(.92);margin:0 -10px -12px}.stats{grid-template-columns:repeat(3,1fr);gap:8px;padding:20px 6vw}.stats div{padding-right:9px}.stats b{font-size:24px}.stats span{font-size:9px}.stats p{grid-column:1/-1;font-size:9px}.section{padding-top:62px;padding-bottom:65px}.section-head{display:block}.section-head>p{margin-top:8px}.section h2{font-size:27px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.deck-card{min-height:255px;padding:15px;border-radius:13px}.deck-card h3{font-size:15px}.deck-card p{font-size:10px}.meta{font-size:9px}.method{grid-template-columns:1fr;gap:22px;padding-top:60px;padding-bottom:60px}.method h2{font-size:37px}.about{padding:55px 7vw;grid-template-columns:1fr;gap:16px}.custom{padding-top:55px;padding-bottom:55px}.custom h2{font-size:25px}.cta h2{font-size:25px}footer{padding:18px 6vw;flex-wrap:wrap}}
 @media(max-width:390px){.brand b{font-size:12px}.brand .mark{width:37px;height:37px}.all-link{font-size:8px}.cards{grid-template-columns:1fr}.deck-card{min-height:225px}.hero h1{font-size:41px}.visual{transform:scale(.84);margin-left:-25px;margin-right:-25px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Yellow palette correction: keep the hero headline yellow as the single reference tone */
+:root{--yellow:#f4c928}
+.brand .mark{background:#f4c928;color:#111}
+.all-link{color:#f4c928;border-color:#ffffff32}
+.hero .eyebrow,.cta .eyebrow{color:#f4c928}
+.primary{background:#f4c928;color:#171717;box-shadow:0 8px 25px #f4c92822}
+.back{background:#f4c928;color:#17191d}
+.stats b,.stats div:first-child b{color:#191a1e}
+.section .eyebrow,.custom .eyebrow,.about .eyebrow{color:#477bd1}
+.filter:hover{border-color:#477bd1;color:#315fae}
+.filter.active{background:#191a1e;color:#f4c928;border-color:#191a1e}
+.deck-card:before{background:#477bd1}
+.tag{color:#315fae;background:#edf2fc}
+.en{background:#fff0ad;color:#725800}
+.sample-trigger{border-color:#d9e2f3;background:#f0f4fc;color:#315fae}
+.sample-trigger:hover{background:#477bd1;color:#fff}
+.method-list b{color:#f4c928}
+.avatar{background:#f4c928;color:#151515}
+footer a{color:#f4c928}
+.sample-close{background:#f4c928;color:#17191d}
