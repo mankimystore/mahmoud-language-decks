@@ -248,12 +248,12 @@
     if (ankiFinished) ankiFinished.hidden = true;
     if (ankiFrontWord) ankiFrontWord.textContent = card.word;
     if (ankiBackWord) ankiBackWord.textContent = card.word;
-    if (ankiCardCount) ankiCardCount.textContent = 'Card ' + (3 - ankiQueue.length + 1) + ' / 3';
+    if (ankiCardCount) ankiCardCount.textContent = 'Card ' + (card.index + 1) + ' / 3';
     resetAnkiFront();
   };
 
   const restartAnkiDemo = () => {
-    ankiQueue = ankiDemoCards.map(card => ({...card}));
+    ankiQueue = ankiDemoCards.map((card,index) => ({...card,index}));
     ankiPosition = 0;
     renderAnkiCard();
   };
@@ -262,8 +262,8 @@
   ankiInput?.addEventListener('keydown', (event) => {
     if (event.key !== 'Enter') return;
     event.preventDefault();
-    submitAnkiAnswer();
-    if (ankiSubmitted) ankiInput.select();
+    if (ankiSubmitted) { showAnkiBack(); }
+    else { submitAnkiAnswer(); if (ankiSubmitted) ankiInput.select(); }
   });
 
   const bindTranslationToggle = (buttonId, boxId) => {
