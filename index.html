@@ -11,7 +11,7 @@
 <meta property="og:description" content="رزم Anki متعددة اللغات مصممة للمتعلمين الناطقين بالعربية.">
 <link rel="canonical" href="https://mankimystore.github.io/mahmoud-language-decks/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261231-switch2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mahmoud","jobTitle":"Anki Deck Creator","sameAs":["https://ankiweb.net/shared/by-author/2045023921"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Mahmoud's Language Decks","inLanguage":["ar","en"],"creator":{"@type":"Person","name":"Mahmoud"}}</script>
 <title>Mahmoud's Language Decks | رزم Anki لتعلم اللغات</title>
@@ -41,5 +41,29 @@
 <div class="sample-modal" id="sampleModal" hidden role="dialog" aria-modal="true" aria-label="عينة من البطاقات"><div class="sample-dialog"><button class="sample-close" type="button" aria-label="إغلاق">×</button><h2>عينة من البطاقات</h2><div class="sample-content"></div></div></div>
 </main>
 <footer><b>Mahmoud's Language Decks</b><span>© 2026</span><a href="https://ankiweb.net/shared/by-author/2045023921" target="_blank" rel="noopener">AnkiWeb ↗</a></footer>
-<script src="script.js"></script>
+<script src="script.js?v=20261231-switch2"></script>
+<script>
+(() => {
+  const button = document.getElementById('themeToggle');
+  const root = document.documentElement;
+  if (!button) return;
+  const apply = (dark) => {
+    root.dataset.theme = dark ? 'dark' : 'light';
+    button.setAttribute('aria-checked', String(dark));
+    const label = button.querySelector('.theme-label');
+    if (label) label.textContent = dark ? 'Light mode' : 'Dark mode';
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = dark ? '#17191e' : '#101b2d';
+  };
+  let initial = false;
+  try { initial = localStorage.getItem('mahmoud-decks-theme') === 'dark'; } catch (error) {}
+  apply(initial);
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('#themeToggle')) return;
+    const dark = root.dataset.theme !== 'dark';
+    apply(dark);
+    try { localStorage.setItem('mahmoud-decks-theme', dark ? 'dark' : 'light'); } catch (error) {}
+  });
+})();
+</script>
 </body></html>
