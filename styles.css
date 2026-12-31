@@ -144,3 +144,29 @@ footer a{color:var(--accent);font-weight:700}
 @media(max-width:760px){:root{--header-height:auto}.header{height:auto;min-height:70px;padding:10px 5vw;flex-wrap:wrap;gap:9px}.header nav{order:3;width:100%;overflow-x:auto;white-space:nowrap;flex-wrap:nowrap;gap:20px;padding:8px 1px 5px;border-top:1px solid #ffffff12}.header nav a{flex:0 0 auto}.header-actions{margin-right:auto}.all-link{font-size:9px;padding:7px 10px}.theme-toggle{width:38px;height:38px;justify-content:center;padding:0}.theme-label{display:none}.hero{grid-template-columns:1fr;padding:50px 7vw 24px;gap:0}.hero h1{font-size:clamp(39px,9vw,48px)}.hero>div:first-child>p{font-size:13px}.visual{height:300px;transform:scale(.92);margin:0 -10px -12px}.stats{grid-template-columns:repeat(3,1fr);gap:8px;padding:20px 6vw}.stats div{padding-right:9px}.stats b{font-size:24px}.stats span{font-size:9px}.stats p{grid-column:1/-1;font-size:9px}.section{padding-top:62px;padding-bottom:65px}.section-head{display:block}.section-head>p{margin-top:8px}.section h2{font-size:27px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.deck-card{min-height:260px;padding:16px;border-radius:13px}.deck-card h3{font-size:15px}.deck-card p{font-size:10px}.meta{font-size:9px}.method{grid-template-columns:1fr;gap:22px;padding-top:60px;padding-bottom:60px}.method h2{font-size:37px}.about{padding:55px 7vw;grid-template-columns:1fr;gap:16px}.custom{padding-top:55px;padding-bottom:55px}.custom h2{font-size:25px}.cta h2{font-size:25px}footer{padding:18px 6vw;flex-wrap:wrap}}
 @media(max-width:420px){.brand b{font-size:12px}.brand .mark{width:37px;height:37px}.all-link{display:none}.cards{grid-template-columns:1fr}.deck-card{min-height:225px}.visual{transform:scale(.84);margin-inline:-25px}.stats b{font-size:21px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Beginner guidance, interactive sample card and deck finder */
+.beginner-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+.guide-card,.quiz-card{padding:25px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.guide-card h3,.quiz-card h3{font-size:19px;margin:8px 0}
+.guide-card ol{padding-right:22px;margin:16px 0;color:var(--muted);font-size:13px;line-height:2.1}
+.guide-card li{padding-right:3px;margin-bottom:7px}
+.guide-card .btn{margin-top:8px}
+.guide-note,.flip-hint{font-size:11px;color:var(--muted);margin:13px 0 0}
+.preview-guide>p{font-size:12px;color:var(--muted);line-height:1.9}
+.flip-card{display:block;width:min(100%,360px);height:210px;margin:18px auto 0;padding:0;border:0;background:transparent;perspective:1000px;cursor:pointer}
+.flip-inner{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.flip-card.is-flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:20px;border:1px solid var(--line);border-radius:15px;background:var(--surface-soft);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip-face small{font:700 9px 'DM Sans';letter-spacing:1.5px;color:var(--blue)}
+.flip-face strong{font:800 35px 'DM Sans';color:var(--text)}
+.flip-face span{font-size:12px;color:var(--muted)}
+.flip-back{transform:rotateY(180deg);background:color-mix(in srgb,var(--accent) 15%,var(--surface))}
+.quiz-card{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center;margin-top:18px}
+.quiz-card p{font-size:12px;color:var(--muted);margin:5px 0}
+.quiz-controls{display:grid;gap:8px}
+.quiz-controls label{font-size:12px;font-weight:700}
+.quiz-controls select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);font:inherit;font-size:13px}
+.quiz-result{min-height:24px}
+.quiz-link[hidden]{display:none}
+@media(max-width:760px){.beginner-grid,.quiz-card{grid-template-columns:1fr}.guide-card,.quiz-card{padding:19px}.flip-card{height:190px}.beginner .section-head{display:block}}
