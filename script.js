@@ -25,6 +25,41 @@
     try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
   });
 
+  const demoFlip = document.querySelector('#demoFlip');
+  const flipHint = document.querySelector('#flipHint');
+  demoFlip?.addEventListener('click', () => {
+    const flipped = demoFlip.classList.toggle('is-flipped');
+    demoFlip.setAttribute('aria-pressed', String(flipped));
+    demoFlip.setAttribute('aria-label', flipped ? 'البطاقة مقلوبة. اضغط للعودة إلى السؤال' : 'اقلب البطاقة لإظهار الإجابة');
+    if (flipHint) flipHint.textContent = flipped ? 'ظهرت الإجابة. حاول تذكّرها قبل العودة إلى السؤال.' : 'اضغط على البطاقة لإظهار الإجابة، ثم اضغط مرة أخرى للعودة.';
+  });
+
+  const quizSelect = document.querySelector('#quizLanguage');
+  const quizResult = document.querySelector('#quizResult');
+  const quizLink = document.querySelector('#quizLink');
+  const deckUrls = {
+    '1115481770':'https://ankiweb.net/shared/info/1115481770',
+    '57267425':'https://ankiweb.net/shared/info/57267425',
+    '803145688':'https://ankiweb.net/shared/info/803145688',
+    '1751612886':'https://ankiweb.net/shared/info/1751612886',
+    '2045023921':'https://ankiweb.net/shared/info/2045023921',
+    '1703948842':'https://ankiweb.net/shared/info/1703948842',
+    '405197750':'https://ankiweb.net/shared/info/405197750',
+    '313064593':'https://ankiweb.net/shared/info/313064593',
+    '8485821':'https://ankiweb.net/shared/info/8485821'
+  };
+  quizSelect?.addEventListener('change', () => {
+    const id = quizSelect.value;
+    const option = quizSelect.selectedOptions[0];
+    if (!id || !deckUrls[id]) {
+      if (quizResult) quizResult.textContent = 'ستظهر الرزمة المناسبة هنا بعد اختيار اللغة.';
+      if (quizLink) quizLink.hidden = true;
+      return;
+    }
+    if (quizResult) quizResult.textContent = 'الرزمة المقترحة: ' + option.textContent + '.';
+    if (quizLink) { quizLink.href = deckUrls[id]; quizLink.hidden = false; }
+  });
+
   const cardsContainer = document.querySelector('.cards');
   const allCards = [...document.querySelectorAll('.deck-card')];
   const filterButtons = [...document.querySelectorAll('.filter')];
