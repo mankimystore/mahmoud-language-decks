@@ -204,13 +204,12 @@
       const compare = document.createElement('div');
       compare.className = 'compare';
       const typed = document.createElement('div');
-      typed.dir = 'ltr';
-      typed.append(document.createElement('span'));
-      typed.replaceChildren();
+      const answerDirection = /[\u0590-\u05FF]/.test(card.word) ? 'rtl' : 'ltr';
+      typed.dir = answerDirection;
       colorCompare(userAnswer, card.word, typed);
       const answer = document.createElement('div');
       answer.className = 'answer';
-      answer.dir = 'ltr';
+      answer.dir = answerDirection;
       answer.textContent = card.word;
       compare.append(typed, answer);
       ankiResult.append(compare);
@@ -234,6 +233,8 @@
     if (ankiFinished) ankiFinished.hidden = true;
     if (ankiFrontWord) ankiFrontWord.textContent = card.word;
     if (ankiBackWord) ankiBackWord.textContent = card.word;
+    if (ankiPronunciation) { ankiPronunciation.textContent = card.pronunciation || ''; ankiPronunciation.hidden = !card.pronunciation; }
+    if (ankiInput) ankiInput.dir = /[\u0590-\u05FF]/.test(card.word) ? 'rtl' : 'ltr';
     if (ankiCardCount) ankiCardCount.textContent = 'Card 1 / 1';
     resetAnkiFront();
   };
