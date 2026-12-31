@@ -298,3 +298,12 @@ html.motion-ready .reveal-on-scroll.is-visible{opacity:1;transform:translate3d(0
 .anki-template-disclaimer code{direction:ltr;unicode-bidi:embed}
 @media(max-width:760px){.anki-template-demo{padding:10px;border-radius:14px}.anki-phone-shell{border-radius:12px}.anki-phone-shell .frontContainer,.anki-phone-shell .backContainer{width:96%;padding:10px 0}.anki-phone-shell .wordCard,.anki-phone-shell .mainCard,.anki-phone-shell .inputCard,.anki-phone-shell .sectionCard{padding:10px;margin:8px 0}.anki-phone-shell .word{font-size:clamp(32px,10vw,48px)}.anki-rating-grid{gap:5px}.anki-rating-grid button{padding:9px 2px}.anki-rating-grid button b{font-size:10px}.anki-rating-grid button small{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.anki-primary-action,.anki-phone-shell .translateBtn{transition:none}}
+
+
+/* Compact language selector and optional romanization in the card demo */
+.anki-language-picker{display:flex;align-items:center;gap:10px;padding:9px 13px;background:#161b22;border-bottom:1px solid #30363d}
+.anki-language-picker label{font-size:11px;color:#8b949e}
+.anki-language-picker select{min-width:0;max-width:100%;padding:7px 10px;border:1px solid #30363d;border-radius:8px;background:#21262d;color:#e6edf3;font:12px Arial,sans-serif}
+.anki-pronunciation{margin-top:7px;color:#8b949e;font:12px 'DM Sans',sans-serif;direction:ltr}
+.anki-phone-shell .inputCard input{direction:ltr}
+@media(max-width:420px){.anki-language-picker{padding:8px 10px}.anki-language-picker select{flex:1}}
