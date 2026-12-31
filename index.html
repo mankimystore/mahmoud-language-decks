@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mankimystore.github.io/mahmoud-language-decks/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20270101-stage4">
+<link rel="stylesheet" href="styles.css?v=20270101-stage6">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mahmoud","jobTitle":"Anki Deck Creator","sameAs":["https://ankiweb.net/shared/by-author/2045023921"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Mahmoud's Language Decks","inLanguage":["ar","en"],"creator":{"@type":"Person","name":"Mahmoud"}}</script>
 <title>Mahmoud's Language Decks | رزم Anki لتعلم اللغات</title>
@@ -45,12 +45,17 @@
       <div class="anki-language-picker"><label for="ankiLanguageSelect">اللغة</label><select id="ankiLanguageSelect"><option value="en">English · الإنجليزية</option><option value="de">Deutsch · الألمانية</option><option value="fr">Français · الفرنسية</option><option value="it">Italiano · الإيطالية</option><option value="zh">中文 · الصينية</option><option value="ja">日本語 · اليابانية</option><option value="he">עברית · العبرية</option><option value="es">Español · الإسبانية</option><option value="tr">Türkçe · التركية</option></select></div>
       <div class="anki-demo-status"><span id="ankiCardCount">Card 1 / 1</span><span id="ankiReviewState">NEW · DEMO</span></div>
       <div class="frontContainer" id="ankiFront">
-        <div class="wordCard"><div class="wordRow"><div class="word" id="ankiFrontWord">Hello</div></div><div class="anki-pronunciation" id="ankiPronunciation" hidden></div></div>
-        <div class="inputCard">
-          <input id="answerInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="✍️ اكتب الكلمة هنا" aria-label="اكتب الكلمة الإنجليزية">
+        <div class="wordCard"><div class="wordRow"><div class="word" id="ankiFrontWord">Big Ben</div></div><div class="anki-pronunciation" id="ankiPronunciation" hidden></div></div>
+        <div class="anki-front-options">
+          <button class="anki-optional-test" id="ankiToggleTest" type="button" aria-expanded="false" aria-controls="ankiOptionalTest">اختبر نفسك (اختياري)</button>
+          <button class="anki-reveal-skip" id="ankiSkipTest" type="button">تخطَّ واعرض الإجابة ↓</button>
+        </div>
+        <div class="inputCard" id="ankiOptionalTest" hidden>
+          <input id="answerInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="✍️ اكتب الكلمة هنا" aria-label="اكتب الكلمة">
           <div id="result" aria-live="polite"></div>
           <button class="anki-primary-action" id="ankiSubmit" type="button">تحقّق من الإجابة ↵</button>
-          <p class="anki-enter-hint">Enter للتحقق ثم لعرض الإجابة.</p>
+          <button class="anki-skip-from-test" id="ankiSkipFromTest" type="button">تخطي الاختبار وعرض الإجابة</button>
+          <p class="anki-enter-hint">Enter للتحقق، ثم Enter مرة أخرى لعرض الإجابة.</p>
         </div>
       </div>
       <div class="backContainer" id="ankiBack" hidden>
@@ -59,7 +64,7 @@
           <div class="translation" id="ankiTranslation">مرحبًا</div>
         </div>
         <div class="sectionCard" id="ankiImageSection" hidden>
-          <div class="imageBox"><div class="anki-demo-image" id="ankiImage"></div></div>
+          <div class="imageBox"><img class="anki-demo-image" id="ankiImage" alt="" loading="lazy" decoding="async"><a class="anki-image-credit" id="ankiImageCredit" href="#" target="_blank" rel="noopener">مصدر الصورة ↗</a></div>
         </div>
         <div class="sectionCard">
           <div class="sectionHeader"><span>📖 Meaning</span><div class="headerButtons"><button class="translateBtn" id="meaningToggle" type="button" aria-expanded="false" aria-controls="meaningTranslation">🌐</button></div></div>
@@ -136,5 +141,5 @@
 <div class="sample-modal" id="sampleModal" hidden role="dialog" aria-modal="true" aria-labelledby="sampleTitle"><div class="sample-dialog"><button class="sample-close" type="button" aria-label="إغلاق">×</button><h2 id="sampleTitle">عينة من البطاقات</h2><p class="sample-deck-name" id="sampleDeckName"></p><div class="sample-status" aria-live="polite"></div><div class="sample-content"></div></div></div>
 </main>
 <footer><b>Mahmoud's Language Decks</b><span>© 2026</span><a href="https://ankiweb.net/shared/by-author/2045023921" target="_blank" rel="noopener">AnkiWeb ↗</a></footer>
-<script src="script.js?v=20270101-stage5"></script>
+<script src="script.js?v=20270101-stage6"></script>
 </body></html>
