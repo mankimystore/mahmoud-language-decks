@@ -43,184 +43,255 @@
   }
 
 
-  // Demonstration vocabulary: clearly illustrative, not extracted from the published decks.
-  const demoVocab = {
-    en:{label:'ENGLISH',locale:'en-US',cards:[
-      {word:'apple',meaning:'تفاحة',example:'This is an apple.',exampleAr:'هذه تفاحة.'},
-      {word:'water',meaning:'ماء',example:'I drink water every day.',exampleAr:'أشرب الماء كل يوم.'},
-      {word:'book',meaning:'كتاب',example:'This is my book.',exampleAr:'هذا كتابي.'}
-    ]},
-    de:{label:'DEUTSCH',locale:'de-DE',cards:[
-      {word:'Wasser',meaning:'ماء',example:'Ich trinke Wasser.',exampleAr:'أنا أشرب الماء.'},
-      {word:'Buch',meaning:'كتاب',example:'Das ist mein Buch.',exampleAr:'هذا كتابي.'},
-      {word:'Haus',meaning:'منزل',example:'Das Haus ist groß.',exampleAr:'المنزل كبير.'}
-    ]},
-    fr:{label:'FRANÇAIS',locale:'fr-FR',cards:[
-      {word:'eau',meaning:'ماء',example:'Je bois de l’eau.',exampleAr:'أنا أشرب الماء.'},
-      {word:'livre',meaning:'كتاب',example:'C’est mon livre.',exampleAr:'هذا كتابي.'},
-      {word:'maison',meaning:'منزل',example:'La maison est grande.',exampleAr:'المنزل كبير.'}
-    ]},
-    it:{label:'ITALIANO',locale:'it-IT',cards:[
-      {word:'acqua',meaning:'ماء',example:'Bevo acqua.',exampleAr:'أنا أشرب الماء.'},
-      {word:'libro',meaning:'كتاب',example:'Questo è il mio libro.',exampleAr:'هذا كتابي.'},
-      {word:'casa',meaning:'منزل',example:'La casa è grande.',exampleAr:'المنزل كبير.'}
-    ]},
-    zh:{label:'中文 · PINYIN',locale:'zh-CN',cards:[
-      {word:'你好 · Nǐ hǎo',meaning:'مرحبًا',example:'你好！',exampleAr:'مرحبًا!'},
-      {word:'水 · Shuǐ',meaning:'ماء',example:'我喝水。',exampleAr:'أنا أشرب الماء.'},
-      {word:'书 · Shū',meaning:'كتاب',example:'这是我的书。',exampleAr:'هذا كتابي.'}
-    ]},
-    ja:{label:'日本語',locale:'ja-JP',cards:[
-      {word:'こんにちは',meaning:'مرحبًا',example:'こんにちは！',exampleAr:'مرحبًا!'},
-      {word:'水 · みず',meaning:'ماء',example:'水を飲みます。',exampleAr:'أنا أشرب الماء.'},
-      {word:'本 · ほん',meaning:'كتاب',example:'これは私の本です。',exampleAr:'هذا كتابي.'}
-    ]},
-    he:{label:'עברית',locale:'he-IL',cards:[
-      {word:'שלום',meaning:'مرحبًا · سلام',example:'שלום!',exampleAr:'مرحبًا!'},
-      {word:'מים',meaning:'ماء',example:'אני שותה מים.',exampleAr:'أنا أشرب الماء.'},
-      {word:'ספר',meaning:'كتاب',example:'זה הספר שלי.',exampleAr:'هذا كتابي.'}
-    ]},
-    es:{label:'ESPAÑOL',locale:'es-ES',cards:[
-      {word:'agua',meaning:'ماء',example:'Bebo agua.',exampleAr:'أنا أشرب الماء.'},
-      {word:'libro',meaning:'كتاب',example:'Este es mi libro.',exampleAr:'هذا كتابي.'},
-      {word:'casa',meaning:'منزل',example:'La casa es grande.',exampleAr:'المنزل كبير.'}
-    ]},
-    tr:{label:'TÜRKÇE',locale:'tr-TR',cards:[
-      {word:'su',meaning:'ماء',example:'Su içiyorum.',exampleAr:'أنا أشرب الماء.'},
-      {word:'kitap',meaning:'كتاب',example:'Bu benim kitabım.',exampleAr:'هذا كتابي.'},
-      {word:'ev',meaning:'منزل',example:'Ev çok büyük.',exampleAr:'المنزل كبير.'}
-    ]}
+  // Demo records mirror the fields in the user's Anki card template.
+  // They are illustrative examples, not imported from the shared deck file.
+  const ankiDemoCards = [
+    {
+      word:'curiosity',
+      translation:'الفضول · حب الاستطلاع',
+      meaning:'a strong desire to know or learn something',
+      meaningTranslation:'رغبة قوية في معرفة شيء أو تعلّمه.',
+      example:'The child looked at the stars with curiosity.',
+      exampleTranslation:'نظر الطفل إلى النجوم بفضول.',
+      image:'🔭'
+    },
+    {
+      word:'discover',
+      translation:'يكتشف',
+      meaning:'to find or learn something for the first time',
+      meaningTranslation:'أن تعثر على شيء أو تتعلمه للمرة الأولى.',
+      example:'Scientists hope to discover a new planet.',
+      exampleTranslation:'يأمل العلماء اكتشاف كوكب جديد.',
+      image:'🪐'
+    },
+    {
+      word:'ancient',
+      translation:'قديم · عتيق',
+      meaning:'belonging to a time long ago',
+      meaningTranslation:'ينتمي إلى زمن بعيد في الماضي.',
+      example:'We visited an ancient city during our trip.',
+      exampleTranslation:'زرنا مدينة أثرية قديمة خلال رحلتنا.',
+      image:'🏛️'
+    }
+  ];
+
+  const ankiFront = document.querySelector('#ankiFront');
+  const ankiBack = document.querySelector('#ankiBack');
+  const ankiInput = document.querySelector('#answerInput');
+  const ankiResult = document.querySelector('#result');
+  const ankiSubmit = document.querySelector('#ankiSubmit');
+  const ankiFrontWord = document.querySelector('#ankiFrontWord');
+  const ankiBackWord = document.querySelector('#ankiBackWord');
+  const ankiTranslation = document.querySelector('#ankiTranslation');
+  const ankiMeaning = document.querySelector('#meaningText');
+  const ankiMeaningTranslation = document.querySelector('#meaningTranslation');
+  const ankiExample = document.querySelector('#exampleText');
+  const ankiExampleTranslation = document.querySelector('#exampleTranslation');
+  const ankiImageSection = document.querySelector('#ankiImageSection');
+  const ankiImage = document.querySelector('#ankiImage');
+  const ankiCardCount = document.querySelector('#ankiCardCount');
+  const ankiReviewState = document.querySelector('#ankiReviewState');
+  const ankiReviewActions = document.querySelector('#ankiReviewActions');
+  const ankiFinished = document.querySelector('#ankiFinished');
+  let ankiQueue = [];
+  let ankiPosition = 0;
+  let ankiSubmitted = false;
+
+  const appendCompareSpan = (parent, className, value) => {
+    const span = document.createElement('span');
+    span.className = className;
+    span.textContent = value;
+    parent.append(span);
   };
 
-  // Pronunciation preview uses the browser/device speech engine where available.
-  const pronunciationLanguage = document.querySelector('#pronounceLanguage');
-  const pronunciationWord = document.querySelector('#pronounceWord');
-  const pronunciationTranslation = document.querySelector('#pronounceTranslation');
-  const pronunciationExample = document.querySelector('#pronounceExample');
-  const pronunciationExampleTranslation = document.querySelector('#pronounceExampleTranslation');
-  const pronunciationStatus = document.querySelector('#pronunciationStatus');
-  let pronunciationIndex = 0;
-  const renderPronunciation = () => {
-    const language = demoVocab[pronunciationLanguage?.value] ? pronunciationLanguage.value : 'en';
-    const sample = demoVocab[language].cards[pronunciationIndex % demoVocab[language].cards.length];
-    if (pronunciationWord) pronunciationWord.textContent = sample.word;
-    if (pronunciationTranslation) pronunciationTranslation.textContent = sample.meaning;
-    if (pronunciationExample) pronunciationExample.textContent = sample.example;
-    if (pronunciationExampleTranslation) pronunciationExampleTranslation.textContent = sample.exampleAr;
-    if (pronunciationStatus) pronunciationStatus.textContent = 'اضغط «استمع إلى النطق» لسماع الكلمة بصوت متاح على جهازك.';
+  // Character-by-character comparison with the same green/red/orange/blue
+  // feedback used in the supplied template, without inserting user input as HTML.
+  const colorCompare = (user, correct, parent) => {
+    let i = 0;
+    let j = 0;
+    while (i < user.length || j < correct.length) {
+      const u = user[i] || '';
+      const c = correct[j] || '';
+      if (u && c && u.toLocaleLowerCase() === c.toLocaleLowerCase()) {
+        appendCompareSpan(parent, 'ok', u);
+        i++; j++;
+      } else if (u && correct[j + 1] && u.toLocaleLowerCase() === correct[j + 1].toLocaleLowerCase()) {
+        appendCompareSpan(parent, 'missing', '_');
+        j++;
+      } else if (user[i + 1] && c && user[i + 1].toLocaleLowerCase() === c.toLocaleLowerCase()) {
+        appendCompareSpan(parent, 'extra', u);
+        i++;
+      } else if (u && c) {
+        appendCompareSpan(parent, 'wrong', u);
+        i++; j++;
+      } else if (u) {
+        appendCompareSpan(parent, 'extra', u);
+        i++;
+      } else {
+        appendCompareSpan(parent, 'missing', '_');
+        j++;
+      }
+    }
   };
-  pronunciationLanguage?.addEventListener('change', () => { pronunciationIndex=0; renderPronunciation(); });
-  document.querySelector('#nextPronunciation')?.addEventListener('click', () => {
-    const language = pronunciationLanguage?.value || 'en';
-    pronunciationIndex=(pronunciationIndex+1)%demoVocab[language].cards.length;
-    renderPronunciation();
-  });
-  document.querySelector('#speakPronunciation')?.addEventListener('click', () => {
-    const language = pronunciationLanguage?.value || 'en';
-    const sample = demoVocab[language].cards[pronunciationIndex % demoVocab[language].cards.length];
-    if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
-      if (pronunciationStatus) pronunciationStatus.textContent = 'متصفحك لا يدعم النطق الآلي. جرّب متصفحًا حديثًا أو استخدم عينة الرزمة المرئية.';
+
+  const clearAnkiResult = () => { if (ankiResult) ankiResult.replaceChildren(); };
+
+  const resetAnkiFront = () => {
+    ankiSubmitted = false;
+    if (ankiFront) ankiFront.hidden = false;
+    if (ankiBack) ankiBack.hidden = true;
+    if (ankiInput) { ankiInput.value = ''; ankiInput.disabled = false; }
+    if (ankiSubmit) { ankiSubmit.hidden = false; ankiSubmit.textContent = 'تحقّق من الإجابة ↵'; }
+    clearAnkiResult();
+    ankiReviewActions?.removeAttribute('hidden');
+    ankiFinished?.setAttribute('hidden','');
+    if (ankiReviewState) ankiReviewState.textContent = 'NEW · DEMO';
+    if (ankiInput) ankiInput.focus({preventScroll:true});
+  };
+
+  const highlightTargetWord = (text, target) => {
+    const fragment = document.createDocumentFragment();
+    const safeTarget = target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const matcher = new RegExp(safeTarget, 'ig');
+    let lastIndex = 0;
+    let match;
+    while ((match = matcher.exec(text)) !== null) {
+      fragment.append(document.createTextNode(text.slice(lastIndex, match.index)));
+      const mark = document.createElement('span');
+      mark.className = 'highlightWord';
+      mark.textContent = match[0];
+      fragment.append(mark);
+      lastIndex = match.index + match[0].length;
+      if (!match[0].length) matcher.lastIndex++;
+    }
+    fragment.append(document.createTextNode(text.slice(lastIndex)));
+    return fragment;
+  };
+
+  const showAnkiBack = () => {
+    const card = ankiQueue[0];
+    if (!card || !ankiSubmitted) return;
+    if (ankiFront) ankiFront.hidden = true;
+    if (ankiBack) ankiBack.hidden = false;
+    if (ankiFrontWord) ankiFrontWord.textContent = card.word;
+    if (ankiBackWord) ankiBackWord.textContent = card.word;
+    if (ankiTranslation) ankiTranslation.textContent = card.translation;
+    if (ankiMeaning) ankiMeaning.textContent = card.meaning;
+    if (ankiMeaningTranslation) {
+      ankiMeaningTranslation.textContent = card.meaningTranslation;
+      ankiMeaningTranslation.hidden = true;
+    }
+    if (ankiExample) ankiExample.replaceChildren(highlightTargetWord(card.example, card.word));
+    if (ankiExampleTranslation) {
+      ankiExampleTranslation.textContent = card.exampleTranslation;
+      ankiExampleTranslation.hidden = true;
+    }
+    if (ankiImageSection && ankiImage) {
+      ankiImageSection.hidden = !card.image;
+      ankiImage.textContent = card.image || '';
+    }
+    document.querySelector('#meaningToggle')?.setAttribute('aria-expanded','false');
+    document.querySelector('#exampleToggle')?.setAttribute('aria-expanded','false');
+    document.querySelector('#meaningToggle')?.replaceChildren(document.createTextNode('🌐'));
+    document.querySelector('#exampleToggle')?.replaceChildren(document.createTextNode('🌐'));
+    if (ankiReviewState) ankiReviewState.textContent = 'ANSWER · DEMO';
+    ankiBack.scrollIntoView({behavior:root.dataset.theme==='dark'?'smooth':'smooth',block:'nearest'});
+  };
+
+  const submitAnkiAnswer = () => {
+    if (ankiSubmitted) { showAnkiBack(); return; }
+    const card = ankiQueue[0];
+    if (!card || !ankiInput || !ankiResult) return;
+    const userAnswer = ankiInput.value.trim();
+    if (!userAnswer) {
+      ankiResult.textContent = 'اكتب إجابتك أولًا، ثم اضغط Enter.';
+      ankiInput.focus();
       return;
     }
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(sample.word.split(' · ')[0]);
-    utterance.lang = demoVocab[language].locale;
-    utterance.rate = 0.86;
-    utterance.onstart = () => { if (pronunciationStatus) pronunciationStatus.textContent='جارٍ تشغيل النطق بصوت جهازك…'; };
-    utterance.onend = () => { if (pronunciationStatus) pronunciationStatus.textContent='انتهى النطق. جرّب تكرار الكلمة بصوتك.'; };
-    utterance.onerror = () => { if (pronunciationStatus) pronunciationStatus.textContent='لم يتوفر صوت لهذه اللغة على جهازك. يمكنك تجربة لغة أخرى.'; };
-    window.speechSynthesis.speak(utterance);
-  });
-  renderPronunciation();
-
-  // Small interactive AnkiDroid-style study simulator. It does not run Anki's scheduler.
-  const simDeckSelect = document.querySelector('#simDeckSelect');
-  const simCard = document.querySelector('#simCard');
-  const simQuestion = document.querySelector('#simQuestion');
-  const simAnswer = document.querySelector('#simAnswer');
-  const simExample = document.querySelector('#simExample');
-  const simExampleAr = document.querySelector('#simExampleAr');
-  const simCardLanguage = document.querySelector('#simCardLanguage');
-  const simShowAnswer = document.querySelector('#simShowAnswer');
-  const simRatings = document.querySelector('#simRatings');
-  const simFinished = document.querySelector('#simFinished');
-  const simCompleted = document.querySelector('#simCompleted');
-  const simReviewed = document.querySelector('#simReviewed');
-  const simRemaining = document.querySelector('#simRemaining');
-  const simProgress = document.querySelector('#simProgress');
-  const simProgressLabel = document.querySelector('#simProgressLabel');
-  const simCardPosition = document.querySelector('#simCardPosition');
-  let simQueue = [];
-  let simTotal = 0;
-  let simDone = 0;
-  let simReviewCount = 0;
-  let simCardKey = 0;
-
-  const toggleSimAnswer = () => {
-    if (!simCard || simFinished?.hidden === false) return;
-    const flipped = simCard.classList.toggle('is-flipped');
-    simCard.setAttribute('aria-pressed',String(flipped));
-    simCard.setAttribute('aria-label',flipped?'عرض السؤال مرة أخرى':'اعرض الإجابة');
-    if (simShowAnswer) simShowAnswer.textContent=flipped?'العودة إلى السؤال':'إظهار الإجابة';
-    if (simRatings) simRatings.hidden=!flipped;
+    clearAnkiResult();
+    if (userAnswer.toLocaleLowerCase() === card.word.toLocaleLowerCase()) {
+      const correct = document.createElement('div');
+      correct.className = 'correct';
+      correct.textContent = '✔ Perfect';
+      ankiResult.append(correct);
+    } else {
+      const compare = document.createElement('div');
+      compare.className = 'compare';
+      const typed = document.createElement('div');
+      typed.dir = 'ltr';
+      typed.append(document.createElement('span'));
+      typed.replaceChildren();
+      colorCompare(userAnswer, card.word, typed);
+      const answer = document.createElement('div');
+      answer.className = 'answer';
+      answer.dir = 'ltr';
+      answer.textContent = card.word;
+      compare.append(typed, answer);
+      ankiResult.append(compare);
+    }
+    ankiSubmitted = true;
+    ankiInput.select();
+    if (ankiSubmit) ankiSubmit.textContent = 'عرض الوجه الخلفي ↵';
+    if (ankiReviewState) ankiReviewState.textContent = 'CHECKED · DEMO';
   };
-  const renderSim = () => {
-    const current=simQueue[0];
-    if (simCompleted) simCompleted.textContent=String(simDone);
-    if (simReviewed) simReviewed.textContent=String(simReviewCount);
-    if (simRemaining) simRemaining.textContent=String(simQueue.length);
-    const percent=simTotal?Math.round(simDone/simTotal*100):0;
-    if (simProgress) simProgress.style.width=percent+'%';
-    if (simProgressLabel) simProgressLabel.textContent=simDone+' من '+simTotal+' مكتملة';
-    if (simCardPosition) simCardPosition.textContent=simQueue.length?'بطاقة '+(simReviewCount+1):'اكتملت الجولة';
-    if (!current) {
-      if (simCard) simCard.hidden=true;
-      if (simShowAnswer) simShowAnswer.hidden=true;
-      if (simRatings) simRatings.hidden=true;
-      if (simFinished) simFinished.hidden=false;
+
+  const renderAnkiCard = () => {
+    const card = ankiQueue[0];
+    if (!card) {
+      if (ankiFront) ankiFront.hidden = true;
+      if (ankiBack) ankiBack.hidden = true;
+      if (ankiFinished) ankiFinished.hidden = false;
+      if (ankiCardCount) ankiCardCount.textContent = 'Completed';
+      if (ankiReviewState) ankiReviewState.textContent = 'ROUND FINISHED';
       return;
     }
-    if (simCard) {
-      simCard.hidden=false;
-      simCard.classList.remove('is-flipped');
-      simCard.setAttribute('aria-pressed','false');
-      simCard.setAttribute('aria-label','اعرض الإجابة');
-    }
-    if (simFinished) simFinished.hidden=true;
-    if (simShowAnswer) { simShowAnswer.hidden=false; simShowAnswer.textContent='إظهار الإجابة'; }
-    if (simRatings) simRatings.hidden=true;
-    if (simQuestion) simQuestion.textContent=current.word;
-    if (simAnswer) simAnswer.textContent=current.meaning;
-    if (simExample) simExample.textContent=current.example;
-    if (simExampleAr) simExampleAr.textContent=current.exampleAr;
-    if (simCardLanguage) simCardLanguage.textContent=demoVocab[simDeckSelect?.value||'en'].label+' · FRONT';
+    if (ankiFinished) ankiFinished.hidden = true;
+    if (ankiFrontWord) ankiFrontWord.textContent = card.word;
+    if (ankiBackWord) ankiBackWord.textContent = card.word;
+    if (ankiCardCount) ankiCardCount.textContent = 'Card ' + (3 - ankiQueue.length + 1) + ' / 3';
+    resetAnkiFront();
   };
-  const resetSim = () => {
-    const lang=demoVocab[simDeckSelect?.value] ? simDeckSelect.value : 'en';
-    simQueue=demoVocab[lang].cards.map((card,index)=>({...card,key:index}));
-    simTotal=simQueue.length;
-    simDone=0;
-    simReviewCount=0;
-    simCardKey=simTotal;
-    renderSim();
+
+  const restartAnkiDemo = () => {
+    ankiQueue = ankiDemoCards.map(card => ({...card}));
+    ankiPosition = 0;
+    renderAnkiCard();
   };
-  simCard?.addEventListener('click',toggleSimAnswer);
-  simShowAnswer?.addEventListener('click',toggleSimAnswer);
-  simDeckSelect?.addEventListener('change',resetSim);
-  document.querySelector('#simReset')?.addEventListener('click',resetSim);
-  document.querySelector('#simRestart')?.addEventListener('click',resetSim);
-  simRatings?.querySelectorAll('[data-rating]').forEach((button) => {
-    button.addEventListener('click',() => {
-      const current=simQueue.shift();
+
+  ankiSubmit?.addEventListener('click', submitAnkiAnswer);
+  ankiInput?.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter') return;
+    event.preventDefault();
+    submitAnkiAnswer();
+    if (ankiSubmitted) ankiInput.select();
+  });
+
+  const bindTranslationToggle = (buttonId, boxId) => {
+    const button = document.querySelector('#' + buttonId);
+    const box = document.querySelector('#' + boxId);
+    button?.addEventListener('click', () => {
+      if (!box) return;
+      const show = box.hidden;
+      box.hidden = !show;
+      button.textContent = show ? '×' : '🌐';
+      button.setAttribute('aria-expanded',String(show));
+      button.setAttribute('aria-label',show?'إخفاء الترجمة':'إظهار الترجمة العربية');
+    });
+  };
+  bindTranslationToggle('meaningToggle','meaningTranslation');
+  bindTranslationToggle('exampleToggle','exampleTranslation');
+
+  document.querySelectorAll('[data-anki-rating]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const current = ankiQueue.shift();
       if (!current) return;
-      simReviewCount++;
-      const rating=button.dataset.rating;
-      if (rating==='again' || rating==='hard') simQueue.push(current);
-      else simDone++;
-      renderSim();
+      if (button.dataset.ankiRating === 'again') ankiQueue.push(current);
+      ankiPosition++;
+      renderAnkiCard();
     });
   });
-  resetSim();
+  document.querySelector('#ankiRestart')?.addEventListener('click',restartAnkiDemo);
+  restartAnkiDemo();
 
   // Switch platform-specific installation instructions accessibly.
   const deviceTabs=[...document.querySelectorAll('.device-tab')];
