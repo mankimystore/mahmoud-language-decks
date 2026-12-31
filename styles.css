@@ -101,3 +101,29 @@ html[data-theme="dark"] .back{background:#f4c928;color:#17191d}
 
 /* Render country flags as image assets so every operating system shows the flags, not GB/DE letter fallbacks. */
 .lang .flag-emoji{display:block;width:34px;height:26px;object-fit:contain;border:0;box-shadow:none}
+
+
+/* Larger country flags without the pale rounded badge behind them */
+.lang{
+  width:58px;
+  height:48px;
+  flex:0 0 58px;
+  display:grid;
+  place-items:center;
+  padding:0;
+  background:transparent !important;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+}
+.lang .flag-emoji{
+  display:block;
+  width:54px;
+  height:42px;
+  max-width:none;
+  object-fit:contain;
+  background:transparent;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+}
