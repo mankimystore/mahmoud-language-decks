@@ -317,8 +317,8 @@ html.motion-ready .reveal-on-scroll.is-visible{opacity:1;transform:translate3d(0
 .anki-reveal-skip{background:#21262d;color:#c9d1d9}
 .anki-reveal-skip:hover,.anki-skip-from-test:hover{border-color:#58a6ff;background:#1b2b3b}
 .anki-skip-from-test{display:block;width:min(95%,470px);margin:8px auto 0;background:#21262d;color:#c9d1d9}
-.anki-image-credit{display:inline-block;margin-top:8px;color:#8b949e;font-size:10px;text-decoration:underline;text-underline-offset:3px}
+.anki-image-local-note{display:block;margin-top:7px;color:#8b949e;font-size:10px}
 .anki-phone-shell .imageBox{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.anki-phone-shell .anki-demo-image{display:block;width:100%;max-width:520px;height:clamp(170px,35vw,310px);min-height:0;object-fit:cover;border-radius:12px;background:#21262d;color:transparent}
+.anki-phone-shell .anki-demo-image{display:block;width:100%;max-width:520px;height:clamp(190px,38vw,320px);min-height:0;border-radius:12px;background-color:#21262d;background-image:linear-gradient(135deg,#252f3c,#121820);background-repeat:no-repeat;background-size:300% 300%;background-position:50% 50%;overflow:hidden}
 .anki-phone-shell .anki-demo-image:not([src]),.anki-phone-shell .anki-demo-image[src=""]{display:none}
 @media(max-width:420px){.anki-front-options{grid-template-columns:1fr}.anki-front-options button{min-height:40px}.anki-phone-shell .anki-demo-image{height:205px}}
