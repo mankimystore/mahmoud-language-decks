@@ -74,7 +74,7 @@
     ja:{deck:'日本語 · Japan',cards:[
       {word:'寿司',pronunciation:'sushi',translation:'سوشي',meaning:'A famous Japanese dish made with vinegared rice.',meaningTranslation:'أكلة يابانية شهيرة تُحضّر من الأرز المتبّل بالخل.',example:'寿司は日本の有名な料理です。',exampleTranslation:'السوشي أكلة يابانية مشهورة.',image:'https://bizweb.dktcdn.net/100/474/559/files/sushi-mon-an-quoc-dan-cua-nguoi-nhat-2-0e59dde6-1e17-4f76-8bda-bbe955d7c77f.jpg?v=1676000828399',imageAlt:'An assortment of Japanese sushi',imageSource:'https://vietchilltravel.com.vn/am-thuc-nhat-ban-top-15-mon-dac-san'},
       {word:'富士山',pronunciation:'Fujisan',translation:'جبل فوجي',meaning:'Japan’s famous volcanic mountain.',meaningTranslation:'الجبل البركاني الشهير في اليابان.',example:'富士山は日本で有名です。',exampleTranslation:'جبل فوجي مشهور في اليابان.',image:'https://i0.wp.com/aglobewelltravelled.com/wp-content/uploads/2025/06/Mt-Fuji-from-Kawaguchiko.jpg?fit=2200%2C1467&ssl=1',imageAlt:'Snow-capped Mount Fuji in Japan',imageSource:'https://aglobewelltravelled.com/2025/08/22/how-to-see-mt-fuji-from-tokyo/'},
-      {word:'渋谷スクランブル交差点',pronunciation:'Shibuya sukランブル kōsaten',translation:'تقاطع شيبويا الشهير في طوكيو',meaning:'The famous pedestrian crossing in Tokyo.',meaningTranslation:'ممر المشاة الشهير في مدينة طوكيو.',example:'渋谷の交差点はとても有名です。',exampleTranslation:'تقاطع شيبويا مشهور جدًا.',image:'https://www.datocms-assets.com/101439/1759150039-shibuya-crossing.jpg?dpr=0.75&fit=crop&fm=webp&h=920&w=1200',imageAlt:'Crowds crossing Shibuya Crossing in Tokyo',imageSource:'https://www.triptojapan.com/blog/japan-in-2026-new-tourist-rules-you-need-to-know-before-visiting'}
+      {word:'渋谷スクランブル交差点',pronunciation:'Shibuya sukuranburu kōsaten',translation:'تقاطع شيبويا الشهير في طوكيو',meaning:'The famous pedestrian crossing in Tokyo.',meaningTranslation:'ممر المشاة الشهير في مدينة طوكيو.',example:'渋谷の交差点はとても有名です。',exampleTranslation:'تقاطع شيبويا مشهور جدًا.',image:'https://www.datocms-assets.com/101439/1759150039-shibuya-crossing.jpg?dpr=0.75&fit=crop&fm=webp&h=920&w=1200',imageAlt:'Crowds crossing Shibuya Crossing in Tokyo',imageSource:'https://www.triptojapan.com/blog/japan-in-2026-new-tourist-rules-you-need-to-know-before-visiting'}
     ]},
     he:{deck:'עברית · Landmarks & food',cards:[
       {word:'כיפת הסלע',pronunciation:'Kippat ha-Sela',translation:'قبة الصخرة في القدس',meaning:'The golden-domed shrine in Jerusalem’s Old City.',meaningTranslation:'المبنى ذو القبة الذهبية في البلدة القديمة بالقدس.',example:'כיפת הסלע נמצאת בירושלים.',exampleTranslation:'تقع قبة الصخرة في القدس.',image:'https://st3.depositphotos.com/1915353/35932/i/450/depositphotos_359327192-stock-photo-dome-of-the-rock-temple.jpg',imageAlt:'The Dome of the Rock in Jerusalem',imageSource:'https://depositphotos.com/gr/photo/jerusalem-omar-mosque-141368602.html'},
@@ -315,7 +315,7 @@
   });
   document.querySelector('#ankiSkipTest')?.addEventListener('click',showAnkiBack);
   document.querySelector('#ankiSkipFromTest')?.addEventListener('click',showAnkiBack);
-    ankiSubmit?.addEventListener('click', submitAnkiAnswer);
+  ankiSubmit?.addEventListener('click', submitAnkiAnswer);
   ankiInput?.addEventListener('keydown', (event) => {
     if (event.key !== 'Enter') return;
     event.preventDefault();
