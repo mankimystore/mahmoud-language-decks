@@ -26,6 +26,15 @@
 - Spanish — Spanish 3500: https://ankiweb.net/shared/info/313064593
 - Turkish — Turkish 3000: https://ankiweb.net/shared/info/8485821
 
+## Published homepage metrics
+
+The homepage displays these dated figures (31 December 2026):
+- 9 languages in the catalogue.
+- 10,000 combined downloads for the English and German decks.
+- 50 appreciation signals for the English deck on AnkiWeb.
+
+These are dated display figures, not live API counters. The individual AnkiWeb deck pages are the source of truth for current deck details and metrics.
+
 ## Helpful sections
 
 - Catalogue: https://mankimystore.github.io/mahmoud-language-decks/#decks
