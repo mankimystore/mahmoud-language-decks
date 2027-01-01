@@ -401,6 +401,36 @@
       }
     });
   });
+  // Temporary live dimension controls for calibrating the phone preview.
+  const dimensionShell = document.querySelector('.anki-phone-shell.iphone-18-pro-max');
+  const dimensionPairs = [
+    {range:document.querySelector('#ankiHeightRange'),number:document.querySelector('#ankiHeightNumber'),output:document.querySelector('#ankiHeightValue'),key:'height',min:600,max:1400},
+    {range:document.querySelector('#ankiWidthRange'),number:document.querySelector('#ankiWidthNumber'),output:document.querySelector('#ankiWidthValue'),key:'width',min:280,max:520}
+  ];
+  const applyDimension = (pair, raw) => {
+    if (!dimensionShell) return;
+    const value = Math.max(pair.min,Math.min(pair.max,Number(raw)||pair.min));
+    pair.range.value = String(value);
+    pair.number.value = String(value);
+    pair.output.textContent = value + ' px';
+    if (pair.key === 'height') {
+      dimensionShell.style.height = value + 'px';
+      dimensionShell.style.minHeight = value + 'px';
+      dimensionShell.style.maxHeight = value + 'px';
+    } else {
+      dimensionShell.style.width = 'min(100%, ' + value + 'px)';
+    }
+    const height = Number(document.querySelector('#ankiHeightNumber')?.value || 936);
+    const width = Number(document.querySelector('#ankiWidthNumber')?.value || 440);
+    const ratio = document.querySelector('#ankiDimensionRatio');
+    if (ratio) ratio.textContent = 'نسبة الارتفاع إلى العرض: ' + (height / width).toFixed(2) + ' : 1';
+  };
+  dimensionPairs.forEach(pair => {
+    pair.range?.addEventListener('input',() => applyDimension(pair,pair.range.value));
+    pair.number?.addEventListener('change',() => applyDimension(pair,pair.number.value));
+    applyDimension(pair,pair.range?.value || pair.number?.value);
+  });
+
   document.querySelector('#ankiRestart')?.addEventListener('click',restartAnkiDemo);
   ankiLanguageSelect?.addEventListener('change',restartAnkiDemo);
   restartAnkiDemo();
