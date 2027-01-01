@@ -40,6 +40,31 @@ jobs:
           grep -q 'MAX_PATCH_BYTES' src/index.js
           grep -q 'SITE_RAW_BASE' src/index.js
 
+      - name: Ensure the audio cache bucket exists
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if ! npx wrangler r2 bucket list | grep -Fq "manki-audio-cache"; then
+            npx wrangler r2 bucket create manki-audio-cache --location weur
+          else
+            echo "R2 bucket already exists."
+          fi
+
+      - name: Sync optional TTS secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          TTS_VOICE_IDS_JSON: ${{ secrets.TTS_VOICE_IDS_JSON }}
+        run: |
+          if [ -n "$ELEVENLABS_API_KEY" ]; then
+            printf '%s' "$ELEVENLABS_API_KEY" | npx wrangler secret put ELEVENLABS_API_KEY
+          fi
+          if [ -n "$TTS_VOICE_IDS_JSON" ]; then
+            printf '%s' "$TTS_VOICE_IDS_JSON" | npx wrangler secret put TTS_VOICE_IDS_JSON
+          fi
+
       - name: Deploy existing Worker
         uses: cloudflare/wrangler-action@v3
         with:

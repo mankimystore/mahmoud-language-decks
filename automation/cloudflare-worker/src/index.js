@@ -1,3 +1,5 @@
+import AUDIO_CATALOG from "./audio-catalog.js";
+
 const MODEL = "@cf/zai-org/glm-4.7-flash";
 const MAX_TASKS_PER_RUN = 5;
 const MAX_ATTEMPTS = 3;
@@ -13,6 +15,18 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
     const method = request.method;
+
+    if (path === "/audio/status" && method === "GET") {
+      return getAudioStatus(request, env);
+    }
+
+    if (path === "/audio" && method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: audioCorsHeaders(request, env) });
+    }
+
+    if (path === "/audio" && method === "GET") {
+      return getDemoAudio(request, env);
+    }
 
     if (path === "/health" && method === "GET") {
       return json({
@@ -94,6 +108,193 @@ function json(data, status = 200) {
 
 function unauthorized() {
   return json({ error: "Unauthorized" }, 401);
+}
+
+
+const AUDIO_BY_ID = new Map(AUDIO_CATALOG.map(item => [item.id, item]));
+const AUDIO_LANGUAGES = ["en", "ar", "de", "fr", "it", "zh", "ja", "he", "es", "tr"];
+const AUDIO_MODEL_DEFAULT = "eleven_v4";
+const AUDIO_MAX_TEXT_LENGTH = 1000;
+const AUDIO_LOCK_MS = 120000;
+
+function audioCorsHeaders(request, env) {
+  let allowedOrigin = "https://mankimystore.github.io";
+  try { allowedOrigin = new URL(env.SITE_URL || "https://mankimystore.github.io/mahmoud-language-decks/").origin; } catch {}
+  const origin = request.headers.get("Origin");
+  return new Headers({
+    "access-control-allow-origin": origin && origin === allowedOrigin ? origin : allowedOrigin,
+    "access-control-allow-methods": "GET, OPTIONS",
+    "access-control-allow-headers": "Content-Type",
+    "access-control-max-age": "86400",
+    "vary": "Origin",
+    "x-content-type-options": "nosniff"
+  });
+}
+
+function audioJson(data,request,env,status=200,extraHeaders={}) {
+  const headers = audioCorsHeaders(request,env);
+  headers.set("content-type","application/json; charset=utf-8");
+  headers.set("cache-control","no-store");
+  for (const [key,value] of Object.entries(extraHeaders)) headers.set(key,value);
+  return new Response(JSON.stringify(data),{status,headers});
+}
+
+function getAudioConfiguration(env) {
+  let supplied = {};
+  try {
+    const parsed = JSON.parse(String(env.TTS_VOICE_IDS_JSON || "{}"));
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) supplied = parsed;
+  } catch {}
+  const voices = {};
+  for (const language of AUDIO_LANGUAGES) {
+    const voiceId = supplied[language];
+    if (typeof voiceId === "string" && voiceId.trim() && voiceId.length <= 128) {
+      voices[language] = voiceId.trim();
+    }
+  }
+  return {
+    model:String(env.TTS_MODEL || AUDIO_MODEL_DEFAULT),
+    voices,
+    hasApiKey:typeof env.ELEVENLABS_API_KEY === "string" && env.ELEVENLABS_API_KEY.length > 10,
+    hasBucket:!!env.AUDIO_BUCKET
+  };
+}
+
+async function sha256Hex(value) {
+  const digest = await crypto.subtle.digest("SHA-256",new TextEncoder().encode(value));
+  return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2,"0")).join("");
+}
+
+async function getAudioStatus(request,env) {
+  const config = getAudioConfiguration(env);
+  const missing = [];
+  if (!config.hasBucket) missing.push("R2 bucket");
+  if (!config.hasApiKey) missing.push("ElevenLabs API key");
+  for (const language of AUDIO_LANGUAGES) {
+    if (!config.voices[language]) missing.push("voice:" + language);
+  }
+  const version = await sha256Hex(JSON.stringify({model:config.model,voices:config.voices,catalogue:AUDIO_CATALOG}));
+  return audioJson({
+    ok:true,
+    configured:missing.length === 0,
+    model:config.model,
+    storage:"Cloudflare R2",
+    version:version.slice(0,20),
+    missing
+  },request,env);
+}
+
+function respondWithAudio(object,request,env,version) {
+  const headers = audioCorsHeaders(request,env);
+  object.writeHttpMetadata(headers);
+  headers.set("content-type","audio/mpeg");
+  headers.set("cache-control","public, max-age=31536000, immutable");
+  headers.set("etag",object.httpEtag);
+  headers.set("x-manki-audio-version",version);
+  return new Response(object.body,{headers});
+}
+
+async function getDemoAudio(request,env) {
+  let allowedOrigin = "https://mankimystore.github.io";
+  try { allowedOrigin = new URL(env.SITE_URL || "https://mankimystore.github.io/mahmoud-language-decks/").origin; } catch {}
+  const origin = request.headers.get("Origin");
+  if (origin && origin !== allowedOrigin) {
+    return audioJson({error:"Origin not allowed."},request,env,403);
+  }
+
+  const url = new URL(request.url);
+  const id = String(url.searchParams.get("id") || "");
+  const entry = AUDIO_BY_ID.get(id);
+  if (!entry || !/^[a-z]{2}-[0-2]-(word|translation|meaning|meaningTranslation|example|exampleTranslation)$/.test(id)) {
+    return audioJson({error:"Unknown demo audio ID."},request,env,404);
+  }
+  if (entry.text.length > AUDIO_MAX_TEXT_LENGTH) {
+    return audioJson({error:"Audio text exceeds the allowed length."},request,env,413);
+  }
+
+  const config = getAudioConfiguration(env);
+  const voiceId = config.voices[entry.language];
+  if (!config.hasBucket || !voiceId) {
+    return audioJson({error:"Audio storage or voice configuration is incomplete."},request,env,503,{"retry-after":"30"});
+  }
+
+  const configVersion = await sha256Hex([config.model,entry.language,voiceId,entry.text.normalize("NFC")].join("\n"));
+  const objectKey = "audio/v1/" + id + ".mp3";
+  const cached = await env.AUDIO_BUCKET.get(objectKey);
+  if (cached && cached.customMetadata?.config_version === configVersion) {
+    return respondWithAudio(cached,request,env,configVersion.slice(0,20));
+  }
+  if (!config.hasApiKey) {
+    return audioJson({error:"This audio clip is not cached and the provider key is not configured."},request,env,503,{"retry-after":"30"});
+  }
+
+  await env.DB.prepare(
+    "CREATE TABLE IF NOT EXISTS audio_generation_locks (cache_key TEXT PRIMARY KEY, lock_until INTEGER NOT NULL, updated_at INTEGER NOT NULL)"
+  ).run();
+
+  const lockKey = id + ":" + configVersion;
+  let ownsLock = false;
+  for (let attempt = 0; attempt < 24; attempt++) {
+    const existing = await env.AUDIO_BUCKET.get(objectKey);
+    if (existing && existing.customMetadata?.config_version === configVersion) {
+      return respondWithAudio(existing,request,env,configVersion.slice(0,20));
+    }
+    const now = Date.now();
+    const lock = await env.DB.prepare(
+      "INSERT INTO audio_generation_locks (cache_key, lock_until, updated_at) VALUES (?, ?, ?) " +
+      "ON CONFLICT(cache_key) DO UPDATE SET lock_until = excluded.lock_until, updated_at = excluded.updated_at " +
+      "WHERE audio_generation_locks.lock_until < ?"
+    ).bind(lockKey,now+AUDIO_LOCK_MS,now,now).run();
+    if (lock.meta?.changes === 1) {
+      ownsLock = true;
+      break;
+    }
+    await new Promise(resolve => setTimeout(resolve,300));
+  }
+  if (!ownsLock) {
+    return audioJson({error:"Audio is being generated; retry shortly.",pending:true},request,env,202,{"retry-after":"1"});
+  }
+
+  try {
+    const response = await fetch("https://api.elevenlabs.io/v1/text-to-dialogue?output_format=mp3_44100_128",{
+      method:"POST",
+      headers:{
+        "xi-api-key":env.ELEVENLABS_API_KEY,
+        "content-type":"application/json",
+        "accept":"audio/mpeg"
+      },
+      body:JSON.stringify({
+        model_id:config.model,
+        language_code:entry.language,
+        inputs:[{text:entry.text,voice_id:voiceId}]
+      })
+    });
+    if (!response.ok) {
+      const providerMessage = (await response.text()).slice(0,800);
+      throw new Error("ElevenLabs returned HTTP " + response.status + ": " + providerMessage);
+    }
+    const audioBytes = await response.arrayBuffer();
+    if (!audioBytes.byteLength) throw new Error("The TTS provider returned an empty audio file.");
+    await env.AUDIO_BUCKET.put(objectKey,audioBytes,{
+      httpMetadata:{contentType:"audio/mpeg",cacheControl:"public, max-age=31536000, immutable"},
+      customMetadata:{
+        config_version:configVersion,
+        language:entry.language,
+        model:config.model,
+        generated_at:new Date().toISOString()
+      }
+    });
+    const saved = await env.AUDIO_BUCKET.get(objectKey);
+    if (!saved) throw new Error("The generated audio could not be read back from R2.");
+    return respondWithAudio(saved,request,env,configVersion.slice(0,20));
+  } catch (error) {
+    return audioJson({
+      error:"Audio generation failed. Check the server-side provider configuration.",
+      detail:String(error?.message || error).slice(0,500)
+    },request,env,502);
+  } finally {
+    await env.DB.prepare("DELETE FROM audio_generation_locks WHERE cache_key = ?").bind(lockKey).run();
+  }
 }
 
 async function getLatestSiteChange(url, env) {

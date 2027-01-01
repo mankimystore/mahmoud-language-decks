@@ -173,6 +173,176 @@
   const ankiProgressFill = document.querySelector('#ankiProgressFill');
   let ankiLastFeedback = 'start';
 
+  // Cache-first premium audio. The server accepts fixed catalogue IDs only.
+  const ANKI_AUDIO_API = 'https://mahmoud-anki-site-agent.mankimystore.workers.dev/audio';
+  const ankiAudioStatus = document.querySelector('#ankiAudioStatus');
+  const ankiAudioControls = new Map();
+  const ankiAudioObjectUrls = new Map();
+  let ankiAudioReady = false;
+  let ankiAudioVersion = '';
+  let ankiActiveAudioButton = null;
+  let ankiAudioRequestToken = 0;
+  const ankiAudioPlayer = typeof Audio === 'function' ? new Audio() : null;
+
+  const makeAudioButton = (element, options = {}) => {
+    if (!element || !element.id) return null;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'anki-audio-btn';
+    button.textContent = '🔊';
+    button.disabled = true;
+    button.setAttribute('aria-label', options.label || 'تشغيل النطق');
+    button.setAttribute('aria-pressed', 'false');
+    button.title = 'الصوت عالي الجودة قيد التهيئة';
+    let wrapper = null;
+    if (options.wordRow) {
+      element.parentElement?.append(button);
+    } else {
+      wrapper = document.createElement('div');
+      wrapper.className = 'anki-audio-line';
+      element.parentNode?.insertBefore(wrapper, element);
+      wrapper.append(element, button);
+      if (options.hidden) wrapper.hidden = true;
+    }
+    const control = {button,wrapper,conditional:options.conditional === true};
+    ankiAudioControls.set(element.id, control);
+    button.addEventListener('click', () => playAnkiAudio(button));
+    return control;
+  };
+
+  makeAudioButton(ankiFrontWord, {wordRow:true,label:'تشغيل نطق الكلمة'});
+  makeAudioButton(ankiBackWord, {wordRow:true,label:'تشغيل نطق الكلمة'});
+  makeAudioButton(ankiTranslation, {label:'تشغيل الترجمة العربية'});
+  makeAudioButton(ankiMeaning, {label:'تشغيل المعنى باللغة الإنجليزية'});
+  makeAudioButton(ankiMeaningTranslation, {label:'تشغيل ترجمة المعنى بالعربية',hidden:true,conditional:true});
+  makeAudioButton(ankiExample, {label:'تشغيل نطق المثال'});
+  makeAudioButton(ankiExampleTranslation, {label:'تشغيل ترجمة المثال بالعربية',hidden:true,conditional:true});
+
+  const setAnkiAudioControl = (elementId,audioId,hidden = false) => {
+    const control = ankiAudioControls.get(elementId);
+    if (!control) return;
+    control.button.dataset.audioId = audioId;
+    control.button.disabled = !ankiAudioReady;
+    if (control.conditional) {
+      control.button.hidden = hidden;
+      if (control.wrapper) control.wrapper.hidden = hidden;
+    }
+    control.button.title = ankiAudioReady
+      ? 'تشغيل التسجيل المحفوظ؛ التوليد يحدث مرة واحدة فقط عند الحاجة'
+      : 'يلزم إكمال إعداد محرك الصوت والتخزين';
+  };
+
+  const updateAnkiCardAudio = (card,language) => {
+    if (!card) return;
+    const prefix = language + '-' + card.index + '-';
+    setAnkiAudioControl('ankiFrontWord',prefix + 'word');
+    setAnkiAudioControl('ankiBackWord',prefix + 'word');
+    setAnkiAudioControl('ankiTranslation',prefix + 'translation');
+    setAnkiAudioControl('meaningText',prefix + 'meaning');
+    setAnkiAudioControl('meaningTranslation',prefix + 'meaningTranslation',true);
+    setAnkiAudioControl('exampleText',prefix + 'example');
+    setAnkiAudioControl('exampleTranslation',prefix + 'exampleTranslation',true);
+  };
+
+  const resetAnkiAudioButton = (button) => {
+    if (!button) return;
+    button.textContent = '🔊';
+    button.setAttribute('aria-pressed','false');
+    button.classList.remove('is-playing','is-loading');
+  };
+
+  const playAnkiAudio = async (button) => {
+    if (!button || !ankiAudioReady || !ankiAudioPlayer) return;
+    const audioId = button.dataset.audioId;
+    if (!audioId) return;
+    if (ankiActiveAudioButton === button && !ankiAudioPlayer.paused) {
+      ankiAudioPlayer.pause();
+      ankiAudioPlayer.currentTime = 0;
+      resetAnkiAudioButton(button);
+      ankiActiveAudioButton = null;
+      return;
+    }
+
+    const requestToken = ++ankiAudioRequestToken;
+    ankiAudioPlayer.pause();
+    ankiAudioPlayer.currentTime = 0;
+    resetAnkiAudioButton(ankiActiveAudioButton);
+    ankiActiveAudioButton = button;
+    button.textContent = '…';
+    button.classList.add('is-loading');
+
+    try {
+      const cacheKey = audioId + '@' + ankiAudioVersion;
+      let objectUrl = ankiAudioObjectUrls.get(cacheKey);
+      if (!objectUrl) {
+        let response;
+        for (let attempt = 0; attempt < 8; attempt++) {
+          const url = ANKI_AUDIO_API + '?id=' + encodeURIComponent(audioId) +
+            '&v=' + encodeURIComponent(ankiAudioVersion);
+          response = await fetch(url,{method:'GET',mode:'cors',cache:'default'});
+          if (response.status !== 202 && response.status !== 503) break;
+          await new Promise(resolve => setTimeout(resolve,900));
+        }
+        if (requestToken !== ankiAudioRequestToken) return;
+        if (!response || response.status !== 200) {
+          let detail = '';
+          try { detail = (await response.json()).error || ''; } catch (_) {}
+          throw new Error(detail || 'تعذّر تحميل الملف الصوتي.');
+        }
+        const audioBlob = await response.blob();
+        if (!audioBlob.size) throw new Error('ملف الصوت فارغ.');
+        objectUrl = URL.createObjectURL(audioBlob);
+        ankiAudioObjectUrls.set(cacheKey,objectUrl);
+      }
+      if (requestToken !== ankiAudioRequestToken) return;
+      ankiAudioPlayer.src = objectUrl;
+      await ankiAudioPlayer.play();
+      button.classList.remove('is-loading');
+      button.classList.add('is-playing');
+      button.textContent = '⏸';
+      button.setAttribute('aria-pressed','true');
+    } catch (error) {
+      if (requestToken !== ankiAudioRequestToken) return;
+      resetAnkiAudioButton(button);
+      ankiActiveAudioButton = null;
+      if (ankiAudioStatus) ankiAudioStatus.textContent =
+        error?.message || 'حدث خطأ أثناء تشغيل الصوت. حاول مرة أخرى.';
+    }
+  };
+
+  ankiAudioPlayer?.addEventListener('ended',() => {
+    resetAnkiAudioButton(ankiActiveAudioButton);
+    ankiActiveAudioButton = null;
+  });
+
+  const loadAnkiAudioStatus = async () => {
+    if (ankiAudioStatus) ankiAudioStatus.textContent = 'جارٍ التحقق من خدمة النطق…';
+    try {
+      const response = await fetch(ANKI_AUDIO_API + '/status',{cache:'no-store'});
+      if (!response.ok) throw new Error('Audio service unavailable');
+      const status = await response.json();
+      ankiAudioReady = status.configured === true;
+      ankiAudioVersion = String(status.version || '1');
+      for (const control of ankiAudioControls.values()) {
+        control.button.disabled = !ankiAudioReady;
+        control.button.title = ankiAudioReady
+          ? 'تشغيل التسجيل المحفوظ؛ التوليد يحدث مرة واحدة فقط عند الحاجة'
+          : 'يلزم إكمال إعداد محرك الصوت والتخزين';
+      }
+      const current = ankiQueue[0];
+      if (current) updateAnkiCardAudio(current,ankiLanguageSelect?.value || 'en');
+      if (ankiAudioStatus) ankiAudioStatus.textContent = ankiAudioReady
+        ? 'صوت عالي الجودة · يُولّد عند الحاجة ويُحفظ لإعادة استخدامه.'
+        : 'النطق عالي الجودة قيد الإعداد؛ لن نستخدم أصواتًا عشوائية من جهاز الزائر.';
+    } catch (_) {
+      ankiAudioReady = false;
+      if (ankiAudioStatus) ankiAudioStatus.textContent =
+        'النطق عالي الجودة لم يُفعّل بعد. ستظهر أزرار التشغيل بعد ربط محرك الصوت والتخزين.';
+    }
+  };
+  loadAnkiAudioStatus();
+
+
   const updateAnkiProgress = (feedback = ankiLastFeedback) => {
     const completed = Math.min(3, Math.max(0, ankiCompleted));
     if (ankiProgressValue) ankiProgressValue.textContent = completed + '/3';
@@ -293,6 +463,7 @@
       ankiExampleTranslation.textContent = card.exampleTranslation;
       ankiExampleTranslation.hidden = true;
     }
+    updateAnkiCardAudio(card,ankiLanguageSelect?.value || 'en');
     if (ankiImageSection && ankiImage) {
       ankiImageSection.hidden = !card.image;
       ankiImage.hidden = false;
@@ -379,6 +550,7 @@
     if (ankiFrontWord) ankiFrontWord.textContent = card.word;
     if (ankiBackWord) ankiBackWord.textContent = card.word;
     if (ankiPronunciation) { ankiPronunciation.textContent = card.pronunciation || ''; ankiPronunciation.hidden = !card.pronunciation; }
+    updateAnkiCardAudio(card,ankiLanguageSelect?.value || 'en');
     if (ankiInput) ankiInput.dir = /[\u0590-\u05FF]/.test(card.word) ? 'rtl' : 'ltr';
     if (ankiCardCount) ankiCardCount.textContent = 'البطاقة ' + Math.min(ankiCompleted + 1, 3) + ' من 3';
     updateAnkiProgress();
@@ -451,6 +623,9 @@
       if (!box) return;
       const show = box.hidden;
       box.hidden = !show;
+      const audioControl = ankiAudioControls.get(boxId);
+      if (audioControl?.wrapper) audioControl.wrapper.hidden = !show;
+      if (audioControl?.button) audioControl.button.hidden = !show;
       button.textContent = show ? '×' : '🌐';
       button.setAttribute('aria-expanded',String(show));
       button.setAttribute('aria-label',show?'إخفاء الترجمة':'إظهار الترجمة العربية');
