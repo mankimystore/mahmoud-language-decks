@@ -490,69 +490,32 @@ html.motion-ready .reveal-on-scroll.is-visible{opacity:1;transform:translate3d(0
 .socials .social-actions a.telegram-channel svg{color:#269bd6!important;fill:#269bd6!important}
 
 
-/* Fit the phone frame to the actual card content instead of leaving an empty viewport. */
+/* Keep one fixed phone height sized for the back face, on both card sides. */
 .anki-phone-shell.iphone-18-pro-max{
-  height:auto!important;
-  min-height:0!important;
-  max-height:none!important;
-  overflow:visible!important;
+  height:780px!important;
+  min-height:780px!important;
+  max-height:780px!important;
+  overflow:hidden!important;
 }
 .anki-phone-shell.iphone-18-pro-max>.frontContainer,
 .anki-phone-shell.iphone-18-pro-max>.backContainer{
-  flex:0 0 auto!important;
+  flex:1 1 auto!important;
   min-height:0!important;
-  overflow:visible!important;
-  overscroll-behavior:auto!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  overscroll-behavior:contain!important;
+  -webkit-overflow-scrolling:touch;
 }
 .anki-phone-shell.iphone-18-pro-max .anki-review-actions{
-  position:relative!important;
-  bottom:auto!important;
+  position:sticky!important;
+  bottom:0!important;
   margin-top:10px!important;
-  box-shadow:none!important;
+  box-shadow:0 -9px 22px rgba(0,0,0,.24)!important;
 }
-
-/* Restore the original simple channel-link layout, with recognizable brand-colored logos. */
-.socials .social-actions{
-  display:flex!important;
-  align-items:center!important;
-  justify-content:flex-start!important;
-  gap:24px!important;
-  flex-wrap:wrap!important;
-  margin-top:18px!important;
-}
-.socials .social-actions .channel-link{
-  display:inline-flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  gap:10px!important;
-  min-width:145px!important;
-  min-height:48px!important;
-  padding:8px 10px!important;
-  border:1px solid transparent!important;
-  border-radius:10px!important;
-  background:transparent!important;
-  color:var(--text)!important;
-  box-shadow:none!important;
-}
-.socials .social-actions .channel-link:hover{
-  transform:translateY(-2px);
-  background:var(--surface-soft)!important;
-  box-shadow:none!important;
-}
-.socials .social-actions .channel-link svg{
-  display:block!important;
-  width:30px!important;
-  height:30px!important;
-  flex:0 0 30px!important;
-  padding:0!important;
-  border-radius:0!important;
-  background:transparent!important;
-  stroke:none!important;
-}
-.socials .social-actions .youtube-channel svg{fill:#e62117!important}
-.socials .social-actions .whatsapp-channel svg{fill:#168b57!important}
-.socials .social-actions .telegram-channel svg{fill:#269bd6!important}
-@media(max-width:600px){
-  .socials .social-actions{display:flex!important;gap:8px!important}
-  .socials .social-actions .channel-link{min-width:0!important;flex:1 1 145px!important;width:auto!important}
+@media(max-width:480px){
+  .anki-phone-shell.iphone-18-pro-max{
+    height:780px!important;
+    min-height:780px!important;
+    max-height:780px!important;
+  }
 }
