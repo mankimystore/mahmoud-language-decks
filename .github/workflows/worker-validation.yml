@@ -1,0 +1,31 @@
+name: Worker source validation
+
+on:
+  pull_request:
+    paths:
+      - "automation/cloudflare-worker/**"
+      - ".github/workflows/worker-validation.yml"
+  push:
+    branches:
+      - manki-worker-hardening-v1
+    paths:
+      - "automation/cloudflare-worker/**"
+      - ".github/workflows/worker-validation.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check Worker JavaScript syntax
+        run: node --check automation/cloudflare-worker/src/index.js
+      - name: Verify required safety controls exist
+        run: |
+          grep -q "WHERE id = ? AND status = 'queued'" automation/cloudflare-worker/src/index.js
+          grep -q "recoverStaleTasks" automation/cloudflare-worker/src/index.js
+          grep -q "ADMIN_RUN_COOLDOWN_MS" automation/cloudflare-worker/src/index.js
+          grep -q 'path === "/reports"' automation/cloudflare-worker/src/index.js
+          grep -q 'path === "/tasks"' automation/cloudflare-worker/src/index.js
