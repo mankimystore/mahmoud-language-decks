@@ -48,6 +48,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
 .hero:after{content:"";position:absolute;z-index:-1;width:7px;height:7px;border-radius:50%;background:var(--accent);top:18%;right:13%;box-shadow:0 0 30px 8px #f4c9283b}
 .eyebrow{font:800 10px 'DM Sans';letter-spacing:2px;color:var(--blue);direction:ltr;text-align:right}
 .hero .eyebrow,.cta .eyebrow{color:var(--accent)}
+.hero-brand-logo{display:block;width:82px;height:82px;object-fit:contain;margin:0 0 22px auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,.22))}
+@media(max-width:760px){.hero-brand-logo{width:70px;height:70px;margin:0 auto 18px 0}}
 h1{font-size:clamp(43px,5.2vw,70px);line-height:1.22;letter-spacing:-1.8px;margin:18px 0 17px;font-weight:700}
 .hero h1 em{font-style:normal;color:var(--accent)}
 .hero>div:first-child>p{max-width:550px;color:#c1c2c7;font-size:14px;line-height:2.15;margin:0}
