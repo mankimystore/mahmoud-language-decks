@@ -166,6 +166,38 @@
   let ankiCompleted = 0;
   const ankiLanguageSelect = document.querySelector('#ankiLanguageSelect');
   const ankiDeckLabel = document.querySelector('#ankiDeckLabel');
+  const ankiProgressLabel = document.querySelector('#ankiProgressLabel');
+  const ankiProgressHint = document.querySelector('#ankiProgressHint');
+  const ankiProgressValue = document.querySelector('#ankiProgressValue');
+  const ankiProgressBar = document.querySelector('#ankiProgressBar');
+  const ankiProgressFill = document.querySelector('#ankiProgressFill');
+  let ankiLastFeedback = 'start';
+
+  const updateAnkiProgress = (feedback = ankiLastFeedback) => {
+    const completed = Math.min(3, Math.max(0, ankiCompleted));
+    if (ankiProgressValue) ankiProgressValue.textContent = completed + '/3';
+    if (ankiProgressFill) ankiProgressFill.style.width = (completed / 3 * 100) + '%';
+    if (ankiProgressBar) {
+      ankiProgressBar.setAttribute('aria-valuenow', String(completed));
+      ankiProgressBar.setAttribute('aria-valuetext', completed + ' من 3 بطاقات');
+    }
+    if (completed === 3 || feedback === 'complete') {
+      if (ankiProgressLabel) ankiProgressLabel.textContent = 'اكتمل التحدي!';
+      if (ankiProgressHint) ankiProgressHint.textContent = 'أنجزت البطاقات الثلاث. تستحق الاحتفال! 🎉';
+    } else if (feedback === 'again') {
+      if (ankiProgressLabel) ankiProgressLabel.textContent = 'التقدم محفوظ — جرّب مرة أخرى';
+      if (ankiProgressHint) ankiProgressHint.textContent = 'ولا يهمك؛ البطاقة هتظهر لك مرة ثانية. التكرار جزء من التعلّم.';
+    } else if (completed === 0) {
+      if (ankiProgressLabel) ankiProgressLabel.textContent = 'تحدي البطاقات الثلاث';
+      if (ankiProgressHint) ankiProgressHint.textContent = 'ابدأ بمحاولة كتابة الكلمة، ثم اكشف الإجابة.';
+    } else if (completed === 1) {
+      if (ankiProgressLabel) ankiProgressLabel.textContent = 'رائع! أنهيت أول بطاقة';
+      if (ankiProgressHint) ankiProgressHint.textContent = 'بطاقتان فقط وتصل إلى أول إنجاز لك.';
+    } else {
+      if (ankiProgressLabel) ankiProgressLabel.textContent = 'خطوة أخيرة!';
+      if (ankiProgressHint) ankiProgressHint.textContent = 'باقي بطاقة واحدة لتحصل على شارة الإنجاز.';
+    }
+  };
 
   const appendCompareSpan = (parent, className, value) => {
     const span = document.createElement('span');
@@ -212,8 +244,8 @@
     if (ankiBack) ankiBack.hidden = true;
     if (ankiInput) { ankiInput.value = ''; ankiInput.disabled = false; }
     if (ankiSubmit) { ankiSubmit.hidden = false; ankiSubmit.textContent = 'تحقّق من الإجابة ↵'; }
-    if (ankiOptionalTest) ankiOptionalTest.hidden = true;
-    if (ankiToggleTest) { ankiToggleTest.textContent = 'اختبر نفسك (اختياري)'; ankiToggleTest.setAttribute('aria-expanded','false'); }
+    if (ankiOptionalTest) ankiOptionalTest.hidden = false;
+    if (ankiToggleTest) { ankiToggleTest.textContent = 'إخفاء اختبار الكتابة'; ankiToggleTest.setAttribute('aria-expanded','true'); }
     clearAnkiResult();
     ankiReviewActions?.removeAttribute('hidden');
     ankiFinished?.setAttribute('hidden','');
@@ -339,7 +371,8 @@
       if (ankiBack) ankiBack.hidden = true;
       if (ankiFinished) ankiFinished.hidden = false;
       if (ankiCardCount) ankiCardCount.textContent = '3 / 3 completed';
-      if (ankiReviewState) ankiReviewState.textContent = 'ROUND FINISHED';
+      if (ankiReviewState) ankiReviewState.textContent = 'اكتملت الجولة';
+      updateAnkiProgress('complete');
       return;
     }
     if (ankiFinished) ankiFinished.hidden = true;
@@ -347,7 +380,8 @@
     if (ankiBackWord) ankiBackWord.textContent = card.word;
     if (ankiPronunciation) { ankiPronunciation.textContent = card.pronunciation || ''; ankiPronunciation.hidden = !card.pronunciation; }
     if (ankiInput) ankiInput.dir = /[\u0590-\u05FF]/.test(card.word) ? 'rtl' : 'ltr';
-    if (ankiCardCount) ankiCardCount.textContent = 'Card ' + Math.min(ankiCompleted + 1, 3) + ' / 3';
+    if (ankiCardCount) ankiCardCount.textContent = 'البطاقة ' + Math.min(ankiCompleted + 1, 3) + ' من 3';
+    updateAnkiProgress();
     resetAnkiFront();
   };
 
@@ -385,6 +419,7 @@
     }));
     ankiPosition = 0;
     ankiCompleted = 0;
+    ankiLastFeedback = 'start';
     warmAnkiQueue(ankiQueue);
     if (ankiDeckLabel) ankiDeckLabel.textContent = ankiDemoCards[language].deck;
     if (ankiCardCount) ankiCardCount.textContent = 'Card 1 / ' + ankiQueue.length;
@@ -396,7 +431,7 @@
     ankiOptionalTest.hidden = !ankiOptionalTest.hidden;
     const expanded = !ankiOptionalTest.hidden;
     ankiToggleTest.setAttribute('aria-expanded',String(expanded));
-    ankiToggleTest.textContent = expanded ? 'إخفاء الاختبار الاختياري' : 'اختبر نفسك (اختياري)';
+    ankiToggleTest.textContent = expanded ? 'إخفاء اختبار الكتابة' : 'أظهر اختبار الكتابة';
     if (expanded) ankiInput?.focus();
   });
   document.querySelector('#ankiSkipTest')?.addEventListener('click',showAnkiBack);
@@ -432,8 +467,8 @@
       const shellTopBefore = ankiDemoShell?.getBoundingClientRect().top ?? null;
       const current = ankiQueue.shift();
       if (!current) return;
-      if (button.dataset.ankiRating === 'again') ankiQueue.push(current);
-      else ankiCompleted++;
+      if (button.dataset.ankiRating === 'again') { ankiQueue.push(current); ankiLastFeedback = 'again'; }
+      else { ankiCompleted++; ankiLastFeedback = 'done'; }
       ankiPosition++;
       renderAnkiCard();
       if (shellTopBefore !== null) {
