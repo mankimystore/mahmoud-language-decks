@@ -356,8 +356,8 @@ html.motion-ready .reveal-on-scroll.is-visible{opacity:1;transform:translate3d(0
 .anki-phone-shell.iphone-18-pro-max{
   position:relative;
   width:min(100%,440px);
-  height:min(1020px,90svh);
-  min-height:720px;
+  height:min(900px,82svh);
+  min-height:640px;
   margin:0 auto;
   padding:24px 8px 9px;
   display:flex;
@@ -434,12 +434,12 @@ html.motion-ready .reveal-on-scroll.is-visible{opacity:1;transform:translate3d(0
 .anki-phone-shell.iphone-18-pro-max .topBar .deck{font-size:12px}
 @media(max-width:480px){
   .anki-template-demo{padding:8px}
-  .anki-phone-shell.iphone-18-pro-max{width:min(100%,430px);height:90svh;min-height:650px;border-radius:40px;border-width:6px;padding-top:23px}
+  .anki-phone-shell.iphone-18-pro-max{width:min(100%,430px);height:82svh;min-height:580px;border-radius:40px;border-width:6px;padding-top:23px}
   .anki-phone-shell.iphone-18-pro-max .anki-image-window,
   .anki-phone-shell.iphone-18-pro-max .anki-demo-image{height:170px}
 }
 @media(max-height:700px){
-  .anki-phone-shell.iphone-18-pro-max{height:92svh;min-height:600px}
+  .anki-phone-shell.iphone-18-pro-max{height:86svh;min-height:520px}
 }
 @media(prefers-reduced-motion:reduce){.anki-phone-shell.iphone-18-pro-max *{scroll-behavior:auto}}
 
@@ -451,3 +451,12 @@ html.motion-ready .reveal-on-scroll.is-visible{opacity:1;transform:translate3d(0
 /* Softer carousel transitions: calm motion and less visual strain */
 .deck-card{transition:transform .22s ease-out,opacity .22s ease-out,box-shadow .25s,border-color .25s}
 @media(prefers-reduced-motion:reduce){.deck-card{transition:none}}
+
+/* Clear, brand-recognizable contact actions */
+.contact-actions .contact-link{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding-inline:18px}
+.contact-actions .contact-link svg{width:21px;height:21px;flex:0 0 21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.contact-actions .whatsapp-link{background:#168b57;border-color:#168b57;color:#fff}
+.contact-actions .whatsapp-link svg{fill:none}
+.contact-actions .telegram-link{color:#269bd6;border-color:#269bd655}
+.contact-actions .email-link{color:var(--text)}
+@media(max-width:600px){.contact-actions .contact-link{width:100%;justify-content:flex-start}}
