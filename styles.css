@@ -462,72 +462,83 @@ html.motion-ready .reveal-on-scroll.is-visible{opacity:1;transform:translate3d(0
 @media(max-width:600px){.contact-actions .contact-link{width:100%;justify-content:flex-start}}
 
 
-/* Social channels use the same platform-specific visual language as direct contact. */
-.socials .social-actions .channel-link{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding-inline:18px;border:1px solid transparent;font-weight:700;transition:transform .2s,filter .2s,box-shadow .2s}
-.socials .social-actions .channel-link:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 8px 20px rgba(0,0,0,.12)}
-.socials .social-actions .channel-link svg{width:21px;height:21px;flex:0 0 21px;fill:currentColor;stroke:none}
-.socials .social-actions .youtube-channel{background:#e62117;border-color:#e62117;color:#fff}
-.socials .social-actions .whatsapp-channel{background:#168b57;border-color:#168b57;color:#fff}
-.socials .social-actions .telegram-channel{background:#269bd6;border-color:#269bd6;color:#fff}
-@media(max-width:600px){.socials .social-actions .channel-link{width:100%;justify-content:flex-start}}
-
-
-/* Brand-colored channel marks, clearly visible on their button backgrounds. */
-.socials .social-actions .channel-link svg{
-  width:29px;height:29px;flex-basis:29px;
-  padding:4px;border-radius:8px;
-  background:#fff;
+/* Social channels: simple text links with transparent, brand-colored marks. */
+.socials .social-actions{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  flex-wrap:wrap;
+  gap:24px;
+  margin-top:18px;
 }
-.socials .social-actions .youtube-channel svg{fill:#e62117}
-.socials .social-actions .whatsapp-channel svg{fill:#168b57}
+.socials .social-actions .channel-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-width:145px;
+  min-height:48px;
+  padding:8px 10px;
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  color:var(--text);
+  box-shadow:none;
+  font-weight:700;
+  transition:transform .18s ease,opacity .18s ease;
+}
+.socials .social-actions .channel-link:hover{
+  transform:translateY(-2px);
+  opacity:.88;
+  background:transparent;
+  box-shadow:none;
+}
+.socials .social-actions .channel-link svg{
+  display:block;
+  width:30px;
+  height:30px;
+  flex:0 0 30px;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  stroke:none;
+}
+.socials .social-actions .youtube-channel svg{fill:#ff0000}
+.socials .social-actions .whatsapp-channel svg{fill:#25d366}
 .socials .social-actions .telegram-channel svg{fill:#269bd6}
+@media(max-width:600px){
+  .socials .social-actions{gap:8px}
+  .socials .social-actions .channel-link{min-width:0;flex:1 1 145px;width:auto}
+}
 
-
-/* Explicit platform colors for channel marks; keep phone width unchanged. */
-.socials .social-actions a.channel-link svg{display:block!important;width:30px!important;height:30px!important;flex:0 0 30px!important;padding:5px!important;border-radius:8px!important;background:#fff!important;fill:currentColor!important;stroke:none!important}
-.socials .social-actions a.youtube-channel svg{color:#e62117!important;fill:#e62117!important}
-.socials .social-actions a.whatsapp-channel svg{color:#168b57!important;fill:#168b57!important}
-.socials .social-actions a.telegram-channel svg{color:#269bd6!important;fill:#269bd6!important}
-
-
-/* Keep one fixed phone height sized for the back face, on both card sides. */
+/* Fixed phone frame: one height on both faces, calibrated to the complete back face. */
 .anki-phone-shell.iphone-18-pro-max{
-  height:780px!important;
-  min-height:780px!important;
-  max-height:780px!important;
-  overflow:hidden!important;
+  height:720px;
+  min-height:720px;
+  max-height:720px;
+  overflow:hidden;
 }
 .anki-phone-shell.iphone-18-pro-max>.frontContainer,
 .anki-phone-shell.iphone-18-pro-max>.backContainer{
-  flex:1 1 auto!important;
-  min-height:0!important;
-  overflow-y:auto!important;
-  overflow-x:hidden!important;
-  overscroll-behavior:contain!important;
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
   -webkit-overflow-scrolling:touch;
 }
 .anki-phone-shell.iphone-18-pro-max .anki-review-actions{
-  position:sticky!important;
-  bottom:0!important;
-  margin-top:10px!important;
-  box-shadow:0 -9px 22px rgba(0,0,0,.24)!important;
+  position:sticky;
+  bottom:0;
+  margin-top:10px;
+  box-shadow:0 -9px 22px rgba(0,0,0,.24);
 }
 @media(max-width:480px){
   .anki-phone-shell.iphone-18-pro-max{
-    height:780px!important;
-    min-height:780px!important;
-    max-height:780px!important;
+    height:720px;
+    min-height:720px;
+    max-height:720px;
   }
 }
-
-
-/* Remove the unwanted white tiles behind social channel logos. */
-.socials .social-actions a.channel-link svg{
-  background:transparent!important;
-  padding:0!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-}
-.socials .social-actions a.youtube-channel svg{fill:#e62117!important}
-.socials .social-actions a.whatsapp-channel svg{fill:#25D366!important}
-.socials .social-actions a.telegram-channel svg{fill:#269bd6!important}
