@@ -619,3 +619,28 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .deck-carousel img{
   -webkit-user-drag:none;
 }
+
+
+/* Simple native deck strip: no 3D hit-testing or pointer interception. */
+.deck-carousel{
+  perspective:none;
+  cursor:auto;
+  touch-action:pan-x;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:auto;
+  mask-image:none;
+  scroll-behavior:smooth;
+}
+.deck-track,.deck-carousel .cards{transform-style:flat;}
+.deck-carousel .deck-card{
+  backface-visibility:visible;
+  -webkit-backface-visibility:visible;
+  transform:none!important;
+  opacity:1!important;
+  z-index:auto!important;
+}
+.deck-carousel .deck-card:hover{transform:translateY(-3px)!important;}
+.deck-carousel,.deck-carousel *{
+  -webkit-user-select:text;
+  user-select:text;
+}
