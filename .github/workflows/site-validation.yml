@@ -1,0 +1,186 @@
+name: Storefront content validation
+
+on:
+  pull_request:
+    paths:
+      - "index.html"
+      - "styles.css"
+      - "script.js"
+      - "i18n.js"
+      - "llms.txt"
+      - "decks/**"
+      - ".github/workflows/site-validation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "styles.css"
+      - "script.js"
+      - "i18n.js"
+      - "llms.txt"
+      - "decks/**"
+      - ".github/workflows/site-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-storefront:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check script.js
+          node --check i18n.js
+
+      - name: Validate full-deck quantities, HTML, metadata and CSS
+        run: |
+          python3 - <<'PY'
+          import json
+          import re
+          from collections import Counter
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          EXPECTED = {
+              "english": ("7000 English Vocabulary", 7000),
+              "german-a1": ("German A1 – Core Vocabulary", 1250),
+              "french": ("French 3000", 3000),
+              "italian": ("Italian 3500", 3500),
+              "chinese": ("4500 Chinese Vocabulary", 4500),
+              "japanese": ("Japanese 4500", 4500),
+              "hebrew": ("Hebrew 3000", 3000),
+              "spanish": ("Spanish 3500", 3500),
+              "turkish": ("Turkish 3000", 3000),
+          }
+
+          LABELS = {
+              "cards": "عدد البطاقات في الرزمة الكاملة",
+              "audio": "عدد الملفات الصوتية في الرزمة الكاملة (3 لكل بطاقة)",
+              "images": "عدد الصور في الرزمة الكاملة (صورة واحدة لكل بطاقة)",
+          }
+
+          def assert_true(condition, message):
+              if not condition:
+                  raise SystemExit(message)
+
+          def html_ids_and_links(path, source):
+              class Check(HTMLParser):
+                  def __init__(self):
+                      super().__init__(convert_charrefs=True)
+                      self.ids = []
+                      self.fragments = []
+
+                  def handle_starttag(self, tag, attrs):
+                      attrs = dict(attrs)
+                      if attrs.get("id"):
+                          self.ids.append(attrs["id"])
+                      href = attrs.get("href", "")
+                      if href.startswith("#") and len(href) > 1:
+                          self.fragments.append(href[1:])
+
+              parser = Check()
+              parser.feed(source)
+              duplicates = [key for key, value in Counter(parser.ids).items() if value > 1]
+              missing = sorted(set(parser.fragments) - set(parser.ids))
+              assert_true(not duplicates, f"{path}: duplicate IDs: {duplicates}")
+              assert_true(not missing, f"{path}: broken anchors: {missing}")
+
+          def json_ld_blocks(source, path):
+              blocks = re.findall(
+                  r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
+                  source, flags=re.I | re.S
+              )
+              parsed = []
+              for index, block in enumerate(blocks, 1):
+                  try:
+                      parsed.append(json.loads(block.strip()))
+                  except Exception as exc:
+                      raise SystemExit(f"{path}: invalid JSON-LD block {index}: {exc}")
+              return parsed
+
+          def property_values(resource):
+              result = {}
+              for item in resource.get("additionalProperty", []):
+                  if isinstance(item, dict):
+                      result[item.get("name")] = item.get("value")
+              return result
+
+          # Validate the home catalogue and all nine deck detail pages.
+          home = Path("index.html").read_text(encoding="utf-8")
+          html_ids_and_links("index.html", home)
+          home_json = json_ld_blocks(home, "index.html")
+          item_list = next((x for x in home_json if x.get("@type") == "ItemList"), None)
+          assert_true(item_list is not None, "Homepage ItemList schema is missing.")
+          entries = {row.get("item", {}).get("name"): row.get("item", {}) for row in item_list.get("itemListElement", [])}
+          for key, (name, count) in EXPECTED.items():
+              item = entries.get(name)
+              assert_true(item is not None, f"Homepage ItemList is missing {name}.")
+              props = property_values(item)
+              assert_true(props.get("Full deck cards") == count, f"Homepage schema: wrong card count for {name}.")
+              assert_true(props.get("Audio files (3 per card)") == count * 3, f"Homepage schema: wrong audio count for {name}.")
+              assert_true(props.get("Images (1 per card)") == count, f"Homepage schema: wrong image count for {name}.")
+
+              path = Path(f"decks/{key}.html")
+              source = path.read_text(encoding="utf-8")
+              html_ids_and_links(str(path), source)
+              resources = json_ld_blocks(source, str(path))
+              resource = next((x for x in resources if x.get("@type") == "LearningResource"), None)
+              assert_true(resource is not None, f"{path}: LearningResource schema is missing.")
+              props = property_values(resource)
+              assert_true(props.get("Full deck cards") == count, f"{path}: wrong full card count in schema.")
+              assert_true(props.get("Audio files (3 per card)") == count * 3, f"{path}: wrong full audio count in schema.")
+              assert_true(props.get("Images (1 per card)") == count, f"{path}: wrong full image count in schema.")
+
+              for label, expected in [
+                  (LABELS["cards"], count),
+                  (LABELS["audio"], count * 3),
+                  (LABELS["images"], count),
+              ]:
+                  pattern = re.escape("<span>" + label + "</span>") + r"\s*<strong>([\d,]+)</strong>"
+                  match = re.search(pattern, source)
+                  assert_true(match is not None, f"{path}: missing visible metric: {label}")
+                  actual = int(match.group(1).replace(",", ""))
+                  assert_true(actual == expected, f"{path}: {label} should be {expected}, got {actual}")
+
+          # Every homepage product card must expose the same complete totals.
+          articles = re.findall(r'<article class="deck-card"[\s\S]*?</article>', home)
+          assert_true(len(articles) == 9, f"Expected 9 homepage product cards, got {len(articles)}.")
+          for name, count in EXPECTED.values():
+              article = next((x for x in articles if f"<h3>{name}</h3>" in x), None)
+              assert_true(article is not None, f"Homepage product card not found: {name}")
+              values = [int(x.replace(",", "")) for x in re.findall(r'<strong dir="ltr">([\d,]+)</strong>', article)]
+              assert_true(values == [count, count * 3, count], f"Homepage card totals are wrong for {name}: {values}")
+
+          # Full-deck counts must be described distinctly from AnkiWeb preview metadata.
+          llms = Path("llms.txt").read_text(encoding="utf-8")
+          assert_true("not the full deck" in llms, "llms.txt must distinguish free previews from full decks.")
+          assert_true("21,000 audio files" in llms and "13,500 audio files" in llms, "llms.txt is missing full audio totals.")
+
+          # CSS must have balanced braces after removing comments and quoted strings.
+          css = Path("styles.css").read_text(encoding="utf-8")
+          cleaned = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+          cleaned = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'', "", cleaned)
+          balance = 0
+          for char in cleaned:
+              if char == "{":
+                  balance += 1
+              elif char == "}":
+                  balance -= 1
+                  assert_true(balance >= 0, "styles.css has an unmatched closing brace.")
+          assert_true(balance == 0, "styles.css has unmatched braces.")
+
+          print("PASS: 9 full-deck card counts")
+          print("PASS: 27 calculated audio/image totals")
+          print("PASS: homepage cards and JSON-LD")
+          print("PASS: all deck detail pages and JSON-LD")
+          print("PASS: HTML IDs and in-page links")
+          print("PASS: llms.txt distinguishes samples from full decks")
+          print("PASS: CSS structure and JavaScript syntax")
+          PY
