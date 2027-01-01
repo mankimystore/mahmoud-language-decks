@@ -185,14 +185,14 @@ jobs:
               "Spanish 3500": 3500,
               "Turkish 3000": 3000,
           }
-          articles = re.findall(r'<article class="deck-card"[\\s\\S]*?</article>', html)
+          articles = re.findall(r'<article class="deck-card"[\s\S]*?</article>', html)
           if len(articles) != 9:
               raise SystemExit("Homepage must retain all nine product cards.")
           for name, cards in expected.items():
               article = next((item for item in articles if f"<h3>{name}</h3>" in item), None)
               if article is None:
                   raise SystemExit("A product card was removed or renamed: " + name)
-              metrics = [int(value.replace(",", "")) for value in re.findall(r'<strong dir="ltr">([\\d,]+)</strong>', article)]
+              metrics = [int(value.replace(",", "")) for value in re.findall(r'<strong dir="ltr">([\d,]+)</strong>', article)]
               if metrics != [cards, cards * 3, cards]:
                   raise SystemExit("Full-deck card/audio/image totals changed for " + name)
 
