@@ -546,3 +546,25 @@ html.motion-ready .reveal-on-scroll.is-visible{opacity:1;transform:translate3d(0
 /* Transparent custom brand mark in the site header. */
 .brand .brand-logo{display:block;width:54px;height:54px;object-fit:contain;flex:0 0 54px}
 @media(max-width:420px){.brand .brand-logo{width:48px;height:48px;flex-basis:48px}}
+
+
+/* Temporary dimension calibration panel — remove after selecting final dimensions. */
+.anki-dimension-lab{
+  width:min(100%,560px);
+  margin:18px auto 22px;
+  padding:16px 18px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--surface);
+  color:var(--text);
+  box-shadow:var(--shadow);
+}
+.anki-dimension-heading{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.anki-dimension-heading strong{font-size:13px}
+.anki-dimension-heading span,.anki-dimension-lab p{font-size:10px;color:var(--muted);margin:0}
+.anki-dimension-lab>label{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;font-weight:700;margin:12px 0 5px}
+.anki-dimension-lab output{direction:ltr;font:700 12px 'DM Sans';color:var(--blue)}
+.anki-dimension-control{display:grid;grid-template-columns:minmax(0,1fr) 82px;gap:12px;align-items:center;direction:ltr}
+.anki-dimension-control input[type=range]{width:100%;accent-color:var(--blue)}
+.anki-dimension-control input[type=number]{width:82px;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:var(--surface-soft);color:var(--text);font:600 12px 'DM Sans'}
+.anki-dimension-lab p{margin-top:12px;direction:rtl}
