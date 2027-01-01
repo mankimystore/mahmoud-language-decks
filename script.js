@@ -46,10 +46,10 @@
   // Demo records mirror the fields in the user's Anki card template.
   // They are illustrative examples, not imported from the shared deck file.
   const ankiDemoCards = {
-    en:{deck:'English · United Kingdom',cards:[
-      {word:'Big Ben',translation:'بيغ بن · برج الساعة في لندن',meaning:'The famous clock tower in London.',meaningTranslation:'برج الساعة الشهير في لندن.',example:'Big Ben is a famous London landmark.',exampleTranslation:'بيغ بن معلم شهير في لندن.',image:'https://upload.wikimedia.org/wikipedia/commons/2/2d/Big_Ben_and_Palace_of_Westminister_London_2016_09.JPG',imageAlt:'Big Ben and the Palace of Westminster in London',imageSource:'https://commons.wikimedia.org/wiki/File:Big_Ben_and_Palace_of_Westminister_London_2016_09.JPG'},
-      {word:'Fish and chips',translation:'سمك وبطاطس مقلية',meaning:'A classic British meal of battered fish and fried potatoes.',meaningTranslation:'وجبة بريطانية شهيرة من السمك المقلي والبطاطس.',example:'Fish and chips is a classic British meal.',exampleTranslation:'السمك والبطاطس المقلية وجبة بريطانية تقليدية.',image:'https://harryramsdens.co.uk/sites/harryramsdens/files/styles/large/public/images/61673161af85c8b8c942b79fbb1b566d9f9fbe84-1500x1000.jpg?itok=5JK1kBDt',imageAlt:'Traditional British fish and chips',imageSource:'https://harryramsdens.co.uk/locations?service=1'},
-      {word:'Double-decker bus',translation:'حافلة لندن ذات الطابقين',meaning:'The famous red two-level bus seen on London streets.',meaningTranslation:'الحافلة الحمراء الشهيرة ذات الطابقين في شوارع لندن.',example:'A red double-decker bus is passing the station.',exampleTranslation:'تمر حافلة حمراء ذات طابقين بجوار المحطة.',image:'https://images.delfi.lt/media-api-image-cropper/v1/7ce77430-7baf-11ed-a628-f15cb6709fa2.jpg?fx=0.5&fy=0.25&h=800&w=1200',imageAlt:'A red London double-decker bus',imageSource:'https://www.delfi.lt/'}
+    en:{deck:'American English · USA',cards:[
+      {word:'Apple',translation:'تفاحة',meaning:'A round fruit with red, green, or yellow skin.',meaningTranslation:'فاكهة مستديرة ذات قشرة حمراء أو خضراء أو صفراء.',example:'I eat an apple every day.',exampleTranslation:'آكل تفاحة كل يوم.',image:'https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?auto=format&fit=crop&w=1200&q=85',imageFallback:'https://images.unsplash.com/photo-1565794104797-bdabb8e04ba6?auto=format&fit=crop&w=1200&q=85',imageAlt:'A real close-up photograph of a fresh red apple',imageSource:'https://unsplash.com/photos/red-apple-fruit-I58f47LRQYM'},
+      {word:'Hamburger',translation:'هامبرجر',meaning:'A sandwich made with a cooked patty inside a bun.',meaningTranslation:'شطيرة تحتوي على قطعة لحم مطهية داخل خبز دائري.',example:'He ordered a hamburger and fries.',exampleTranslation:'طلب هامبرجر وبطاطس مقلية.',image:'https://images.unsplash.com/photo-1610970878459-a0e464d7592b?auto=format&fit=crop&w=1200&q=85',imageFallback:'https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=1200&q=85',imageAlt:'A real photograph of an American-style cheeseburger',imageSource:'https://unsplash.com/photos/burger-with-lettuce-and-tomato-5ZR4DxAG3RQ'},
+      {word:'School bus',translation:'حافلة مدرسية',meaning:'A yellow bus that takes students to and from school.',meaningTranslation:'حافلة صفراء تنقل الطلاب من وإلى المدرسة.',example:'The school bus arrives at seven.',exampleTranslation:'تصل الحافلة المدرسية في الساعة السابعة.',image:'https://images.unsplash.com/photo-1714477136898-7db3f2088e1b?auto=format&fit=crop&w=1200&q=85',imageFallback:'https://images.unsplash.com/photo-1714477136898-7db3f2088e1b?auto=format&fit=crop&w=1200&q=85',imageAlt:'A real photograph of a yellow school bus in New York',imageSource:'https://unsplash.com/photos/a-yellow-school-bus-driving-down-a-city-street-7jnEJX3pQ5w'}
     ]},
     de:{deck:'Deutsch · Germany',cards:[
       {word:'Bratwurst',translation:'نقانق ألمانية مشوية',meaning:'A traditional German sausage, often grilled.',meaningTranslation:'نقانق ألمانية تقليدية، وغالبًا ما تكون مشوية.',example:'Bratwurst is popular at German markets.',exampleTranslation:'نقانق برات فورست مشهورة في الأسواق الألمانية.',image:'https://a.cdn-hotels.com/gdcs/production124/d128/075041f0-5e41-4aa0-aa8f-7bc74a6c15db.jpg',imageAlt:'German bratwurst served with sauerkraut and potatoes',imageSource:'https://www.hotels.com/go/germany/great-restaurants-nuremberg'},
@@ -108,6 +108,7 @@
   const ankiExampleTranslation = document.querySelector('#exampleTranslation');
   const ankiImageSection = document.querySelector('#ankiImageSection');
   const ankiImage = document.querySelector('#ankiImage');
+  const ankiImageCredit = document.querySelector('#ankiImageCredit');
 
   const ankiOptionalTest = document.querySelector('#ankiOptionalTest');
   const ankiToggleTest = document.querySelector('#ankiToggleTest');
@@ -218,17 +219,30 @@
     }
     if (ankiImageSection && ankiImage) {
       ankiImageSection.hidden = !card.image;
-      ankiImage.classList.remove('is-fallback');
-      ankiImage.onerror = () => {
-        if (ankiImage.dataset.fallbackUsed === 'yes') return;
-        ankiImage.dataset.fallbackUsed = 'yes';
-        ankiImage.classList.add('is-fallback');
-        ankiImage.src = './assets/cards/fallback.svg';
-      };
-      ankiImage.onload = () => { ankiImage.dataset.fallbackUsed = ''; };
-      ankiImage.src = card.image;
+      ankiImage.hidden = false;
+      ankiImage.style.display = 'block';
+      ankiImage.dataset.fallbackUsed = '';
       ankiImage.alt = card.imageAlt || card.word;
-      ankiImage.style.transform = 'translateX(-' + ((card.panelIndex / 27) * 100) + '%)';
+      ankiImage.onerror = () => {
+        if (card.imageFallback && ankiImage.dataset.fallbackUsed !== 'yes') {
+          ankiImage.dataset.fallbackUsed = 'yes';
+          ankiImage.src = card.imageFallback;
+          return;
+        }
+        ankiImage.hidden = true;
+        const note = ankiImageSection.querySelector('.anki-image-local-note');
+        if (note) note.textContent = 'تعذّر تحميل الصورة من مصدرها.';
+      };
+      ankiImage.onload = () => {
+        ankiImage.hidden = false;
+        const note = ankiImageSection.querySelector('.anki-image-local-note');
+        if (note) note.textContent = 'صورة فوتوغرافية';
+      };
+      ankiImage.src = card.image;
+      if (ankiImageCredit) {
+        ankiImageCredit.href = card.imageSource || card.image;
+        ankiImageCredit.hidden = !card.imageSource;
+      }
     }
     document.querySelector('#meaningToggle')?.setAttribute('aria-expanded','false');
     document.querySelector('#exampleToggle')?.setAttribute('aria-expanded','false');
@@ -295,14 +309,10 @@
 
   const restartAnkiDemo = () => {
     const language = ankiDemoCards[ankiLanguageSelect?.value] ? ankiLanguageSelect.value : 'en';
-    const languageOrder = {en:0,de:1,fr:2,it:3,zh:4,ja:5,he:6,es:7,tr:8};
     ankiQueue = ankiDemoCards[language].cards.map((card,index) => ({
       ...card,
       index,
-      image:'./assets/cards/country-panels.svg',
-      panelIndex:languageOrder[language] * 3 + index,
-      imageSource:'',
-      imageAlt:card.word
+      imageAlt:card.imageAlt || card.word
     }));
     ankiPosition = 0;
     ankiCompleted = 0;
