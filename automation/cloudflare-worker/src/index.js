@@ -295,6 +295,9 @@ async function executeTask(task, env) {
             "Do not invent price, discount, ratings, testimonials, customer numbers, sales, availability, delivery promises, analytics, rankings, or unsupported product features.",
             "Keep every real AnkiWeb and Telegram destination unchanged unless the current code proves it is broken.",
             "Preserve Arabic RTL, the 10-language interface, accessibility, responsive behavior, and all existing product facts.",
+            "Never change, delete, rename, round, or infer the full-deck product quantities. Preserve the exact card, audio, and image totals shown in the catalogue and JSON-LD.",
+            "The full-deck counts are fixed: English 7000 cards / 21000 audio / 7000 images; German 1250 / 3750 / 1250; French 3000 / 9000 / 3000; Italian 3500 / 10500 / 3500; Chinese 4500 / 13500 / 4500; Japanese 4500 / 13500 / 4500; Hebrew 3000 / 9000 / 3000; Spanish 3500 / 10500 / 3500; Turkish 3000 / 9000 / 3000.",
+            "Every full card has exactly 3 audio files and 1 image. Never substitute the smaller public AnkiWeb sample counts for the full-deck totals or label sample metadata as full-deck data.",
             "Focus on clearer product value, sample-to-order journey, trust through verifiable information, and mobile conversion.",
             "If the evidence does not justify a high-confidence small improvement, choose no_op."
           ].join(" ")
