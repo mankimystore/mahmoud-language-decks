@@ -549,22 +549,3 @@ html.motion-ready .reveal-on-scroll.is-visible{opacity:1;transform:translate3d(0
 
 
 /* Temporary manual height calibration panel — remove after selecting final height. */
-.anki-dimension-lab{
-  width:min(100%,560px);
-  margin:18px auto 22px;
-  padding:16px 18px;
-  border:1px solid var(--line);
-  border-radius:14px;
-  background:var(--surface);
-  color:var(--text);
-  box-shadow:var(--shadow);
-}
-.anki-dimension-heading{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px;flex-wrap:wrap}
-.anki-dimension-heading strong{font-size:13px}
-.anki-dimension-heading span,.anki-dimension-lab p{font-size:10px;color:var(--muted);margin:0}
-.anki-height-entry{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.anki-height-entry label{font-size:12px;font-weight:700}
-.anki-height-entry input{width:120px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-soft);color:var(--text);font:600 13px 'DM Sans';direction:ltr}
-.anki-height-entry button{padding:8px 20px;border:0;border-radius:8px;background:var(--accent);color:#17191d;font-weight:800;cursor:pointer}
-.anki-height-entry button:hover{filter:brightness(1.06)}
-.anki-dimension-lab p{margin-top:11px;direction:rtl}
