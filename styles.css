@@ -77,6 +77,7 @@ h1{font-size:clamp(43px,5.2vw,70px);line-height:1.22;letter-spacing:-1.8px;margi
 .stats b{font:800 29px 'DM Sans';letter-spacing:-1px;color:var(--text)}
 .stats div:first-child b{color:var(--accent)}
 .stats span{font-size:11px;color:var(--muted)}
+.stats small{font-size:10px;color:var(--muted);margin-top:3px;line-height:1.4}
 .stats p{font-size:10px;color:var(--muted);margin:0}
 .section{padding:88px max(calc((100vw - var(--container))/2),5vw);background:var(--bg)}
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:35px}
