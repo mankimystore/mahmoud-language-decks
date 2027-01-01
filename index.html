@@ -165,5 +165,34 @@
 <div class="sample-modal" id="sampleModal" hidden role="dialog" aria-modal="true" aria-labelledby="sampleTitle"><div class="sample-dialog"><button class="sample-close" type="button" aria-label="إغلاق">×</button><h2 id="sampleTitle">عينة من البطاقات</h2><p class="sample-deck-name" id="sampleDeckName"></p><div class="sample-status" aria-live="polite"></div><div class="sample-content"></div></div></div>
 </main>
 <footer><b>Manki Language Decks</b><span>© 2027</span><a href="https://www.youtube.com/@Manki_my_store" target="_blank" rel="noopener">YouTube ↗</a><a href="https://whatsapp.com/channel/0029VbEaL0e9cDDQtILHls3N" target="_blank" rel="noopener">WhatsApp ↗</a><a href="https://t.me/anki7j" target="_blank" rel="noopener">Telegram ↗</a><a href="https://ankiweb.net/shared/by-author/2045023921" target="_blank" rel="noopener">AnkiWeb ↗</a></footer>
-<script src="script.js?v=20270101-refine3d2"></script>
+<script src="script.js?v=20270101-heightfix2"></script>
+<script>
+(() => {
+  const shell = document.querySelector(".anki-phone-shell.iphone-18-pro-max");
+  const input = document.getElementById("ankiHeightNumber");
+  const button = document.getElementById("ankiApplyHeight");
+  const status = document.getElementById("ankiDimensionStatus");
+  if (!shell || !input || !button) return;
+  const apply = () => {
+    const raw = input.value.trim();
+    const value = Number(raw);
+    if (raw === "" || !Number.isFinite(value) || value < 400 || value > 1800) {
+      if (status) status.textContent = "أدخل ارتفاعًا صحيحًا بين 400 و1800 px.";
+      input.focus();
+      return;
+    }
+    const px = Math.round(value) + "px";
+    input.value = String(Math.round(value));
+    shell.style.setProperty("height", px, "important");
+    shell.style.setProperty("min-height", px, "important");
+    shell.style.setProperty("max-height", px, "important");
+    shell.dataset.customHeight = String(Math.round(value));
+    if (status) status.textContent = "تم تطبيق الارتفاع: " + px;
+  };
+  button.addEventListener("click", apply);
+  input.addEventListener("keydown", event => {
+    if (event.key === "Enter") { event.preventDefault(); apply(); }
+  });
+})();
+</script>
 </body></html>
