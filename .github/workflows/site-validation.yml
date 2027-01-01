@@ -10,6 +10,9 @@ on:
       - "llms.txt"
       - "decks/**"
       - ".github/workflows/site-validation.yml"
+      - "automation/cloudflare-worker/**"
+      - ".github/workflows/autonomous-storefront-agent.yml"
+      - ".github/workflows/worker-validation.yml"
   push:
     branches: [main]
     paths:
@@ -20,6 +23,9 @@ on:
       - "llms.txt"
       - "decks/**"
       - ".github/workflows/site-validation.yml"
+      - "automation/cloudflare-worker/**"
+      - ".github/workflows/autonomous-storefront-agent.yml"
+      - ".github/workflows/worker-validation.yml"
 
 permissions:
   contents: read
@@ -38,6 +44,11 @@ jobs:
         run: |
           node --check script.js
           node --check i18n.js
+      - name: Check Worker syntax and automation workflow YAML
+        run: |
+          node --check automation/cloudflare-worker/src/index.js
+          ruby -e 'require "yaml"; ARGV.each { |path| YAML.parse_file(path); puts "PASS: " + path }' .github/workflows/autonomous-storefront-agent.yml .github/workflows/worker-validation.yml
+          grep -q "Never change, delete, rename, round, or infer the full-deck product quantities" automation/cloudflare-worker/src/index.js
 
       - name: Validate full-deck quantities, HTML, metadata and CSS
         run: |
