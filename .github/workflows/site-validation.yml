@@ -160,7 +160,7 @@ jobs:
 
           # Full-deck counts must be described distinctly from AnkiWeb preview metadata.
           llms = Path("llms.txt").read_text(encoding="utf-8")
-          assert_true("not the full deck" in llms, "llms.txt must distinguish free previews from full decks.")
+          assert_true("do not represent the full deck" in llms, "llms.txt must distinguish free previews from full decks.")
           assert_true("21,000 audio files" in llms and "13,500 audio files" in llms, "llms.txt is missing full audio totals.")
 
           # CSS must have balanced braces after removing comments and quoted strings.
