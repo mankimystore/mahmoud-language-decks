@@ -173,6 +173,48 @@ jobs:
           print("PASS: HTML IDs and in-page links")
           print("PASS: title, description, and canonical metadata")
           print("PASS: " + str(len(parser.json_ld)) + " JSON-LD blocks")
+          # Preserve all creator-confirmed full-deck quantities in the homepage.
+          expected = {
+              "7000 English Vocabulary": 7000,
+              "German A1 – Core Vocabulary": 1250,
+              "French 3000": 3000,
+              "Italian 3500": 3500,
+              "4500 Chinese Vocabulary": 4500,
+              "Japanese 4500": 4500,
+              "Hebrew 3000": 3000,
+              "Spanish 3500": 3500,
+              "Turkish 3000": 3000,
+          }
+          articles = re.findall(r'<article class="deck-card"[\\s\\S]*?</article>', html)
+          if len(articles) != 9:
+              raise SystemExit("Homepage must retain all nine product cards.")
+          for name, cards in expected.items():
+              article = next((item for item in articles if f"<h3>{name}</h3>" in item), None)
+              if article is None:
+                  raise SystemExit("A product card was removed or renamed: " + name)
+              metrics = [int(value.replace(",", "")) for value in re.findall(r'<strong dir="ltr">([\\d,]+)</strong>', article)]
+              if metrics != [cards, cards * 3, cards]:
+                  raise SystemExit("Full-deck card/audio/image totals changed for " + name)
+
+          item_list = next((json.loads(block) for block in parser.json_ld
+                            if block.strip() and json.loads(block).get("@type") == "ItemList"), None)
+          if item_list is None:
+              raise SystemExit("Homepage full-deck catalogue schema is missing.")
+          schema_items = {row.get("item", {}).get("name"): row.get("item", {})
+                          for row in item_list.get("itemListElement", [])}
+          for name, cards in expected.items():
+              item = schema_items.get(name)
+              if not item:
+                  raise SystemExit("Homepage structured data is missing " + name)
+              props = {prop.get("name"): prop.get("value")
+                       for prop in item.get("additionalProperty", [])}
+              if (props.get("Full deck cards") != cards or
+                  props.get("Audio files (3 per card)") != cards * 3 or
+                  props.get("Images (1 per card)") != cards):
+                  raise SystemExit("Structured full-deck totals changed for " + name)
+
+          print("PASS: all nine full-deck product card metrics")
+          print("PASS: full-deck quantities in ItemList structured data")
           print("PASS: CSS brace balance")
           PY
 
