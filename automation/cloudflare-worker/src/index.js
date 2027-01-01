@@ -127,6 +127,9 @@ async function enqueueTask(request, env) {
   } catch {
     return json({ error: "Invalid JSON body." }, 400);
   }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return json({ error: "JSON body must be an object." }, 400);
+  }
 
   const title = String(body.title || "").trim().slice(0, 160);
   const instructions = String(body.instructions || "").trim().slice(0, 6000);
@@ -134,7 +137,7 @@ async function enqueueTask(request, env) {
     return json({ error: "title and instructions are required." }, 400);
   }
 
-  const requestedPriority = Number(body.priority);
+  const requestedPriority = body.priority == null ? 50 : Number(body.priority);
   const priority = Number.isFinite(requestedPriority)
     ? Math.max(1, Math.min(1000, Math.trunc(requestedPriority)))
     : 50;
