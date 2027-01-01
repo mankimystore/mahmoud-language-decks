@@ -618,7 +618,7 @@
 
   // Auto-glide through the deck ribbon. Do not capture a pointer on pointerdown:
   // capturing immediately retargets link clicks to the carousel, making deck links unusable.
-  let dragCandidate = false, dragActive = false, pointerStart = 0, scrollStart = 0;
+  let dragCandidate = false, dragActive = false, pointerStart = 0, pointerStartY = 0, scrollStart = 0;
   let activePointerId = null, suppressClick = false;
   let suppressClickTimer = 0, resumeTimer = 0, lastFrame = 0, autoFrame = 0, autoPaused = false;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -629,13 +629,19 @@
   };
 
   carousel?.addEventListener('pointerdown', (event) => {
+    // Never start a carousel drag from a link, button, form control, or label.
+    // This keeps small hand movements from swallowing an intended click.
+    const target = event.target instanceof Element ? event.target : null;
+    if (target?.closest('a, button, input, select, textarea, summary, label, [role="button"], [contenteditable="true"]')) return;
+
     // Let touchscreens use the browser's native horizontal scrolling.
-    // Only implement mouse dragging, and capture only after a real drag starts.
+    // Only implement mouse dragging, and capture only after a deliberate horizontal drag.
     if (event.pointerType !== 'mouse' || event.button !== 0) return;
     dragCandidate = true;
     dragActive = false;
     activePointerId = event.pointerId;
     pointerStart = event.clientX;
+    pointerStartY = event.clientY;
     scrollStart = carousel.scrollLeft;
     pauseAuto();
     window.clearTimeout(resumeTimer);
@@ -644,7 +650,9 @@
   carousel?.addEventListener('pointermove', (event) => {
     if (!dragCandidate || event.pointerId !== activePointerId) return;
     const delta = event.clientX - pointerStart;
-    if (!dragActive && Math.abs(delta) > 6) {
+    const verticalDelta = event.clientY - pointerStartY;
+    // A real horizontal gesture is required; vertical movement and click jitter do not drag.
+    if (!dragActive && Math.abs(delta) > 10 && Math.abs(delta) > Math.abs(verticalDelta) * 1.25) {
       dragActive = true;
       suppressClick = true;
       window.clearTimeout(suppressClickTimer);
