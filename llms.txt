@@ -35,6 +35,20 @@ The homepage displays these dated figures (31 December 2026):
 
 These are dated display figures, not live API counters. The individual AnkiWeb deck pages are the source of truth for current deck details and metrics.
 
+## Dedicated deck detail pages
+
+- التركية: https://mankimystore.github.io/mahmoud-language-decks/decks/turkish.html (AnkiWeb: https://ankiweb.net/shared/info/8485821)
+- الألمانية: https://mankimystore.github.io/mahmoud-language-decks/decks/german-a1.html (AnkiWeb: https://ankiweb.net/shared/info/57267425)
+- الإسبانية: https://mankimystore.github.io/mahmoud-language-decks/decks/spanish.html (AnkiWeb: https://ankiweb.net/shared/info/313064593)
+- العبرية: https://mankimystore.github.io/mahmoud-language-decks/decks/hebrew.html (AnkiWeb: https://ankiweb.net/shared/info/405197750)
+- الفرنسية: https://mankimystore.github.io/mahmoud-language-decks/decks/french.html (AnkiWeb: https://ankiweb.net/shared/info/803145688)
+- الإنجليزية: https://mankimystore.github.io/mahmoud-language-decks/decks/english.html (AnkiWeb: https://ankiweb.net/shared/info/1115481770)
+- اليابانية: https://mankimystore.github.io/mahmoud-language-decks/decks/japanese.html (AnkiWeb: https://ankiweb.net/shared/info/1703948842)
+- الإيطالية: https://mankimystore.github.io/mahmoud-language-decks/decks/italian.html (AnkiWeb: https://ankiweb.net/shared/info/1751612886)
+- الصينية: https://mankimystore.github.io/mahmoud-language-decks/decks/chinese.html (AnkiWeb: https://ankiweb.net/shared/info/2045023921)
+
+Each page summarizes the corresponding AnkiWeb listing. The linked AnkiWeb page remains the source of truth for current availability, samples and updates. The Italian listing has a count discrepancy between its title (Italian 3500) and descriptive heading (3000 Words); the detail page flags this rather than assuming a single number.
+
 ## Helpful sections
 
 - Catalogue: https://mankimystore.github.io/mahmoud-language-decks/#decks
