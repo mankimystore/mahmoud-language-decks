@@ -858,3 +858,35 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
   .memory-check{opacity:1;transform:none}
   .memory-traveler{left:48%;top:37%;opacity:1;transform:none}
 }
+
+
+/* Ten-language switcher and direction-aware layout */
+.language-control{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;color:#dce2ed;font:700 10px 'DM Sans','IBM Plex Sans Arabic',sans-serif}
+.language-control-label{white-space:nowrap}
+.language-control select{max-width:132px;min-width:92px;height:34px;padding:0 10px;border:1px solid #ffffff38;border-radius:9px;background:#ffffff12;color:#fff;font:600 11px 'DM Sans','IBM Plex Sans Arabic',sans-serif;cursor:pointer;outline-offset:3px}
+.language-control select option{background:#20242d;color:#fff}
+html.site-ltr body{direction:ltr;font-family:'DM Sans','Noto Sans',Arial,sans-serif}
+html.site-ltr .header{direction:ltr}
+html.site-ltr .header nav{direction:ltr}
+html.site-ltr .header-actions{direction:ltr}
+html.site-ltr .eyebrow{text-align:left}
+html.site-ltr .hero{direction:ltr}
+html.site-ltr .hero-brand-logo{margin:0 auto 22px 0}
+html.site-ltr .hero>div:first-child>p{text-align:left}
+html.site-ltr h1,html.site-ltr .section h2,html.site-ltr .method h2,html.site-ltr .about h2,html.site-ltr .cta h2{text-align:left}
+html.site-ltr .section-head{direction:ltr}
+html.site-ltr .deck-card h3{text-align:left}
+html.site-ltr .deck-card>small{text-align:left}
+html.site-ltr .deck-card p,html.site-ltr .meta{text-align:left}
+html.site-ltr .method{direction:ltr}
+html.site-ltr .method-copy{text-align:left}
+html.site-ltr .method-list>div{direction:ltr}
+html.site-ltr .about{direction:ltr}
+html.site-ltr .device-panel,html.site-ltr .guide-card,html.site-ltr .faq-item{text-align:left}
+html.site-ltr .deck-detail-main,html.site-ltr .deck-detail-hero,html.site-ltr .detail-breadcrumb{text-align:left}
+html.site-ltr .deck-detail-hero .eyebrow{text-align:left}
+html.site-ltr .detail-breadcrumb{direction:ltr}
+html.site-ltr footer{direction:ltr}
+html.site-rtl body{direction:rtl}
+html.site-rtl .language-control{font-family:'IBM Plex Sans Arabic',sans-serif}
+@media(max-width:760px){.language-control{margin-inline-start:auto}.language-control select{max-width:112px;min-width:86px}}
