@@ -39,3 +39,4 @@ User-agent: ClaudeBot
 Disallow: /
 
 Sitemap: https://mankimystore.github.io/mahmoud-language-decks/sitemap.xml
+Sitemap: https://mankimystore.github.io/mahmoud-language-decks/sitemap.txt
