@@ -515,9 +515,9 @@ html.motion-ready .reveal-on-scroll.is-visible{opacity:1;transform:translate3d(0
 
 /* Fixed phone frame: one height on both faces, calibrated to the complete back face. */
 .anki-phone-shell.iphone-18-pro-max{
-  height:936px;
-  min-height:936px;
-  max-height:936px;
+  height:970px;
+  min-height:970px;
+  max-height:970px;
   overflow:hidden;
 }
 .anki-phone-shell.iphone-18-pro-max>.frontContainer,
@@ -537,9 +537,9 @@ html.motion-ready .reveal-on-scroll.is-visible{opacity:1;transform:translate3d(0
 }
 @media(max-width:480px){
   .anki-phone-shell.iphone-18-pro-max{
-    height:936px;
-    min-height:936px;
-    max-height:936px;
+    height:970px;
+    min-height:970px;
+    max-height:970px;
   }
 }
 
