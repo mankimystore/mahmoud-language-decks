@@ -1,0 +1,218 @@
+name: Autonomous storefront improvement
+
+on:
+  schedule:
+    - cron: "25 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: autonomous-storefront-agent
+  cancel-in-progress: false
+
+jobs:
+  improve:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout production site
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Retrieve and apply the latest AI proposal
+        id: agent
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          import { execFileSync } from "node:child_process";
+
+          const endpoint = "https://mahmoud-anki-site-agent.mankimystore.workers.dev/agent/changes";
+          const statePath = ".github/agent-state.json";
+          let lastId = 0;
+          if (fs.existsSync(statePath)) {
+            try {
+              const oldState = JSON.parse(fs.readFileSync(statePath, "utf8"));
+              if (Number.isSafeInteger(oldState.last_report_id) && oldState.last_report_id > 0) {
+                lastId = oldState.last_report_id;
+              }
+            } catch {
+              throw new Error("The autonomous agent state file is malformed.");
+            }
+          }
+
+          const response = await fetch(endpoint + "?after=" + lastId, { cache: "no-store" });
+          if (!response.ok) throw new Error("Change feed returned HTTP " + response.status);
+          const payload = await response.json();
+          if (payload.ok !== true) throw new Error("Change feed did not return a successful response.");
+
+          const change = payload.change;
+          if (!change) {
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, "has_change=false\n");
+            console.log("No new AI proposal is available.");
+            process.exit(0);
+          }
+
+          if (!Number.isSafeInteger(change.id) || change.id <= lastId || change.invalid === true) {
+            throw new Error("The AI proposal identifier or payload is invalid.");
+          }
+          const summary = String(change.summary || "Autonomous storefront review").replace(/[\r\n]+/g, " ").slice(0, 180);
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, "has_change=true\nchange_id=" + change.id + "\nsummary=" + summary + "\n");
+
+          if (change.no_op === true) {
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, "has_patch=false\n");
+            console.log("AI selected no change: " + summary);
+            process.exit(0);
+          }
+
+          if (change.format !== "unified-diff" || typeof change.diff !== "string" ||
+              change.diff.length === 0 || change.diff.length > 18000 ||
+              !change.diff.startsWith("diff --git ")) {
+            throw new Error("The AI proposal is not a valid bounded unified diff.");
+          }
+
+          const patchPath = "/tmp/manki-site-agent.patch";
+          fs.writeFileSync(patchPath, change.diff, "utf8");
+          execFileSync("git", ["apply", "--check", patchPath], { stdio: "inherit" });
+          execFileSync("git", ["apply", patchPath], { stdio: "inherit" });
+
+          const changedFiles = execFileSync("git", ["diff", "--name-only"], { encoding: "utf8" })
+            .trim().split("\n").filter(Boolean);
+          const allowed = new Set(["index.html", "styles.css"]);
+          if (!changedFiles.length || changedFiles.some(path => !allowed.has(path))) {
+            throw new Error("The AI proposal changed a forbidden path: " + changedFiles.join(", "));
+          }
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, "has_patch=true\n");
+          fs.writeFileSync("/tmp/manki-site-agent-summary.txt", summary, "utf8");
+          console.log("Applied proposal #" + change.id + ": " + summary);
+          console.log("Changed files: " + changedFiles.join(", "));
+          NODE
+
+      - name: Validate the proposed website
+        if: steps.agent.outputs.has_patch == 'true'
+        run: |
+          set -euo pipefail
+          git diff --check
+          node --check script.js
+          node --check i18n.js
+          python3 - <<'PY'
+          import json
+          import re
+          from collections import Counter
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          html = Path("index.html").read_text(encoding="utf-8")
+          css = Path("styles.css").read_text(encoding="utf-8")
+
+          class PageCheck(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.ids = []
+                  self.fragments = []
+                  self.json_ld = []
+                  self._capture_json = False
+
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if attrs.get("id"):
+                      self.ids.append(attrs["id"])
+                  href = attrs.get("href", "")
+                  if href.startswith("#") and len(href) > 1:
+                      self.fragments.append(href[1:])
+                  if tag == "script" and attrs.get("type") == "application/ld+json":
+                      self._capture_json = True
+                      self.json_ld.append("")
+
+              def handle_endtag(self, tag):
+                  if tag == "script" and self._capture_json:
+                      self._capture_json = False
+
+              def handle_data(self, data):
+                  if self._capture_json and self.json_ld:
+                      self.json_ld[-1] += data
+
+          parser = PageCheck()
+          parser.feed(html)
+          counts = Counter(parser.ids)
+          duplicates = sorted(item for item, count in counts.items() if count > 1)
+          if duplicates:
+              raise SystemExit("Duplicate HTML IDs: " + ", ".join(duplicates))
+          missing = sorted(set(parser.fragments) - set(parser.ids))
+          if missing:
+              raise SystemExit("Broken in-page anchors: " + ", ".join(missing))
+
+          if "<title>" not in html.lower() or 'name="description"' not in html.lower():
+              raise SystemExit("Homepage title or meta description is missing.")
+          if "canonical" not in html.lower():
+              raise SystemExit("Homepage canonical URL is missing.")
+
+          for block in parser.json_ld:
+              if block.strip():
+                  json.loads(block.strip())
+
+          cleaned = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+          cleaned = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'', "", cleaned)
+          balance = 0
+          for char in cleaned:
+              if char == "{":
+                  balance += 1
+              elif char == "}":
+                  balance -= 1
+                  if balance < 0:
+                      raise SystemExit("CSS contains an unmatched closing brace.")
+          if balance != 0:
+              raise SystemExit("CSS contains unmatched braces.")
+
+          print("PASS: HTML IDs and in-page links")
+          print("PASS: title, description, and canonical metadata")
+          print("PASS: " + str(len(parser.json_ld)) + " JSON-LD blocks")
+          print("PASS: CSS brace balance")
+          PY
+
+      - name: Commit and publish the validated result
+        if: steps.agent.outputs.has_change == 'true'
+        env:
+          CHANGE_ID: \${{ steps.agent.outputs.change_id }}
+          CHANGE_SUMMARY: \${{ steps.agent.outputs.summary }}
+          HAS_PATCH: \${{ steps.agent.outputs.has_patch }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          state = {
+              "last_report_id": int(os.environ["CHANGE_ID"]),
+              "last_summary": os.environ.get("CHANGE_SUMMARY", "")[:180],
+              "processed_at": datetime.now(timezone.utc).isoformat()
+          }
+          Path(".github/agent-state.json").write_text(
+              json.dumps(state, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8"
+          )
+          PY
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/agent-state.json
+          if [ "$HAS_PATCH" = "true" ]; then
+            git add index.html styles.css
+          fi
+
+          if git diff --cached --quiet; then
+            echo "No repository changes to commit."
+            exit 0
+          fi
+
+          git commit -m "chore(store): autonomous validated site update"
+          git push origin HEAD:main
+          echo "Published validated autonomous proposal."
