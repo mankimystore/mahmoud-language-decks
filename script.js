@@ -25,6 +25,45 @@
     try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
   });
 
+  // Count the library statistics up when the stats section enters the viewport.
+  const statCounters = document.querySelectorAll('.stat-count');
+  const formatStat = (value, format) => {
+    if (format === 'compact' && value >= 1000) return Math.round(value / 1000) + 'K+';
+    return String(value);
+  };
+  const animateStat = (element) => {
+    if (element.dataset.counted === 'true') return;
+    element.dataset.counted = 'true';
+    const target = Number(element.dataset.count || 0);
+    const format = element.dataset.format || 'plain';
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      element.textContent = formatStat(target, format);
+      return;
+    }
+    const duration = 1500;
+    const start = performance.now();
+    const tick = (now) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      element.textContent = formatStat(Math.round(target * eased), format);
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const statsSection = document.querySelector('.stats');
+  if (statsSection && statCounters.length) {
+    if ('IntersectionObserver' in window) {
+      const statsObserver = new IntersectionObserver((entries, observer) => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        statCounters.forEach(animateStat);
+        observer.disconnect();
+      }, { threshold: 0.35 });
+      statsObserver.observe(statsSection);
+    } else {
+      statCounters.forEach(animateStat);
+    }
+  }
+
   // Reveal content as it enters the viewport; keep all content visible if unsupported.
   const motionTargets = document.querySelectorAll(
     '.section-head, .deck-card, .method > *, .about > *, .custom > *, .guide-card, .quiz-card, .cta > *'
