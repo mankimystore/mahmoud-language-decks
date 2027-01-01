@@ -11,7 +11,7 @@ binding = "AI"
 [[d1_databases]]
 binding = "DB"
 database_name = "mahmoud-anki-agent"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "1f1dcf88-992e-4b8c-9644-639aad353bce"
 
 [vars]
 SITE_URL = "https://mankimystore.github.io/mahmoud-language-decks/"
