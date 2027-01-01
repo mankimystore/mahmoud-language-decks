@@ -470,3 +470,14 @@ html.motion-ready .reveal-on-scroll.is-visible{opacity:1;transform:translate3d(0
 .socials .social-actions .whatsapp-channel{background:#168b57;border-color:#168b57;color:#fff}
 .socials .social-actions .telegram-channel{background:#269bd6;border-color:#269bd6;color:#fff}
 @media(max-width:600px){.socials .social-actions .channel-link{width:100%;justify-content:flex-start}}
+
+
+/* Brand-colored channel marks, clearly visible on their button backgrounds. */
+.socials .social-actions .channel-link svg{
+  width:29px;height:29px;flex-basis:29px;
+  padding:4px;border-radius:8px;
+  background:#fff;
+}
+.socials .social-actions .youtube-channel svg{fill:#e62117}
+.socials .social-actions .whatsapp-channel svg{fill:#168b57}
+.socials .social-actions .telegram-channel svg{fill:#269bd6}
