@@ -46,6 +46,14 @@
   <div class="section-head"><div><div class="eyebrow">YOUR ANKI CARD TEMPLATE</div><h2>محاكي قالب بطاقتك على AnkiDroid</h2></div><p>تجربة مبنية على القالب الأمامي والخلفي وملف التنسيق الذي أرسلته: اكتب الكلمة، افحص الأخطاء، ثم افتح الوجه الخلفي وترجم المعنى والمثال.</p></div>
   <div class="anki-template-demo">
     <div class="anki-demo-top"><span class="anki-demo-dot"></span><span>معاينة تفاعلية للقالب</span><span class="anki-demo-device">Mobile card preview</span></div>
+    <div class="anki-dimension-lab" id="ankiDimensionLab" aria-label="أدوات ضبط أبعاد المحاكي">
+      <div class="anki-dimension-heading"><strong>ضبط أبعاد المحاكي — وضع تجريبي</strong><span>غيّر القيم وشاهد النتيجة مباشرة</span></div>
+      <label for="ankiHeightRange">الارتفاع <output id="ankiHeightValue">936 px</output></label>
+      <div class="anki-dimension-control"><input id="ankiHeightRange" type="range" min="600" max="1400" step="10" value="936"><input id="ankiHeightNumber" type="number" min="600" max="1400" step="10" value="936" aria-label="الارتفاع بالبكسل"></div>
+      <label for="ankiWidthRange">العرض <output id="ankiWidthValue">440 px</output></label>
+      <div class="anki-dimension-control"><input id="ankiWidthRange" type="range" min="280" max="520" step="5" value="440"><input id="ankiWidthNumber" type="number" min="280" max="520" step="5" value="440" aria-label="العرض بالبكسل"></div>
+      <p id="ankiDimensionRatio" aria-live="polite">نسبة الارتفاع إلى العرض: 2.13 : 1</p>
+    </div>
     <div class="anki-phone-shell iphone-18-pro-max" role="region" aria-label="محاكي داخل شاشة iPhone 18 Pro Max">
       <div class="topBar"><div class="deck" id="ankiDeckLabel">American English · USA</div></div>
       <div class="anki-language-picker"><label for="ankiLanguageSelect">اللغة</label><select id="ankiLanguageSelect"><option value="en">English · الإنجليزية</option><option value="de">Deutsch · الألمانية</option><option value="fr">Français · الفرنسية</option><option value="it">Italiano · الإيطالية</option><option value="zh">中文 · الصينية</option><option value="ja">日本語 · اليابانية</option><option value="he">עברית · العبرية</option><option value="es">Español · الإسبانية</option><option value="tr">Türkçe · التركية</option></select></div>
