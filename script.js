@@ -401,34 +401,29 @@
       }
     });
   });
-  // Temporary live dimension controls for calibrating the phone preview.
+  // Temporary manual height control: apply only when the user presses Execute.
   const dimensionShell = document.querySelector('.anki-phone-shell.iphone-18-pro-max');
-  const dimensionPairs = [
-    {range:document.querySelector('#ankiHeightRange'),number:document.querySelector('#ankiHeightNumber'),output:document.querySelector('#ankiHeightValue'),key:'height',min:600,max:1400},
-    {range:document.querySelector('#ankiWidthRange'),number:document.querySelector('#ankiWidthNumber'),output:document.querySelector('#ankiWidthValue'),key:'width',min:280,max:520}
-  ];
-  const applyDimension = (pair, raw) => {
-    if (!dimensionShell) return;
-    const value = Math.max(pair.min,Math.min(pair.max,Number(raw)||pair.min));
-    pair.range.value = String(value);
-    pair.number.value = String(value);
-    pair.output.textContent = value + ' px';
-    if (pair.key === 'height') {
-      dimensionShell.style.height = value + 'px';
-      dimensionShell.style.minHeight = value + 'px';
-      dimensionShell.style.maxHeight = value + 'px';
-    } else {
-      dimensionShell.style.width = 'min(100%, ' + value + 'px)';
+  const heightInput = document.querySelector('#ankiHeightNumber');
+  const applyHeightButton = document.querySelector('#ankiApplyHeight');
+  const dimensionStatus = document.querySelector('#ankiDimensionStatus');
+  const applyPhoneHeight = () => {
+    if (!dimensionShell || !heightInput) return;
+    const raw = Number(heightInput.value);
+    if (!Number.isFinite(raw) || raw < 400 || raw > 1800) {
+      if (dimensionStatus) dimensionStatus.textContent = 'أدخل ارتفاعًا بين 400 و1800 px.';
+      heightInput.focus();
+      return;
     }
-    const height = Number(document.querySelector('#ankiHeightNumber')?.value || 936);
-    const width = Number(document.querySelector('#ankiWidthNumber')?.value || 440);
-    const ratio = document.querySelector('#ankiDimensionRatio');
-    if (ratio) ratio.textContent = 'نسبة الارتفاع إلى العرض: ' + (height / width).toFixed(2) + ' : 1';
+    const value = Math.round(raw);
+    heightInput.value = String(value);
+    dimensionShell.style.height = value + 'px';
+    dimensionShell.style.minHeight = value + 'px';
+    dimensionShell.style.maxHeight = value + 'px';
+    if (dimensionStatus) dimensionStatus.textContent = 'تم تطبيق الارتفاع: ' + value + ' px';
   };
-  dimensionPairs.forEach(pair => {
-    pair.range?.addEventListener('input',() => applyDimension(pair,pair.range.value));
-    pair.number?.addEventListener('change',() => applyDimension(pair,pair.number.value));
-    applyDimension(pair,pair.range?.value || pair.number?.value);
+  applyHeightButton?.addEventListener('click',applyPhoneHeight);
+  heightInput?.addEventListener('keydown',(event) => {
+    if (event.key === 'Enter') { event.preventDefault(); applyPhoneHeight(); }
   });
 
   document.querySelector('#ankiRestart')?.addEventListener('click',restartAnkiDemo);
