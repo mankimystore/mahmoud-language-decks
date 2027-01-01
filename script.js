@@ -307,6 +307,31 @@
     resetAnkiFront();
   };
 
+  // Preload and decode the small demo set before the user flips cards.
+  // This avoids a visible 1–2 second image wait between cards.
+  const ankiImageCache = new Map();
+  const warmAnkiImage = (url) => {
+    if (!url || ankiImageCache.has(url)) return ankiImageCache.get(url);
+    const image = new Image();
+    image.decoding = 'async';
+    image.fetchPriority = 'high';
+    image.src = url;
+    const ready = typeof image.decode === 'function'
+      ? image.decode().catch(() => image)
+      : new Promise((resolve) => {
+          image.onload = () => resolve(image);
+          image.onerror = () => resolve(image);
+        });
+    ankiImageCache.set(url, ready);
+    return ready;
+  };
+  const warmAnkiQueue = (cards) => {
+    cards.forEach((card) => {
+      warmAnkiImage(card.image);
+      warmAnkiImage(card.imageFallback);
+    });
+  };
+
   const restartAnkiDemo = () => {
     const language = ankiDemoCards[ankiLanguageSelect?.value] ? ankiLanguageSelect.value : 'en';
     ankiQueue = ankiDemoCards[language].cards.map((card,index) => ({
@@ -316,6 +341,7 @@
     }));
     ankiPosition = 0;
     ankiCompleted = 0;
+    warmAnkiQueue(ankiQueue);
     if (ankiDeckLabel) ankiDeckLabel.textContent = ankiDemoCards[language].deck;
     if (ankiCardCount) ankiCardCount.textContent = 'Card 1 / ' + ankiQueue.length;
     renderAnkiCard();
