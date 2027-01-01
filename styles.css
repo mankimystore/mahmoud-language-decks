@@ -340,3 +340,96 @@ html.motion-ready .reveal-on-scroll.is-visible{opacity:1;transform:translate3d(0
 /* Prevent browser scroll anchoring from jumping when the answer side collapses to the next card front. */
 .anki-phone-shell{overflow-anchor:none}
 .anki-phone-shell .frontContainer,.anki-phone-shell .backContainer{overflow-anchor:none}
+
+
+/* iPhone 18 Pro Max-style fixed viewport: scrolling stays inside the phone */
+.anki-template-demo{max-width:560px}
+.anki-phone-shell.iphone-18-pro-max{
+  position:relative;
+  width:min(100%,440px);
+  height:min(900px,82svh);
+  min-height:640px;
+  margin:0 auto;
+  padding:24px 8px 9px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  border:7px solid #292d34;
+  border-radius:48px;
+  background:#0d1117;
+  box-shadow:0 22px 60px rgba(0,0,0,.34),inset 0 0 0 1px #59616d;
+  isolation:isolate;
+}
+.anki-phone-shell.iphone-18-pro-max::before{
+  content:"";
+  position:absolute;
+  z-index:8;
+  top:7px;
+  left:50%;
+  transform:translateX(-50%);
+  width:112px;
+  height:23px;
+  border-radius:20px;
+  background:#030405;
+  border:1px solid #252932;
+  pointer-events:none;
+}
+.anki-phone-shell.iphone-18-pro-max::after{
+  content:"";
+  position:absolute;
+  z-index:9;
+  top:14px;
+  left:calc(50% + 37px);
+  width:7px;height:7px;
+  border-radius:50%;
+  background:#172333;
+  box-shadow:0 0 0 2px #0b0d10;
+  pointer-events:none;
+}
+.anki-phone-shell.iphone-18-pro-max>.topBar,
+.anki-phone-shell.iphone-18-pro-max>.anki-language-picker,
+.anki-phone-shell.iphone-18-pro-max>.anki-demo-status{flex:0 0 auto}
+.anki-phone-shell.iphone-18-pro-max>.topBar{position:relative;top:auto;z-index:2;padding:8px 12px}
+.anki-phone-shell.iphone-18-pro-max>.frontContainer,
+.anki-phone-shell.iphone-18-pro-max>.backContainer{
+  flex:1 1 auto;
+  min-height:0;
+  width:100%;
+  margin:0;
+  padding:8px 5px 10px;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#47515d transparent;
+  -webkit-overflow-scrolling:touch;
+}
+.anki-phone-shell.iphone-18-pro-max .anki-review-actions{
+  position:sticky;
+  bottom:0;
+  z-index:5;
+  margin:10px 0 0;
+  padding:10px 8px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(22,27,34,.97);
+  backdrop-filter:blur(14px);
+  box-shadow:0 -9px 22px rgba(0,0,0,.24);
+}
+.anki-phone-shell.iphone-18-pro-max .anki-rating-grid{gap:5px}
+.anki-phone-shell.iphone-18-pro-max .anki-rating-grid button{min-height:54px;padding:8px 2px}
+.anki-phone-shell.iphone-18-pro-max .anki-image-window{height:190px}
+.anki-phone-shell.iphone-18-pro-max .anki-demo-image{height:190px;object-fit:cover}
+.anki-phone-shell.iphone-18-pro-max .sectionCard{padding:10px;margin:7px 0}
+.anki-phone-shell.iphone-18-pro-max .mainCard{margin-top:4px}
+.anki-phone-shell.iphone-18-pro-max .word{font-size:clamp(32px,7vw,48px)}
+.anki-phone-shell.iphone-18-pro-max .translation{font-size:clamp(21px,5vw,29px)}
+.anki-phone-shell.iphone-18-pro-max .topBar .deck{font-size:12px}
+@media(max-width:480px){
+  .anki-template-demo{padding:8px}
+  .anki-phone-shell.iphone-18-pro-max{width:min(100%,430px);height:82svh;min-height:580px;border-radius:40px;border-width:6px;padding-top:23px}
+  .anki-phone-shell.iphone-18-pro-max .anki-image-window,
+  .anki-phone-shell.iphone-18-pro-max .anki-demo-image{height:170px}
+}
+@media(max-height:700px){
+  .anki-phone-shell.iphone-18-pro-max{height:86svh;min-height:520px}
+}
+@media(prefers-reduced-motion:reduce){.anki-phone-shell.iphone-18-pro-max *{scroll-behavior:auto}}
