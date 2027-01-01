@@ -354,14 +354,25 @@
   bindTranslationToggle('meaningToggle','meaningTranslation');
   bindTranslationToggle('exampleToggle','exampleTranslation');
 
+  const ankiDemoShell = document.querySelector('.anki-phone-shell');
   document.querySelectorAll('[data-anki-rating]').forEach((button) => {
     button.addEventListener('click', () => {
+      // Keep the simulator at the same viewport position when a tall answer
+      // is replaced by the shorter front of the next card.
+      const shellTopBefore = ankiDemoShell?.getBoundingClientRect().top ?? null;
       const current = ankiQueue.shift();
       if (!current) return;
       if (button.dataset.ankiRating === 'again') ankiQueue.push(current);
       else ankiCompleted++;
       ankiPosition++;
       renderAnkiCard();
+      if (shellTopBefore !== null) {
+        requestAnimationFrame(() => {
+          const shellTopAfter = ankiDemoShell.getBoundingClientRect().top;
+          const shift = shellTopAfter - shellTopBefore;
+          if (Math.abs(shift) > 1) window.scrollBy({top:shift,left:0,behavior:'instant'});
+        });
+      }
     });
   });
   document.querySelector('#ankiRestart')?.addEventListener('click',restartAnkiDemo);
