@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
-
 :root{
   color-scheme:light;
   --accent:#f4c928;--blue:#477bd1;
@@ -552,3 +550,25 @@ html.motion-ready .reveal-on-scroll.is-visible{opacity:1;transform:translate3d(0
 
 
 /* Temporary manual height calibration panel — remove after selecting final height. */
+
+/* Searchable deck catalogue and accessible quick answers. */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.filter,.device-tab{min-height:44px}
+.deck-tools{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(190px,.7fr) auto;align-items:end;gap:14px;margin:26px 0 8px}
+.deck-search,.deck-sort{display:flex;flex-direction:column;gap:6px;min-width:0}
+.deck-search label,.deck-sort label{font-size:11px;font-weight:700;color:var(--muted)}
+.deck-search input,.deck-sort select{width:100%;min-width:0;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);padding:10px 13px;font:500 13px 'IBM Plex Sans Arabic','DM Sans',sans-serif}
+.deck-search input::placeholder{color:var(--muted);opacity:.8}
+.deck-results{margin:0 0 11px;color:var(--muted);font-size:11px;white-space:nowrap}
+.deck-empty{margin:12px 0 0;padding:14px 16px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);background:var(--surface);font-size:13px}
+.deck-empty[hidden]{display:none}
+.faq-list{display:grid;gap:10px;max-width:900px;margin:28px auto 0}
+.faq-item{background:var(--surface);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.faq-item summary{position:relative;cursor:pointer;list-style:none;padding:16px 19px;font-size:14px;font-weight:700}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:after{content:"+";position:absolute;left:18px;top:50%;transform:translateY(-50%);font:700 20px 'DM Sans';color:var(--blue)}
+.faq-item[open] summary:after{content:"−"}
+.faq-item p{margin:0;padding:0 19px 18px;color:var(--muted);font-size:12px;line-height:2.1}
+.faq-item p a{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.deck-tools{grid-template-columns:1fr 1fr;gap:10px}.deck-results{grid-column:1/-1;margin:0}.faq-item summary{padding:14px 16px;font-size:13px}.faq-item summary:after{left:14px}}
+@media(max-width:480px){.deck-tools{grid-template-columns:1fr}.deck-results{grid-column:auto}.filter{padding-inline:13px}}
