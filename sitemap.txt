@@ -8,3 +8,4 @@ https://mankimystore.github.io/mahmoud-language-decks/decks/english.html
 https://mankimystore.github.io/mahmoud-language-decks/decks/japanese.html
 https://mankimystore.github.io/mahmoud-language-decks/decks/italian.html
 https://mankimystore.github.io/mahmoud-language-decks/decks/chinese.html
+https://mankimystore.github.io/mahmoud-language-decks/anki-guide-ar.html
