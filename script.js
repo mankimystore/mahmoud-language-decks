@@ -568,43 +568,96 @@
     .replace(/\s+/g,' ')
     .trim();
 
+  const getCardMetric = (card,index) => {
+    const value = card.querySelectorAll('.deck-card-facts strong')[index]?.textContent || '0';
+    return Number(value.replace(/[^\d]/g,'')) || 0;
+  };
+  const catalogLocale = () => {
+    const language = document.documentElement.dataset.language || 'ar';
+    return ({ar:'ar-EG',en:'en-US','zh-CN':'zh-CN',hi:'hi-IN',es:'es-ES',fr:'fr-FR',pt:'pt-BR',ru:'ru-RU',bn:'bn-BD',ur:'ur-PK'})[language] || 'ar-EG';
+  };
+  const catalogResultText = (visible,total,cardTotal) => {
+    const language = document.documentElement.dataset.language || 'ar';
+    const number = new Intl.NumberFormat(catalogLocale());
+    const v=number.format(visible), t=number.format(total), cards=number.format(cardTotal);
+    const messages = {
+      ar:`يعرض ${v} من أصل ${t} رزم · ${cards} بطاقة في الرزم المعروضة`,
+      en:`Showing ${v} of ${t} decks · ${cards} cards across the visible decks`,
+      'zh-CN':`显示 ${t} 套卡组中的 ${v} 套 · 共 ${cards} 张卡片`,
+      hi:`कुल ${t} डेक में से ${v} दिखाए जा रहे हैं · ${cards} कार्ड`,
+      es:`Se muestran ${v} de ${t} mazos · ${cards} tarjetas en los mazos visibles`,
+      fr:`${v} paquets affichés sur ${t} · ${cards} cartes au total`,
+      pt:`${v} de ${t} baralhos exibidos · ${cards} cartões no total`,
+      ru:`Показано колод: ${v} из ${t} · Всего карточек: ${cards}`,
+      bn:`মোট ${t}টি ডেকের মধ্যে ${v}টি দেখানো হচ্ছে · ${cards}টি কার্ড`,
+      ur:`کل ${t} ڈیکس میں سے ${v} دکھائے جا رہے ہیں · ${cards} کارڈز`
+    };
+    return messages[language] || messages.ar;
+  };
+
+  // Derive full-library totals from the full-deck counts shown on the deck cards.
+  const catalogTotals = allCards.reduce((totals,card) => {
+    totals.cards += getCardMetric(card,0);
+    totals.audio += getCardMetric(card,1);
+    totals.images += getCardMetric(card,2);
+    return totals;
+  },{decks:allCards.length,cards:0,audio:0,images:0});
+  document.querySelectorAll('[data-catalog-total]').forEach((node) => {
+    const metric=node.dataset.catalogTotal;
+    if (Object.prototype.hasOwnProperty.call(catalogTotals,metric)) {
+      node.textContent=new Intl.NumberFormat('en-US').format(catalogTotals[metric]);
+    }
+  });
+
   const applyCatalog = () => {
     filterButtons.forEach((button) => {
-      const active = button.dataset.filter === activeFilter;
+      const active=button.dataset.filter===activeFilter;
       button.classList.toggle('active',active);
       button.setAttribute('aria-pressed',String(active));
+      const filter=button.dataset.filter || 'all';
+      const count=allCards.filter((card) => {
+        const groups=(card.dataset.group || '').split(/\s+/);
+        return filter==='all' || groups.includes(filter);
+      }).length;
+      const countNode=button.querySelector('.filter-count');
+      if(countNode) countNode.textContent=new Intl.NumberFormat(catalogLocale()).format(count);
     });
 
-    const query = normalizeCatalogText(deckSearchInput?.value || '');
-    const sortMode = deckSortSelect?.value || 'downloads';
-    const orderedCards = [...allCards].sort((a,b) => {
-      if (sortMode === 'name') {
-        const aName = normalizeCatalogText(a.querySelector('h3')?.textContent);
-        const bName = normalizeCatalogText(b.querySelector('h3')?.textContent);
+    const query=normalizeCatalogText(deckSearchInput?.value || '');
+    const sortMode=deckSortSelect?.value || 'downloads';
+    const orderedCards=[...allCards].sort((a,b) => {
+      const downloads=Number(b.dataset.downloads || 0)-Number(a.dataset.downloads || 0);
+      const sizeDifference=getCardMetric(b,0)-getCardMetric(a,0);
+      if(sortMode==='name') {
+        const aName=normalizeCatalogText(a.querySelector('h3')?.textContent);
+        const bName=normalizeCatalogText(b.querySelector('h3')?.textContent);
         return aName.localeCompare(bName);
       }
-      return Number(b.dataset.downloads || 0) - Number(a.dataset.downloads || 0);
+      if(sortMode==='size-desc') return sizeDifference || downloads;
+      if(sortMode==='size-asc') return -sizeDifference || downloads;
+      return downloads;
     });
 
-    orderedCards.forEach((card) => cardsContainer?.append(card));
-    let visibleCount = 0;
-    allCards.forEach((card) => {
-      const groups = (card.dataset.group || '').split(/\s+/);
-      const categoryMatch = activeFilter === 'all' || groups.includes(activeFilter);
-      const searchable = normalizeCatalogText(
-        (card.textContent || '') + ' ' +
-        (card.dataset.search || '') + ' ' +
+    orderedCards.forEach((card)=>cardsContainer?.append(card));
+    const visibleCards=[];
+    allCards.forEach((card)=>{
+      const groups=(card.dataset.group || '').split(/\s+/);
+      const categoryMatch=activeFilter==='all' || groups.includes(activeFilter);
+      const searchable=normalizeCatalogText(
+        (card.textContent || '')+' '+
+        (card.dataset.search || '')+' '+
         (card.querySelector('.lang')?.getAttribute('aria-label') || '')
       );
-      const queryMatch = !query || searchable.includes(query);
-      card.hidden = !(categoryMatch && queryMatch);
-      if (!card.hidden) visibleCount++;
+      const queryMatch=!query || searchable.includes(query);
+      card.hidden=!(categoryMatch && queryMatch);
+      if(!card.hidden) visibleCards.push(card);
     });
 
-    if (deckResults) deckResults.textContent = `يعرض ${visibleCount} من أصل ${allCards.length} رزم`;
-    if (deckEmptyState) deckEmptyState.hidden = visibleCount > 0;
-    if (carousel) carousel.scrollLeft = 0;
-    // Remove stale duplicate cards: only the original cards contain working controls.
+    const visibleCardTotal=visibleCards.reduce((sum,card)=>sum+getCardMetric(card,0),0);
+    if(deckResults) deckResults.textContent=catalogResultText(visibleCards.length,allCards.length,visibleCardTotal);
+    if(deckEmptyState) deckEmptyState.hidden=visibleCards.length>0;
+    if(carousel) carousel.scrollLeft=0;
+    // Only the original cards contain working controls.
     cloneContainer?.replaceChildren();
   };
 
@@ -617,6 +670,9 @@
   });
   deckSearchInput?.addEventListener('input',applyCatalog);
   deckSortSelect?.addEventListener('change',applyCatalog);
+  // Refresh dynamic catalogue counts when the 10-language selector changes.
+  const catalogLanguageObserver=new MutationObserver(applyCatalog);
+  catalogLanguageObserver.observe(document.documentElement,{attributes:true,attributeFilter:['data-language']});
 
   const modal = document.querySelector('#sampleModal');
   const modalDialog = modal?.querySelector('.sample-dialog');
