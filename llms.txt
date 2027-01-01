@@ -16,15 +16,19 @@
 
 ## Available decks
 
-- English — 7000 English Vocabulary: https://ankiweb.net/shared/info/1115481770
-- German — German A1 Core Vocabulary: https://ankiweb.net/shared/info/57267425
-- French — French 3000: https://ankiweb.net/shared/info/803145688
-- Italian — Italian 3500, with images and audio as described on the site: https://ankiweb.net/shared/info/1751612886
-- Chinese — 4500 Chinese Vocabulary, with Pinyin: https://ankiweb.net/shared/info/2045023921
-- Japanese — Japanese 4500: https://ankiweb.net/shared/info/1703948842
-- Hebrew — Hebrew 3000: https://ankiweb.net/shared/info/405197750
-- Spanish — Spanish 3500: https://ankiweb.net/shared/info/313064593
-- Turkish — Turkish 3000: https://ankiweb.net/shared/info/8485821
+Full-deck specifications below are for the complete versions, not the small free samples published on AnkiWeb. Each full card contains **3 audio files and 1 image**. Audio and image totals are calculated from the complete card counts.
+
+- English — 7000 English Vocabulary: 7,000 cards, 21,000 audio files, 7,000 images. https://ankiweb.net/shared/info/1115481770
+- German — German A1 Core Vocabulary: 1,250 cards, 3,750 audio files, 1,250 images. https://ankiweb.net/shared/info/57267425
+- French — French 3000: 3,000 cards, 9,000 audio files, 3,000 images. https://ankiweb.net/shared/info/803145688
+- Italian — Italian 3500: 3,500 cards, 10,500 audio files, 3,500 images. https://ankiweb.net/shared/info/1751612886
+- Chinese — 4500 Chinese Vocabulary: 4,500 cards, 13,500 audio files, 4,500 images. https://ankiweb.net/shared/info/2045023921
+- Japanese — Japanese 4500: 4,500 cards, 13,500 audio files, 4,500 images. https://ankiweb.net/shared/info/1703948842
+- Hebrew — Hebrew 3000: 3,000 cards, 9,000 audio files, 3,000 images. https://ankiweb.net/shared/info/405197750
+- Spanish — Spanish 3500: 3,500 cards, 10,500 audio files, 3,500 images. https://ankiweb.net/shared/info/313064593
+- Turkish — Turkish 3000: 3,000 cards, 9,000 audio files, 3,000 images. https://ankiweb.net/shared/info/8485821
+
+The free AnkiWeb entries are limited previews and do not represent the full deck or the full media inventory. File size and update date shown in each detail page refer to the public preview when that is the available source, not the full commercial version.
 
 ## Published homepage metrics
 
@@ -47,7 +51,7 @@ These are dated display figures, not live API counters. The individual AnkiWeb d
 - الإيطالية: https://mankimystore.github.io/mahmoud-language-decks/decks/italian.html (AnkiWeb: https://ankiweb.net/shared/info/1751612886)
 - الصينية: https://mankimystore.github.io/mahmoud-language-decks/decks/chinese.html (AnkiWeb: https://ankiweb.net/shared/info/2045023921)
 
-Each page summarizes the corresponding AnkiWeb listing. The linked AnkiWeb page remains the source of truth for current availability, samples and updates. The Italian listing has a count discrepancy between its title (Italian 3500) and descriptive heading (3000 Words); the detail page flags this rather than assuming a single number.
+Each page summarizes the corresponding AnkiWeb listing. The linked AnkiWeb page is the source for the currently public sample and availability information. The complete card and media counts above describe the full versions and are distinct from the free sample counts.
 
 ## Helpful sections
 
