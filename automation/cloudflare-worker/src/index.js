@@ -283,6 +283,10 @@ function extractUserFacingText(result) {
       .trim();
     if (text) return text;
   }
+  if (Array.isArray(result.choices)) {
+    const content = result.choices[0]?.message?.content;
+    if (typeof content === "string" && content.trim()) return content.trim();
+  }
   return "";
 }
 
