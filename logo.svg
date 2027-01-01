@@ -1,16 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220">
-<defs>
- <linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#697078"/><stop offset=".52" stop-color="#343a40"/><stop offset="1" stop-color="#171b20"/></linearGradient>
- <linearGradient id="blue" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#31b5f4"/><stop offset="1" stop-color="#087ac7"/></linearGradient>
- <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 250" role="img" aria-label="Manki language decks logo"><defs>
+  <linearGradient id="cardShade" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#626a72"/>
+    <stop offset=".52" stop-color="#414850"/>
+    <stop offset="1" stop-color="#252b32"/>
+  </linearGradient>
+  <linearGradient id="blueStar" x1="0" y1="0" x2=".2" y2="1">
+    <stop offset="0" stop-color="#55c1f4"/>
+    <stop offset="1" stop-color="#087dc8"/>
+  </linearGradient>
+  <linearGradient id="cardGloss" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity=".14"/>
+    <stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
 </defs>
-<g transform="rotate(-11 91 105)">
- <rect x="22" y="12" width="126" height="184" rx="30" fill="url(#card)" stroke="#171b20" stroke-width="7"/>
- <path d="M28 66Q87 31 142 66V105Q89 76 29 112Z" fill="url(#shine)"/>
- <path d="M82 34Q85 29 89 37L99 56 120 58Q129 60 122 68L107 82 111 103Q112 113 103 108L84 98 65 109Q56 113 58 103L62 82 47 68Q41 60 51 58L72 56Z" fill="#f8f9fb"/>
- <path d="M75 112Q81 105 87 114L98 132 119 128Q130 127 126 138L115 155 121 176Q123 187 113 182L94 171 76 184Q66 190 65 179L65 158 47 147Q38 141 47 135L67 128Z" fill="url(#blue)" stroke="#f8fbff" stroke-width="7" stroke-linejoin="round"/>
+<!-- Rear flashcard -->
+<g transform="rotate(-11 91 108)">
+  <rect x="23" y="9" width="132" height="205" rx="31" fill="url(#cardShade)" stroke="#171c22" stroke-width="8"/>
+  <path d="M31 43Q82 13 147 40V94Q89 67 28 101Z" fill="url(#cardGloss)"/>
+  <path d="M88 38 101 65 131 68 109 89 115 119 88 104 61 119 67 89 45 68 75 65Z" fill="#fff"/>
+  <path d="M78 126 91 151 119 148 99 169 105 198 78 183 52 198 57 169 37 148 65 151Z" fill="url(#blueStar)" stroke="#f8fbff" stroke-width="7" stroke-linejoin="round"/>
 </g>
-<path d="M91 91C116 67 164 70 187 101C211 134 198 177 164 190C140 199 115 189 102 170" fill="#fff" stroke="#171b20" stroke-width="8" stroke-linejoin="round"/>
-<path d="M112 159L132 111Q136 102 141 112L154 157Q157 166 162 157L180 111Q184 101 189 112L205 157Q210 171 218 160" fill="none" stroke="#171b20" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M106 179C128 198 164 203 194 193C205 189 211 184 206 178C203 175 197 173 190 172" fill="none" stroke="#171b20" stroke-width="8" stroke-linecap="round"/>
-</svg>
+<!-- White M speech badge placed cleanly in front of the card -->
+<circle cx="159" cy="151" r="65" fill="#fff" stroke="#171b20" stroke-width="9"/>
+<path d="M119 174 139 127Q143 117 148 128L163 171Q167 181 172 171L191 127Q196 117 201 128L219 174"
+      fill="none" stroke="#111519" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- Long handwritten speech underline -->
+<path d="M204 201C238 200 248 210 224 222C197 235 137 231 95 238C79 240 73 234 83 226"
+      fill="none" stroke="#171b20" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
