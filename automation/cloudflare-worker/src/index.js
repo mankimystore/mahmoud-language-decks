@@ -248,9 +248,9 @@ async function executeTask(task, env) {
         `Project: ${env.SITE_NAME || "Anki deck store"}`,
         `Task: ${task.title}`,
         `Instructions: ${task.instructions}`,
-        `Public website evidence (may be incomplete):\\n${evidence}`,
+        `Public website evidence (may be incomplete):\n${evidence}`,
         "Give prioritized, actionable findings. Clearly distinguish observed facts from hypotheses."
-      ].join("\\n\\n")
+      ].join("\n\n")
     }
   ];
 
@@ -274,7 +274,7 @@ function extractUserFacingText(result) {
     const text = result.content
       .filter(part => part && typeof part.text === "string")
       .map(part => part.text)
-      .join("\\n")
+      .join("\n")
       .trim();
     if (text) return text;
   }
@@ -283,15 +283,15 @@ function extractUserFacingText(result) {
 
 function cleanHtml(html) {
   return html
-    .replace(/<script[\\s\\S]*?<\\/script>/gi, " ")
-    .replace(/<style[\\s\\S]*?<\\/style>/gi, " ")
-    .replace(/<noscript[\\s\\S]*?<\\/noscript>/gi, " ")
-    .replace(/<!--([\\s\\S]*?)-->/g, " ")
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<noscript[\s\S]*?<\/noscript>/gi, " ")
+    .replace(/<!--([\s\S]*?)-->/g, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;/g, " ")
     .replace(/&amp;/g, "&")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
-    .replace(/\\s+/g, " ")
+    .replace(/\s+/g, " ")
     .trim();
 }
