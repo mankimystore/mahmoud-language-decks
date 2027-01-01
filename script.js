@@ -488,7 +488,9 @@
     const radius = carousel.clientWidth * .78;
     carousel.querySelectorAll('.deck-card').forEach((card) => {
       if (card.hidden) return;
-      const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+      const cardRect = card.getBoundingClientRect();
+      const carouselRect = carousel.getBoundingClientRect();
+      const cardCenter = cardRect.left - carouselRect.left + carousel.scrollLeft + cardRect.width / 2;
       const distance = Math.min(1, Math.abs(cardCenter - center) / radius);
       const scale = 1 - distance * .27;
       const rotate = (cardCenter < center ? 1 : -1) * distance * 23;
@@ -521,12 +523,12 @@
 
   // Auto-glide through the deck ribbon; pause while the visitor drags or interacts.
   let dragActive = false, pointerStart = 0, scrollStart = 0, moved = false;
-  let resumeTimer = 0, lastFrame = 0, autoFrame = 0;
+  let resumeTimer = 0, lastFrame = 0, autoFrame = 0, autoPaused = false;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const pauseAuto = () => { lastFrame = 0; };
+  const pauseAuto = () => { autoPaused = true; lastFrame = 0; };
   const resumeAuto = () => {
     window.clearTimeout(resumeTimer);
-    if (!reducedMotion) resumeTimer = window.setTimeout(() => { lastFrame = 0; }, 1800);
+    if (!reducedMotion) resumeTimer = window.setTimeout(() => { autoPaused = false; lastFrame = 0; }, 1800);
   };
   carousel?.addEventListener('pointerdown', (event) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
@@ -555,7 +557,7 @@
   const autoGlide = (time) => {
     if (!lastFrame) lastFrame = time;
     const delta = Math.min(40, time - lastFrame); lastFrame = time;
-    if (!dragActive && !reducedMotion && !carousel.matches(':hover') && !carousel.contains(document.activeElement)) {
+    if (!dragActive && !autoPaused && !reducedMotion && !carousel.matches(':hover') && !carousel.contains(document.activeElement)) {
       const halfWidth = cardsContainer.scrollWidth;
       if (halfWidth > 0) {
         carousel.scrollLeft += delta * .022;
