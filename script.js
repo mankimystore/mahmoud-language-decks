@@ -528,8 +528,8 @@
   const normalizeCatalogText = (value) => String(value || '')
     .normalize('NFKC')
     .toLocaleLowerCase()
-    .replace(/[\\u064B-\\u065F\\u0670]/g,'')
-    .replace(/\\s+/g,' ')
+    .replace(/[\u064B-\u065F\u0670]/g,'')
+    .replace(/\s+/g,' ')
     .trim();
 
   const applyCatalog = () => {
@@ -553,7 +553,7 @@
     orderedCards.forEach((card) => cardsContainer?.append(card));
     let visibleCount = 0;
     allCards.forEach((card) => {
-      const groups = (card.dataset.group || '').split(/\\s+/);
+      const groups = (card.dataset.group || '').split(/\s+/);
       const categoryMatch = activeFilter === 'all' || groups.includes(activeFilter);
       const searchable = normalizeCatalogText(
         (card.textContent || '') + ' ' +
