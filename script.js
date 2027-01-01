@@ -40,7 +40,7 @@
       element.textContent = formatStat(target, format);
       return;
     }
-    const duration = 1500;
+    const duration = 3200;
     const start = performance.now();
     const tick = (now) => {
       const progress = Math.min((now - start) / duration, 1);
