@@ -163,7 +163,7 @@ async function recoverStaleTasks(env) {
     "error = CASE WHEN attempts >= ? THEN 'Task exhausted retries after becoming stale.' " +
     "ELSE 'Recovered stale running task after worker interruption.' END, " +
     "updated_at = datetime('now') " +
-    "WHERE status = 'running' AND updated_at < datetime('now', ?)"
+    "WHERE status = 'running' AND updated_at < strftime('%Y-%m-%d %H:%M:%f', 'now', ?)"
   ).bind(MAX_ATTEMPTS, MAX_ATTEMPTS, `-${STALE_TASK_MINUTES} minutes`).run();
 }
 
@@ -178,10 +178,11 @@ async function runBatch(env) {
 
     if (!task) break;
 
-    // Atomic claim: only one concurrent runner can transition queued -> running.
+    // Atomic claim plus a per-claim timestamp used as a fencing token.
+    const claimToken = new Date().toISOString().replace("T", " ").replace("Z", "");
     const claim = await env.DB.prepare(
-      "UPDATE tasks SET status = 'running', attempts = attempts + 1, updated_at = datetime('now') WHERE id = ? AND status = 'queued'"
-    ).bind(task.id).run();
+      "UPDATE tasks SET status = 'running', attempts = attempts + 1, updated_at = ? WHERE id = ? AND status = 'queued'"
+    ).bind(claimToken, task.id).run();
 
     if (!claim.meta.changes) continue;
 
@@ -189,18 +190,19 @@ async function runBatch(env) {
       const report = await executeTask(task, env);
       await env.DB.batch([
         env.DB.prepare(
-          "INSERT INTO reports (task_id, report_type, content) VALUES (?, ?, ?)"
-        ).bind(task.id, task.task_type, report),
+          "INSERT INTO reports (task_id, report_type, content) " +
+          "SELECT ?, ?, ? WHERE EXISTS (SELECT 1 FROM tasks WHERE id = ? AND status = 'running' AND updated_at = ?)"
+        ).bind(task.id, task.task_type, report, task.id, claimToken),
         env.DB.prepare(
-          "UPDATE tasks SET status = 'completed', result = ?, error = NULL, updated_at = datetime('now'), completed_at = datetime('now') WHERE id = ? AND status = 'running'"
-        ).bind(report, task.id)
+          "UPDATE tasks SET status = 'completed', result = ?, error = NULL, updated_at = datetime('now'), completed_at = datetime('now') WHERE id = ? AND status = 'running' AND updated_at = ?"
+        ).bind(report, task.id, claimToken)
       ]);
     } catch (error) {
       const message = String(error?.message || error).slice(0, 1500);
       const nextStatus = task.attempts + 1 >= MAX_ATTEMPTS ? "failed" : "queued";
       await env.DB.prepare(
-        "UPDATE tasks SET status = ?, error = ?, updated_at = datetime('now') WHERE id = ? AND status = 'running'"
-      ).bind(nextStatus, message, task.id).run();
+        "UPDATE tasks SET status = ?, error = ?, updated_at = datetime('now') WHERE id = ? AND status = 'running' AND updated_at = ?"
+      ).bind(nextStatus, message, task.id, claimToken).run();
     }
   }
 }
