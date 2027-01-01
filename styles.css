@@ -108,6 +108,10 @@ h1{font-size:clamp(43px,5.2vw,70px);line-height:1.22;letter-spacing:-1.8px;margi
 .deck-card>small{font:800 8px 'DM Sans';letter-spacing:1.1px;color:var(--muted)}
 .deck-card h3{font-size:17px;line-height:1.5;margin:7px 0 5px;color:var(--text);direction:ltr;text-align:right}
 .deck-card p{font-size:11px;color:var(--muted);line-height:1.9;margin:0}
+.deck-card-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 2px;direction:rtl}
+.deck-card-facts>div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;padding:7px 3px;border:1px solid var(--line);border-radius:8px;background:var(--surface-soft)}
+.deck-card-facts strong{font:700 12px 'DM Sans',sans-serif;color:var(--text);letter-spacing:-.2px}
+.deck-card-facts span{font-size:9px;color:var(--muted);line-height:1.4}
 .meta{font-size:10px;color:var(--muted);margin-top:12px}
 .deck-card>a{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;margin-top:auto;font-size:11px;font-weight:700;color:var(--text);transition:color .2s}
 .deck-card>a:hover{color:var(--blue)}
