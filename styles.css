@@ -326,7 +326,13 @@ html.motion-ready .reveal-on-scroll.is-visible{opacity:1;transform:translate3d(0
 
 /* Self-hosted 27-panel SVG strip: no third-party image hosts */
 .anki-phone-shell .anki-image-window{position:relative;width:100%;max-width:520px;height:clamp(190px,38vw,320px);overflow:hidden;border-radius:12px;background:#202a36}
-.anki-phone-shell .anki-demo-image{position:absolute!important;left:0;top:0;width:2700%!important;max-width:none!important;height:100%!important;display:block;object-fit:fill;border-radius:0;transform:translateX(0);transition:transform .25s ease}
-.anki-phone-shell .anki-demo-image.is-fallback{width:100%!important;max-width:100%!important;object-fit:cover;transform:none!important}
+.anki-phone-shell .anki-demo-image{display:block;width:100%;max-width:520px;height:100%;object-fit:cover;border-radius:12px;transform:none!important;transition:opacity .2s ease}
+.anki-image-credit{display:inline-block;margin-top:7px;color:#8b949e;font-size:10px;text-decoration:underline;text-underline-offset:3px}
+.anki-image-credit[hidden]{display:none}
 .anki-phone-shell .imageBox{display:flex;flex-direction:column;align-items:center;gap:2px}
 @media(prefers-reduced-motion:reduce){.anki-phone-shell .anki-demo-image{transition:none}}
+
+
+.socials .social-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.socials .social-actions .btn{min-width:145px;justify-content:center}
+@media(max-width:600px){.socials .social-actions{display:grid;grid-template-columns:1fr}.socials .social-actions .btn{width:100%}}
