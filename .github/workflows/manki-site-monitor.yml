@@ -30,6 +30,20 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Validate AI Worker JavaScript syntax and D1 schema
+        run: |
+          node --check automation/cloudflare-worker/src/index.js
+          node --check automation/ai-engine/site-health-check.mjs
+          python - <<'PY'
+          import sqlite3
+          from pathlib import Path
+          db = sqlite3.connect(":memory:")
+          db.executescript(Path("automation/cloudflare-worker/schema.sql").read_text())
+          tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+          assert {"tasks", "reports", "agent_state"} <= tables, tables
+          print("JavaScript syntax and D1 schema checks passed.")
+          PY
+
       - name: Run storefront health checks
         id: health
         continue-on-error: true
