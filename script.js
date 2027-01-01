@@ -36,10 +36,14 @@
     element.dataset.counted = 'true';
     const target = Number(element.dataset.count || 0);
     const format = element.dataset.format || 'plain';
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const isAutomatedOrCrawler = navigator.webdriver === true ||
+      /bot|crawler|spider|slurp|bingpreview|facebookexternalhit|twitterbot|whatsapp|telegrambot/i.test(navigator.userAgent);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || isAutomatedOrCrawler) {
       element.textContent = formatStat(target, format);
       return;
     }
+    // Static HTML already contains the final value; only human visitors animate from zero.
+    element.textContent = '0';
     const duration = 3200;
     const start = performance.now();
     const tick = (now) => {
