@@ -9,11 +9,11 @@ This folder contains an isolated Cloudflare Worker agent. It does not modify the
 - Uses Cloudflare Workers AI model `@cf/zai-org/glm-4.7-flash`.
 - Audits the public storefront and produces Arabic recommendations.
 - Exposes authenticated endpoints to enqueue tasks and read reports.
-- Does not publish website changes, access private accounts, or spend money.
+- Does not publish website changes or access private accounts. Workers AI may incur charges if usage exceeds the account's included allowance; verify current pricing and set account usage limits before enabling recurring runs.
 
 ## Free-tier design
 
-The design targets Cloudflare's Free plan. Workers, Workers AI, and D1 have plan-specific quotas and limits that can change. The agent processes one task per scheduled run to keep usage conservative. If a quota is exhausted, work may be delayed until the quota resets. This is not guaranteed 24/7 compute and does not promise unlimited AI usage.
+The design is intended to run within low-cost/free allowances when usage stays below the current plan quotas, but this is not guaranteed. Workers, Workers AI, and D1 have plan-specific quotas, model pricing, and limits that can change. The agent processes one task per scheduled run to keep usage conservative. Check current Cloudflare pricing and configure spending/usage alerts or limits before enabling the Cron Trigger. If an allowance is exhausted, work may be delayed until it resets. This is not guaranteed 24/7 compute and does not promise unlimited AI usage.
 
 ## Cloudflare resources
 
