@@ -29,3 +29,6 @@ jobs:
           grep -q "ADMIN_RUN_COOLDOWN_MS" automation/cloudflare-worker/src/index.js
           grep -q 'path === "/reports"' automation/cloudflare-worker/src/index.js
           grep -q 'path === "/tasks"' automation/cloudflare-worker/src/index.js
+          grep -q 'path === "/agent/changes"' automation/cloudflare-worker/src/index.js
+          grep -q 'function getLatestSiteChange' automation/cloudflare-worker/src/index.js
+          grep -q 'function parseJsonObject' automation/cloudflare-worker/src/index.js
