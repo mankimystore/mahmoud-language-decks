@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+<defs><linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#697078"/><stop offset="1" stop-color="#252a30"/></linearGradient><linearGradient id="blue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#48b7ef"/><stop offset="1" stop-color="#0879c5"/></linearGradient></defs>
+<g transform="rotate(-11 61 76)"><rect x="12" y="8" width="92" height="137" rx="22" fill="url(#card)" stroke="#242a30" stroke-width="5"/><path d="M35 36l8-18 9 18 20 3-15 14 3 20-17-10-18 10 4-20-15-14z" fill="#fff"/><path d="M53 82l8 17 18-17 1 26 18 8-21 7-15 18-10-17-22 3 10-20-7-18z" fill="url(#blue)" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></g>
+<path d="M54 132c-7-14-2-34 14-43 19-11 45-4 53 14 8 17 1 37-16 45-13 6-28 3-38-7" fill="#fff" stroke="#15191d" stroke-width="5"/>
+<path d="M62 126l13-34 15 31 17-31 13 34" fill="none" stroke="#15191d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M61 142c18 11 44 10 65 1 7-3 11-7 8-10-2-2-7-3-13-4" fill="none" stroke="#15191d" stroke-width="5" stroke-linecap="round"/>
+</svg>
