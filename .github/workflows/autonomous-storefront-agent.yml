@@ -179,9 +179,9 @@ jobs:
       - name: Commit and publish the validated result
         if: steps.agent.outputs.has_change == 'true'
         env:
-          CHANGE_ID: \${{ steps.agent.outputs.change_id }}
-          CHANGE_SUMMARY: \${{ steps.agent.outputs.summary }}
-          HAS_PATCH: \${{ steps.agent.outputs.has_patch }}
+          CHANGE_ID: ${{ steps.agent.outputs.change_id }}
+          CHANGE_SUMMARY: ${{ steps.agent.outputs.summary }}
+          HAS_PATCH: ${{ steps.agent.outputs.has_patch }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
