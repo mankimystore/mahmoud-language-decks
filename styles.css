@@ -890,3 +890,30 @@ html.site-ltr footer{direction:ltr}
 html.site-rtl body{direction:rtl}
 html.site-rtl .language-control{font-family:'IBM Plex Sans Arabic',sans-serif}
 @media(max-width:760px){.language-control{margin-inline-start:auto}.language-control select{max-width:112px;min-width:86px}}
+
+
+/* Conversion-focused storefront elements */
+.sales-process{padding-top:48px;padding-bottom:54px}
+.sales-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.sales-step{position:relative;padding:22px 22px 24px;border:1px solid var(--line);border-radius:16px;background:var(--surface);min-height:190px;box-shadow:var(--shadow)}
+.sales-step-number{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--surface-soft);color:var(--blue);font:800 12px 'DM Sans',sans-serif}
+.sales-step h3{font-size:16px;margin:15px 0 8px}
+.sales-step p{font-size:12px;color:var(--muted);line-height:2;margin:0}
+.sales-note{margin-top:18px;padding:15px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface-soft);color:var(--muted);font-size:12px;line-height:1.9}
+.sales-note strong{color:var(--text)}
+.sales-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.sales-actions .secondary{color:var(--text);border-color:var(--line)}
+.deck-card-actions .purchase-link{font-weight:800}
+.detail-order-panel{margin:30px 0;padding:26px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow)}
+.detail-order-panel h2{margin:0 0 8px;font-size:23px}
+.detail-order-panel p{color:var(--muted);font-size:13px;line-height:2;margin:0 0 16px}
+.detail-order-panel .deck-detail-actions{margin:0}
+.detail-order-panel .secondary{color:var(--text);border-color:var(--line)}
+.detail-order-note{margin-top:12px!important;font-size:11px!important}
+.floating-order{position:fixed;z-index:45;left:22px;bottom:22px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 19px;border:1px solid #168b57;border-radius:999px;background:#168b57;color:#fff;font-size:12px;font-weight:800;box-shadow:0 12px 34px rgba(0,0,0,.25);transition:transform .2s,box-shadow .2s}
+.floating-order:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(0,0,0,.32)}
+.floating-order span:first-child{font-size:18px;line-height:1}
+html.site-ltr .sales-step,html.site-ltr .sales-note,html.site-ltr .detail-order-panel{text-align:left}
+html.site-ltr .sales-actions{direction:ltr}
+@media(max-width:760px){.sales-steps{grid-template-columns:1fr}.sales-step{min-height:0}.sales-actions{display:grid}.sales-actions .btn{width:100%}.floating-order{left:14px;bottom:14px;padding:11px 15px;font-size:11px}.detail-order-panel{padding:20px}}
+@media(prefers-reduced-motion:reduce){.floating-order{transition:none}}
