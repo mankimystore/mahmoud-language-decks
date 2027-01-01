@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: "15 */6 * * *"
   workflow_dispatch:
+  pull_request:
+    paths:
+      - "automation/ai-engine/**"
+      - ".github/workflows/manki-site-monitor.yml"
   push:
     branches: [main]
     paths:
