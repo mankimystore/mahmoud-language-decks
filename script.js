@@ -29,6 +29,7 @@
   const statCounters = document.querySelectorAll('.stat-count');
   const formatStat = (value, format) => {
     if (format === 'compact' && value >= 1000) return Math.round(value / 1000) + 'K+';
+    if (format === 'plus') return '+' + String(value);
     return String(value);
   };
   const animateStat = (element) => {
