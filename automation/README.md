@@ -13,26 +13,31 @@ This folder contains an isolated Cloudflare Worker agent. It does not modify the
 
 ## Free-tier design
 
-The design targets Cloudflare's Free plan:
-- Workers: 100,000 requests/day; Free CPU time is limited.
-- Workers AI: 10,000 Neurons/day free allocation.
-- D1: 5 million rows read/day, 100,000 rows written/day, 5 GB total storage.
+The design targets Cloudflare's Free plan. Workers, Workers AI, and D1 have plan-specific quotas and limits that can change. The agent processes one task per scheduled run to keep usage conservative. If a quota is exhausted, work may be delayed until the quota resets. This is not guaranteed 24/7 compute and does not promise unlimited AI usage.
 
-The agent processes one task per scheduled run to keep usage conservative. Free allocations and availability can change; if an allowance is exhausted, the run may wait until the quota resets. This is not guaranteed 24/7 compute and does not promise unlimited AI usage.
+## Cloudflare resources
 
-## Deploy
+- Worker name: `mahmoud-anki-site-agent`
+- D1 database name: `mahmoud-anki-agent`
+- D1 database ID: `1f1dcf88-992e-4b8c-9644-639aad353bce`
+- Worker project directory: `automation/cloudflare-worker`
+- Cron: `0 */6 * * *` (every six hours, UTC)
+- D1 binding: `DB`
+- Workers AI binding: `AI`
+- Required secret: `ADMIN_TOKEN`
 
-1. Create a free Cloudflare account: https://dash.cloudflare.com/sign-up
-2. In Workers & Pages, create a D1 database named `mahmoud-anki-agent`.
-3. Open the database console and run `schema.sql`.
-4. Copy the D1 database ID into `cloudflare-worker/wrangler.toml`, replacing `REPLACE_WITH_D1_DATABASE_ID`.
-5. In Cloudflare Workers & Pages, create a Worker named `mahmoud-anki-site-agent` and deploy the contents of `cloudflare-worker/src/index.js`.
-6. Add the D1 binding named `DB` and Workers AI binding named `AI` in the Worker settings.
-7. Add a Worker secret named `ADMIN_TOKEN` with a long random value. Never put this value in GitHub or in this repository.
-8. Set the Cron Trigger to `0 */6 * * *` (UTC).
-9. Add the variable `SITE_URL` with the current public storefront URL.
+## Deploy from the Cloudflare dashboard
 
-For CLI deployment, install Wrangler and use the configuration in `cloudflare-worker/wrangler.toml` after replacing the D1 database ID. Authenticate with `npx wrangler login`, then run `npx wrangler deploy`.
+1. In Workers & Pages, create a Worker from the GitHub repository `mankimystore/mahmoud-language-decks`.
+2. Set the project path/root directory to `/automation/cloudflare-worker`.
+3. Leave the build command empty. Keep the deploy command as `npx wrangler deploy`.
+4. Keep the Wrangler configuration in this directory as the source of Worker, D1, AI, and Cron settings.
+5. Before the first scheduled run, open the D1 database `mahmoud-anki-agent`, go to its Console, and execute the complete contents of `automation/cloudflare-worker/schema.sql`.
+6. Add a Worker secret named `ADMIN_TOKEN` with a long, randomly generated value. Never put this value in GitHub or in this repository.
+7. Deploy the Worker. Confirm that the deployment succeeds, then open its `/health` endpoint.
+8. Check that the Worker has the Cron Trigger `0 */6 * * *` and that D1 and Workers AI bindings are present.
+
+The Wrangler configuration already contains the D1 database ID and binding names. Do not create duplicate bindings with different names.
 
 ## Endpoints
 
