@@ -519,3 +519,15 @@ html.motion-ready .reveal-on-scroll.is-visible{opacity:1;transform:translate3d(0
     max-height:780px!important;
   }
 }
+
+
+/* Remove the unwanted white tiles behind social channel logos. */
+.socials .social-actions a.channel-link svg{
+  background:transparent!important;
+  padding:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+.socials .social-actions a.youtube-channel svg{fill:#e62117!important}
+.socials .social-actions a.whatsapp-channel svg{fill:#25D366!important}
+.socials .social-actions a.telegram-channel svg{fill:#269bd6!important}
