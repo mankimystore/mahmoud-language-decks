@@ -336,3 +336,7 @@ html.motion-ready .reveal-on-scroll.is-visible{opacity:1;transform:translate3d(0
 .socials .social-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .socials .social-actions .btn{min-width:145px;justify-content:center}
 @media(max-width:600px){.socials .social-actions{display:grid;grid-template-columns:1fr}.socials .social-actions .btn{width:100%}}
+
+/* Prevent browser scroll anchoring from jumping when the answer side collapses to the next card front. */
+.anki-phone-shell{overflow-anchor:none}
+.anki-phone-shell .frontContainer,.anki-phone-shell .backContainer{overflow-anchor:none}
