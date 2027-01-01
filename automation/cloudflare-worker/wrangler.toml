@@ -1,0 +1,19 @@
+name = "mahmoud-anki-site-agent"
+main = "src/index.js"
+compatibility_date = "2026-12-22"
+
+[triggers]
+crons = ["0 */6 * * *"]
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mahmoud-anki-agent"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[vars]
+SITE_URL = "https://mankimystore.github.io/mahmoud-language-decks/"
+SITE_NAME = "Mahmoud Anki Deck Store"
+AGENT_TIMEZONE = "Africa/Cairo"
