@@ -616,45 +616,77 @@
   deckSearchInput?.addEventListener('input',applyCatalog);
   deckSortSelect?.addEventListener('change',applyCatalog);
 
-  // Auto-glide through the deck ribbon; pause while the visitor drags or interacts.
-  let dragActive = false, pointerStart = 0, scrollStart = 0, moved = false;
-  let resumeTimer = 0, lastFrame = 0, autoFrame = 0, autoPaused = false;
+  // Auto-glide through the deck ribbon. Do not capture a pointer on pointerdown:
+  // capturing immediately retargets link clicks to the carousel, making deck links unusable.
+  let dragCandidate = false, dragActive = false, pointerStart = 0, scrollStart = 0;
+  let activePointerId = null, suppressClick = false;
+  let suppressClickTimer = 0, resumeTimer = 0, lastFrame = 0, autoFrame = 0, autoPaused = false;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pauseAuto = () => { autoPaused = true; lastFrame = 0; };
   const resumeAuto = () => {
     window.clearTimeout(resumeTimer);
     if (!reducedMotion) resumeTimer = window.setTimeout(() => { autoPaused = false; lastFrame = 0; }, 1800);
   };
+
   carousel?.addEventListener('pointerdown', (event) => {
-    if (event.pointerType === 'mouse' && event.button !== 0) return;
-    dragActive = true; moved = false; pointerStart = event.clientX; scrollStart = carousel.scrollLeft;
-    carousel.setPointerCapture(event.pointerId); pauseAuto(); window.clearTimeout(resumeTimer);
+    // Let touchscreens use the browser's native horizontal scrolling.
+    // Only implement mouse dragging, and capture only after a real drag starts.
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    dragCandidate = true;
+    dragActive = false;
+    activePointerId = event.pointerId;
+    pointerStart = event.clientX;
+    scrollStart = carousel.scrollLeft;
+    pauseAuto();
+    window.clearTimeout(resumeTimer);
   });
+
   carousel?.addEventListener('pointermove', (event) => {
-    if (!dragActive) return;
+    if (!dragCandidate || event.pointerId !== activePointerId) return;
     const delta = event.clientX - pointerStart;
-    if (Math.abs(delta) > 4) moved = true;
+    if (!dragActive && Math.abs(delta) > 6) {
+      dragActive = true;
+      suppressClick = true;
+      window.clearTimeout(suppressClickTimer);
+      carousel.setPointerCapture(event.pointerId);
+    }
+    if (!dragActive) return;
+    event.preventDefault();
     carousel.scrollLeft = scrollStart - delta;
     updateDepth();
   });
+
   const finishDrag = (event) => {
-    if (!dragActive) return;
+    if (!dragCandidate || (activePointerId !== null && event.pointerId !== activePointerId)) return;
+    dragCandidate = false;
+    if (dragActive && carousel.hasPointerCapture(event.pointerId)) {
+      carousel.releasePointerCapture(event.pointerId);
+    }
     dragActive = false;
-    if (carousel.hasPointerCapture(event.pointerId)) carousel.releasePointerCapture(event.pointerId);
+    activePointerId = null;
     resumeAuto();
+    if (suppressClick) {
+      window.clearTimeout(suppressClickTimer);
+      suppressClickTimer = window.setTimeout(() => { suppressClick = false; }, 450);
+    }
   };
   carousel?.addEventListener('pointerup', finishDrag);
   carousel?.addEventListener('pointercancel', finishDrag);
   carousel?.addEventListener('click', (event) => {
-    if (moved) { event.preventDefault(); event.stopPropagation(); moved = false; }
+    if (!suppressClick) return;
+    event.preventDefault();
+    event.stopPropagation();
+    suppressClick = false;
+    window.clearTimeout(suppressClickTimer);
   }, true);
   carousel?.addEventListener('scroll', updateDepth, {passive:true});
+
   const autoGlide = (time) => {
     if (document.hidden) { autoFrame = 0; lastFrame = 0; return; }
     if (!lastFrame) lastFrame = time;
     const delta = Math.min(40,time - lastFrame);
     lastFrame = time;
-    if (!dragActive && !autoPaused && document.activeElement !== deckSearchInput && document.activeElement !== deckSortSelect && !carousel.matches(':hover') && !carousel.contains(document.activeElement)) {
+    if (!dragCandidate && !dragActive && !autoPaused && document.activeElement !== deckSearchInput && document.activeElement !== deckSortSelect && !carousel.matches(':hover') && !carousel.contains(document.activeElement)) {
       const halfWidth = cardsContainer.scrollWidth;
       if (halfWidth > 0) {
         carousel.scrollLeft += delta * .022;
