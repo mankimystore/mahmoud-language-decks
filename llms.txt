@@ -51,6 +51,8 @@ Each page summarizes the corresponding AnkiWeb listing. The linked AnkiWeb page 
 
 ## Helpful sections
 
+- دليل عربي لتنزيل رزم Anki وتثبيتها على Android وiPhone والكمبيوتر: https://mankimystore.github.io/mahmoud-language-decks/anki-guide-ar.html
+
 - Catalogue: https://mankimystore.github.io/mahmoud-language-decks/#decks
 - Interactive card-template demonstration: https://mankimystore.github.io/mahmoud-language-decks/#simulator
 - Installation guide: https://mankimystore.github.io/mahmoud-language-decks/#device-guide
