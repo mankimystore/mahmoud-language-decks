@@ -401,30 +401,7 @@
       }
     });
   });
-  // Temporary manual height control: apply only when the user presses Execute.
-  const dimensionShell = document.querySelector('.anki-phone-shell.iphone-18-pro-max');
-  const heightInput = document.querySelector('#ankiHeightNumber');
-  const applyHeightButton = document.querySelector('#ankiApplyHeight');
-  const dimensionStatus = document.querySelector('#ankiDimensionStatus');
-  const applyPhoneHeight = () => {
-    if (!dimensionShell || !heightInput) return;
-    const raw = Number(heightInput.value);
-    if (!Number.isFinite(raw) || raw < 400 || raw > 1800) {
-      if (dimensionStatus) dimensionStatus.textContent = 'أدخل ارتفاعًا بين 400 و1800 px.';
-      heightInput.focus();
-      return;
-    }
-    const value = Math.round(raw);
-    heightInput.value = String(value);
-    dimensionShell.style.height = value + 'px';
-    dimensionShell.style.minHeight = value + 'px';
-    dimensionShell.style.maxHeight = value + 'px';
-    if (dimensionStatus) dimensionStatus.textContent = 'تم تطبيق الارتفاع: ' + value + ' px';
-  };
-  applyHeightButton?.addEventListener('click',applyPhoneHeight);
-  heightInput?.addEventListener('keydown',(event) => {
-    if (event.key === 'Enter') { event.preventDefault(); applyPhoneHeight(); }
-  });
+
 
   document.querySelector('#ankiRestart')?.addEventListener('click',restartAnkiDemo);
   ankiLanguageSelect?.addEventListener('change',restartAnkiDemo);
