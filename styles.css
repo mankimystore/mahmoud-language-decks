@@ -606,3 +606,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .detail-disclaimer{padding:14px 17px;border-right:3px solid var(--accent);background:var(--surface-soft);border-radius:8px}
 .detail-how .deck-detail-actions{margin-top:22px}
 @media(max-width:760px){.deck-detail-main{padding-inline:6vw}.deck-detail-hero{margin-inline:-6vw;padding:48px 6vw 32px}.deck-detail-hero h1{font-size:clamp(30px,8vw,42px)}.deck-detail-hero>p{font-size:13px}.detail-content{padding:35px 0}.detail-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.deck-card-actions{flex-direction:column}.deck-card-actions>a{width:100%}}
+
+
+/* Keep deck cards clickable while dragging: prevent text-selection popups from covering controls. */
+.deck-carousel,
+.deck-carousel *{
+  -webkit-user-select:none;
+  user-select:none;
+}
+.deck-carousel a,
+.deck-carousel button,
+.deck-carousel img{
+  -webkit-user-drag:none;
+}
