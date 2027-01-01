@@ -33,11 +33,12 @@ jobs:
       - name: Validate source syntax
         run: node --input-type=module --check < src/index.js
 
-      - name: Verify exact source length
+      - name: Verify autonomous agent controls
         run: |
-          actual="$(wc -c < src/index.js | tr -d ' ')"
-          echo "Source bytes: $actual"
-          test "$actual" = "11624"
+          grep -q 'path === "/agent/changes"' src/index.js
+          grep -q 'getLatestSiteChange' src/index.js
+          grep -q 'MAX_PATCH_BYTES' src/index.js
+          grep -q 'SITE_RAW_BASE' src/index.js
 
       - name: Deploy existing Worker
         uses: cloudflare/wrangler-action@v3
@@ -60,6 +61,14 @@ jobs:
             throw new Error("Health response did not match the expected service identity.");
           }
           console.log("PASS: public health endpoint");
+
+          const changeFeed = await fetch(`${base}/agent/changes?after=0`, { cache: "no-store" });
+          if (!changeFeed.ok) throw new Error(`/agent/changes returned HTTP ${changeFeed.status}`);
+          const changeData = await changeFeed.json();
+          if (changeData.ok !== true || !("change" in changeData)) {
+            throw new Error("Autonomous change feed response is invalid.");
+          }
+          console.log("PASS: public autonomous change feed");
 
           const protectedRoutes = [
             ["GET", "/admin/status"],
