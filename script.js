@@ -492,11 +492,12 @@
       const carouselRect = carousel.getBoundingClientRect();
       const cardCenter = cardRect.left - carouselRect.left + carousel.scrollLeft + cardRect.width / 2;
       const distance = Math.min(1, Math.abs(cardCenter - center) / radius);
-      const scale = 1 - distance * .27;
-      const rotate = (cardCenter < center ? 1 : -1) * distance * 23;
-      const depth = -distance * 190;
-      card.style.transform = `perspective(900px) translateZ(${depth}px) rotateY(${rotate}deg) scale(${scale})`;
-      card.style.opacity = String(1 - distance * .48);
+      // Gentle, eye-friendly gallery motion: subtle scale and vertical lift,
+      // without strong perspective rotation or cards plunging into depth.
+      const scale = 1 - distance * .09;
+      const lift = (1 - distance) * -5;
+      card.style.transform = `translate3d(0,${lift}px,0) scale(${scale})`;
+      card.style.opacity = String(1 - distance * .16);
       card.style.zIndex = String(Math.round((1 - distance) * 10));
     });
   };
