@@ -28,6 +28,9 @@ User-agent: Claude-User
 Allow: /
 
 # Model-training crawlers are separate from search crawlers.
+User-agent: Google-Extended
+Disallow: /
+
 # Keep them blocked unless the site owner explicitly opts in.
 User-agent: GPTBot
 Disallow: /
