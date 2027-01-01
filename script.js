@@ -467,28 +467,37 @@
     if (quizLink) { quizLink.href = deckUrls[id]; quizLink.hidden = false; }
   });
 
-  const cardsContainer = document.querySelector('.cards');
-  const allCards = [...document.querySelectorAll('.deck-card')];
+  const cardsContainer = document.querySelector('#deckCards');
+  const cloneContainer = document.querySelector('#deckClones');
+  const allCards = [...cardsContainer.querySelectorAll('.deck-card')];
   const filterButtons = [...document.querySelectorAll('.filter')];
   const originalOrder = [...allCards];
+  const rebuildClones = () => {
+    cloneContainer.replaceChildren(...allCards.map((card) => {
+      const clone = card.cloneNode(true);
+      clone.classList.add('deck-card-clone');
+      clone.setAttribute('aria-hidden','true');
+      clone.querySelectorAll('a,button').forEach((el) => { el.tabIndex = -1; el.setAttribute('aria-hidden','true'); });
+      return clone;
+    }));
+  };
   const applyFilter = (filter) => {
     filterButtons.forEach((button) => {
       const active = button.dataset.filter === filter;
       button.classList.toggle('active', active);
       button.setAttribute('aria-pressed', String(active));
     });
-    if (filter === 'popular') {
-      [...allCards].sort((a, b) => Number(b.dataset.downloads || 0) - Number(a.dataset.downloads || 0))
-        .forEach((card) => cardsContainer.append(card));
-      allCards.forEach((card) => { card.hidden = false; });
-      return;
-    }
-    originalOrder.forEach((card) => cardsContainer.append(card));
+    const order = filter === 'popular'
+      ? [...allCards].sort((a,b) => Number(b.dataset.downloads || 0) - Number(a.dataset.downloads || 0))
+      : originalOrder;
+    order.forEach((card) => cardsContainer.append(card));
     allCards.forEach((card) => {
       const groups = (card.dataset.group || '').split(/\s+/);
-      card.hidden = filter !== 'all' && !groups.includes(filter);
+      card.hidden = filter !== 'all' && filter !== 'popular' && !groups.includes(filter);
     });
+    rebuildClones();
   };
+  rebuildClones();
   filterButtons.forEach((button) => button.addEventListener('click', () => applyFilter(button.dataset.filter)));
 
   const modal = document.querySelector('#sampleModal');
