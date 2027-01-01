@@ -356,8 +356,8 @@ html.motion-ready .reveal-on-scroll.is-visible{opacity:1;transform:translate3d(0
 .anki-phone-shell.iphone-18-pro-max{
   position:relative;
   width:min(100%,440px);
-  height:min(1295px,129.5svh);
-  min-height:895px;
+  height:min(1450px,145svh);
+  min-height:1000px;
   margin:0 auto;
   padding:24px 8px 9px;
   display:flex;
@@ -434,12 +434,12 @@ html.motion-ready .reveal-on-scroll.is-visible{opacity:1;transform:translate3d(0
 .anki-phone-shell.iphone-18-pro-max .topBar .deck{font-size:12px}
 @media(max-width:480px){
   .anki-template-demo{padding:8px}
-  .anki-phone-shell.iphone-18-pro-max{width:min(100%,430px);height:123.6svh;min-height:847px;border-radius:40px;border-width:6px;padding-top:23px}
+  .anki-phone-shell.iphone-18-pro-max{width:min(100%,430px);height:138svh;min-height:950px;border-radius:40px;border-width:6px;padding-top:23px}
   .anki-phone-shell.iphone-18-pro-max .anki-image-window,
   .anki-phone-shell.iphone-18-pro-max .anki-demo-image{height:170px}
 }
 @media(max-height:700px){
-  .anki-phone-shell.iphone-18-pro-max{height:123.6svh;min-height:801px}
+  .anki-phone-shell.iphone-18-pro-max{height:138svh;min-height:900px}
 }
 @media(prefers-reduced-motion:reduce){.anki-phone-shell.iphone-18-pro-max *{scroll-behavior:auto}}
 
@@ -481,3 +481,10 @@ html.motion-ready .reveal-on-scroll.is-visible{opacity:1;transform:translate3d(0
 .socials .social-actions .youtube-channel svg{fill:#e62117}
 .socials .social-actions .whatsapp-channel svg{fill:#168b57}
 .socials .social-actions .telegram-channel svg{fill:#269bd6}
+
+
+/* Explicit platform colors for channel marks; keep phone width unchanged. */
+.socials .social-actions a.channel-link svg{display:block!important;width:30px!important;height:30px!important;flex:0 0 30px!important;padding:5px!important;border-radius:8px!important;background:#fff!important;fill:currentColor!important;stroke:none!important}
+.socials .social-actions a.youtube-channel svg{color:#e62117!important;fill:#e62117!important}
+.socials .social-actions a.whatsapp-channel svg{color:#168b57!important;fill:#168b57!important}
+.socials .social-actions a.telegram-channel svg{color:#269bd6!important;fill:#269bd6!important}
