@@ -512,6 +512,7 @@
   const cardsContainer = document.querySelector('#deckCards');
   const cloneContainer = document.querySelector('#deckClones');
   const allCards = [...cardsContainer.querySelectorAll('.deck-card')];
+  let visibleDeckOrder = [...allCards];
   const filterButtons = [...document.querySelectorAll('.filter')];
   const deckSearchInput = document.querySelector('#deckSearch');
   const deckSortSelect = document.querySelector('#deckSort');
@@ -527,7 +528,7 @@
     .trim();
 
   const rebuildClones = () => {
-    cloneContainer.replaceChildren(...allCards.filter((card) => !card.hidden).map((card) => {
+    cloneContainer.replaceChildren(...visibleDeckOrder.filter((card) => !card.hidden).map((card) => {
       const clone = card.cloneNode(true);
       clone.classList.add('deck-card-clone');
       clone.setAttribute('aria-hidden','true');
@@ -590,6 +591,7 @@
       card.hidden = !(categoryMatch && queryMatch);
       if (!card.hidden) visibleCount++;
     });
+    visibleDeckOrder = orderedCards.filter((card) => !card.hidden);
 
     if (deckResults) {
       deckResults.textContent = `يعرض ${visibleCount} من أصل ${allCards.length} رزم`;
@@ -648,7 +650,7 @@
     if (!lastFrame) lastFrame = time;
     const delta = Math.min(40,time - lastFrame);
     lastFrame = time;
-    if (!dragActive && !autoPaused && !carousel.matches(':hover') && !carousel.contains(document.activeElement)) {
+    if (!dragActive && !autoPaused && document.activeElement !== deckSearchInput && document.activeElement !== deckSortSelect && !carousel.matches(':hover') && !carousel.contains(document.activeElement)) {
       const halfWidth = cardsContainer.scrollWidth;
       if (halfWidth > 0) {
         carousel.scrollLeft += delta * .022;
