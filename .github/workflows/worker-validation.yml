@@ -5,6 +5,8 @@ on:
     paths:
       - "automation/cloudflare-worker/**"
       - ".github/workflows/worker-validation.yml"
+      - ".github/workflows/deploy-cloudflare-worker.yml"
+      - ".github/workflows/autonomous-storefront-agent.yml"
   push:
     branches:
       - manki-worker-hardening-v1
@@ -22,6 +24,8 @@ jobs:
           node-version: "22"
       - name: Check Worker JavaScript syntax
         run: node --check automation/cloudflare-worker/src/index.js
+      - name: Parse autonomous workflow YAML
+        run: ruby -e 'require "yaml"; YAML.parse_file(".github/workflows/autonomous-storefront-agent.yml"); puts "PASS: autonomous workflow YAML"'
       - name: Verify required safety controls exist
         run: |
           grep -q "WHERE id = ? AND status = 'queued'" automation/cloudflare-worker/src/index.js
