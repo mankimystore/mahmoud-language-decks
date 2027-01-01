@@ -189,7 +189,7 @@
       if (ankiProgressHint) ankiProgressHint.textContent = 'ولا يهمك؛ البطاقة هتظهر لك مرة ثانية. التكرار جزء من التعلّم.';
     } else if (completed === 0) {
       if (ankiProgressLabel) ankiProgressLabel.textContent = 'تحدي البطاقات الثلاث';
-      if (ankiProgressHint) ankiProgressHint.textContent = 'الإجابة الأولى جاهزة أمامك؛ قيّمها ثم جرّب البطاقة التالية.';
+      if (ankiProgressHint) ankiProgressHint.textContent = 'اضغط «إظهار الإجابة» لعرض الوجه الخلفي للبطاقة.';
     } else if (completed === 1) {
       if (ankiProgressLabel) ankiProgressLabel.textContent = 'رائع! أنهيت أول بطاقة';
       if (ankiProgressHint) ankiProgressHint.textContent = 'بطاقتان فقط وتصل إلى أول إنجاز لك.';
@@ -383,9 +383,6 @@
     if (ankiCardCount) ankiCardCount.textContent = 'البطاقة ' + Math.min(ankiCompleted + 1, 3) + ' من 3';
     updateAnkiProgress();
     resetAnkiFront();
-    // Start each fresh challenge with the first card's answer already revealed.
-    // Subsequent cards return to the normal front, with the optional writing test closed.
-    if (ankiPosition === 0 && ankiCompleted === 0) showAnkiBack(false);
   };
 
   // Preload and decode the small demo set before the user flips cards.
