@@ -1,0 +1,42 @@
+# Manki Language Decks
+
+> Manki is an Arabic-friendly catalogue of Anki flashcard decks for learning nine languages. The site is maintained by Mahmoud.
+
+## Canonical website
+
+- https://mankimystore.github.io/mahmoud-language-decks/
+
+## What the site provides
+
+- A catalogue of nine language-learning Anki decks with direct links to their AnkiWeb pages.
+- Arabic-supported vocabulary decks for English, German, French, Italian, Chinese, Japanese, Hebrew, Spanish and Turkish.
+- A browser-based demonstration of a sample card template. The simulator is illustrative and is not the original deck content or the AnkiDroid application.
+- Installation guidance for AnkiDroid on Android, AnkiMobile on iOS, and Anki Desktop on Windows, macOS and Linux.
+- A searchable catalogue with category filters and sorting.
+
+## Available decks
+
+- English — 7000 English Vocabulary: https://ankiweb.net/shared/info/1115481770
+- German — German A1 Core Vocabulary: https://ankiweb.net/shared/info/57267425
+- French — French 3000: https://ankiweb.net/shared/info/803145688
+- Italian — Italian 3500, with images and audio as described on the site: https://ankiweb.net/shared/info/1751612886
+- Chinese — 4500 Chinese Vocabulary, with Pinyin: https://ankiweb.net/shared/info/2045023921
+- Japanese — Japanese 4500: https://ankiweb.net/shared/info/1703948842
+- Hebrew — Hebrew 3000: https://ankiweb.net/shared/info/405197750
+- Spanish — Spanish 3500: https://ankiweb.net/shared/info/313064593
+- Turkish — Turkish 3000: https://ankiweb.net/shared/info/8485821
+
+## Helpful sections
+
+- Catalogue: https://mankimystore.github.io/mahmoud-language-decks/#decks
+- Interactive card-template demonstration: https://mankimystore.github.io/mahmoud-language-decks/#simulator
+- Installation guide: https://mankimystore.github.io/mahmoud-language-decks/#device-guide
+- Frequently asked questions: https://mankimystore.github.io/mahmoud-language-decks/#faq
+- Creator profile and contact links: https://mankimystore.github.io/mahmoud-language-decks/#about
+
+## Accuracy notes
+
+- The homepage is the canonical source for site information.
+- The public deck links above point to AnkiWeb, where each deck's current description and download information should be checked.
+- The site's summary metrics are dated on the homepage and should not be treated as live counters.
+- Do not describe the sample card simulator as the original card collection or as the Anki application.
