@@ -467,13 +467,14 @@
     if (quizLink) { quizLink.href = deckUrls[id]; quizLink.hidden = false; }
   });
 
+  const carousel = document.querySelector('.deck-carousel');
   const cardsContainer = document.querySelector('#deckCards');
   const cloneContainer = document.querySelector('#deckClones');
   const allCards = [...cardsContainer.querySelectorAll('.deck-card')];
   const filterButtons = [...document.querySelectorAll('.filter')];
   const originalOrder = [...allCards];
   const rebuildClones = () => {
-    cloneContainer.replaceChildren(...allCards.map((card) => {
+    cloneContainer.replaceChildren(...allCards.filter((card) => !card.hidden).map((card) => {
       const clone = card.cloneNode(true);
       clone.classList.add('deck-card-clone');
       clone.setAttribute('aria-hidden','true');
@@ -481,13 +482,29 @@
       return clone;
     }));
   };
+  const updateDepth = () => {
+    if (!carousel) return;
+    const center = carousel.scrollLeft + carousel.clientWidth / 2;
+    const radius = carousel.clientWidth * .78;
+    carousel.querySelectorAll('.deck-card').forEach((card) => {
+      if (card.hidden) return;
+      const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+      const distance = Math.min(1, Math.abs(cardCenter - center) / radius);
+      const scale = 1 - distance * .27;
+      const rotate = (cardCenter < center ? 1 : -1) * distance * 23;
+      const depth = -distance * 190;
+      card.style.transform = `perspective(900px) translateZ(${depth}px) rotateY(${rotate}deg) scale(${scale})`;
+      card.style.opacity = String(1 - distance * .48);
+      card.style.zIndex = String(Math.round((1 - distance) * 10));
+    });
+  };
   const applyFilter = (filter) => {
     filterButtons.forEach((button) => {
       const active = button.dataset.filter === filter;
       button.classList.toggle('active', active);
       button.setAttribute('aria-pressed', String(active));
     });
-    const order = filter === 'popular'
+    const order = filter === 'popular' || filter === 'all'
       ? [...allCards].sort((a,b) => Number(b.dataset.downloads || 0) - Number(a.dataset.downloads || 0))
       : originalOrder;
     order.forEach((card) => cardsContainer.append(card));
@@ -495,10 +512,59 @@
       const groups = (card.dataset.group || '').split(/\s+/);
       card.hidden = filter !== 'all' && filter !== 'popular' && !groups.includes(filter);
     });
+    carousel.scrollLeft = 0;
     rebuildClones();
+    requestAnimationFrame(updateDepth);
   };
-  rebuildClones();
+  applyFilter('all');
   filterButtons.forEach((button) => button.addEventListener('click', () => applyFilter(button.dataset.filter)));
+
+  // Auto-glide through the deck ribbon; pause while the visitor drags or interacts.
+  let dragActive = false, pointerStart = 0, scrollStart = 0, moved = false;
+  let resumeTimer = 0, lastFrame = 0, autoFrame = 0;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pauseAuto = () => { lastFrame = 0; };
+  const resumeAuto = () => {
+    window.clearTimeout(resumeTimer);
+    if (!reducedMotion) resumeTimer = window.setTimeout(() => { lastFrame = 0; }, 1800);
+  };
+  carousel?.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    dragActive = true; moved = false; pointerStart = event.clientX; scrollStart = carousel.scrollLeft;
+    carousel.setPointerCapture(event.pointerId); pauseAuto(); window.clearTimeout(resumeTimer);
+  });
+  carousel?.addEventListener('pointermove', (event) => {
+    if (!dragActive) return;
+    const delta = event.clientX - pointerStart;
+    if (Math.abs(delta) > 4) moved = true;
+    carousel.scrollLeft = scrollStart - delta;
+    updateDepth();
+  });
+  const finishDrag = (event) => {
+    if (!dragActive) return;
+    dragActive = false;
+    if (carousel.hasPointerCapture(event.pointerId)) carousel.releasePointerCapture(event.pointerId);
+    resumeAuto();
+  };
+  carousel?.addEventListener('pointerup', finishDrag);
+  carousel?.addEventListener('pointercancel', finishDrag);
+  carousel?.addEventListener('click', (event) => {
+    if (moved) { event.preventDefault(); event.stopPropagation(); moved = false; }
+  }, true);
+  carousel?.addEventListener('scroll', updateDepth, {passive:true});
+  const autoGlide = (time) => {
+    if (!lastFrame) lastFrame = time;
+    const delta = Math.min(40, time - lastFrame); lastFrame = time;
+    if (!dragActive && !reducedMotion && !carousel.matches(':hover') && !carousel.contains(document.activeElement)) {
+      const halfWidth = cardsContainer.scrollWidth;
+      if (halfWidth > 0) {
+        carousel.scrollLeft += delta * .022;
+        if (carousel.scrollLeft >= halfWidth) carousel.scrollLeft -= halfWidth;
+      }
+    }
+    autoFrame = requestAnimationFrame(autoGlide);
+  };
+  if (carousel) autoFrame = requestAnimationFrame(autoGlide);
 
   const modal = document.querySelector('#sampleModal');
   const modalDialog = modal?.querySelector('.sample-dialog');
