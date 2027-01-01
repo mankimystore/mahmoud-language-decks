@@ -513,28 +513,42 @@
   const cloneContainer = document.querySelector('#deckClones');
   const allCards = [...cardsContainer.querySelectorAll('.deck-card')];
   const filterButtons = [...document.querySelectorAll('.filter')];
-  const originalOrder = [...allCards];
+  const deckSearchInput = document.querySelector('#deckSearch');
+  const deckSortSelect = document.querySelector('#deckSort');
+  const deckResults = document.querySelector('#deckResults');
+  const deckEmptyState = document.querySelector('#deckEmptyState');
+  let activeFilter = 'all';
+
+  const normalizeCatalogText = (value) => String(value || '')
+    .normalize('NFKC')
+    .toLocaleLowerCase()
+    .replace(/[\u064B-\u065F\u0670]/g,'')
+    .replace(/\s+/g,' ')
+    .trim();
+
   const rebuildClones = () => {
     cloneContainer.replaceChildren(...allCards.filter((card) => !card.hidden).map((card) => {
       const clone = card.cloneNode(true);
       clone.classList.add('deck-card-clone');
       clone.setAttribute('aria-hidden','true');
-      clone.querySelectorAll('a,button').forEach((el) => { el.tabIndex = -1; el.setAttribute('aria-hidden','true'); });
+      clone.querySelectorAll('a,button').forEach((el) => {
+        el.tabIndex = -1;
+        el.setAttribute('aria-hidden','true');
+      });
       return clone;
     }));
   };
+
   const updateDepth = () => {
     if (!carousel) return;
     const center = carousel.scrollLeft + carousel.clientWidth / 2;
-    const radius = carousel.clientWidth * .78;
+    const radius = Math.max(1,carousel.clientWidth * .78);
     carousel.querySelectorAll('.deck-card').forEach((card) => {
       if (card.hidden) return;
       const cardRect = card.getBoundingClientRect();
       const carouselRect = carousel.getBoundingClientRect();
       const cardCenter = cardRect.left - carouselRect.left + carousel.scrollLeft + cardRect.width / 2;
       const distance = Math.min(1, Math.abs(cardCenter - center) / radius);
-      // Visible but smooth depth effect: cards face the viewer at center,
-      // then gently recede and angle away toward the edges.
       const scale = 1 - distance * .19;
       const rotate = (cardCenter < center ? 1 : -1) * distance * 13;
       const depth = -distance * 115;
@@ -543,26 +557,58 @@
       card.style.zIndex = String(Math.round((1 - distance) * 10));
     });
   };
-  const applyFilter = (filter) => {
+
+  const applyCatalog = () => {
     filterButtons.forEach((button) => {
-      const active = button.dataset.filter === filter;
-      button.classList.toggle('active', active);
-      button.setAttribute('aria-pressed', String(active));
+      const active = button.dataset.filter === activeFilter;
+      button.classList.toggle('active',active);
+      button.setAttribute('aria-pressed',String(active));
     });
-    const order = filter === 'popular' || filter === 'all'
-      ? [...allCards].sort((a,b) => Number(b.dataset.downloads || 0) - Number(a.dataset.downloads || 0))
-      : originalOrder;
-    order.forEach((card) => cardsContainer.append(card));
+
+    const query = normalizeCatalogText(deckSearchInput?.value || '');
+    const sortMode = deckSortSelect?.value || 'downloads';
+    const orderedCards = [...allCards].sort((a,b) => {
+      if (sortMode === 'name') {
+        const aName = normalizeCatalogText(a.querySelector('h3')?.textContent);
+        const bName = normalizeCatalogText(b.querySelector('h3')?.textContent);
+        return aName.localeCompare(bName);
+      }
+      return Number(b.dataset.downloads || 0) - Number(a.dataset.downloads || 0);
+    });
+
+    orderedCards.forEach((card) => cardsContainer.append(card));
+    let visibleCount = 0;
     allCards.forEach((card) => {
       const groups = (card.dataset.group || '').split(/\s+/);
-      card.hidden = filter !== 'all' && filter !== 'popular' && !groups.includes(filter);
+      const categoryMatch = activeFilter === 'all' || groups.includes(activeFilter);
+      const searchable = normalizeCatalogText(
+        (card.textContent || '') + ' ' +
+        (card.dataset.search || '') + ' ' +
+        (card.querySelector('.lang')?.getAttribute('aria-label') || '')
+      );
+      const queryMatch = !query || searchable.includes(query);
+      card.hidden = !(categoryMatch && queryMatch);
+      if (!card.hidden) visibleCount++;
     });
-    carousel.scrollLeft = 0;
+
+    if (deckResults) {
+      deckResults.textContent = `يعرض ${visibleCount} من أصل ${allCards.length} رزم`;
+    }
+    if (deckEmptyState) deckEmptyState.hidden = visibleCount > 0;
+    if (carousel) carousel.scrollLeft = 0;
     rebuildClones();
     requestAnimationFrame(updateDepth);
   };
-  applyFilter('all');
-  filterButtons.forEach((button) => button.addEventListener('click', () => applyFilter(button.dataset.filter)));
+
+  applyCatalog();
+  filterButtons.forEach((button) => {
+    button.addEventListener('click',() => {
+      activeFilter = button.dataset.filter || 'all';
+      applyCatalog();
+    });
+  });
+  deckSearchInput?.addEventListener('input',applyCatalog);
+  deckSortSelect?.addEventListener('change',applyCatalog);
 
   // Auto-glide through the deck ribbon; pause while the visitor drags or interacts.
   let dragActive = false, pointerStart = 0, scrollStart = 0, moved = false;
@@ -598,9 +644,11 @@
   }, true);
   carousel?.addEventListener('scroll', updateDepth, {passive:true});
   const autoGlide = (time) => {
+    if (document.hidden) { autoFrame = 0; lastFrame = 0; return; }
     if (!lastFrame) lastFrame = time;
-    const delta = Math.min(40, time - lastFrame); lastFrame = time;
-    if (!dragActive && !autoPaused && !reducedMotion && !carousel.matches(':hover') && !carousel.contains(document.activeElement)) {
+    const delta = Math.min(40,time - lastFrame);
+    lastFrame = time;
+    if (!dragActive && !autoPaused && !carousel.matches(':hover') && !carousel.contains(document.activeElement)) {
       const halfWidth = cardsContainer.scrollWidth;
       if (halfWidth > 0) {
         carousel.scrollLeft += delta * .022;
@@ -609,7 +657,16 @@
     }
     autoFrame = requestAnimationFrame(autoGlide);
   };
-  if (carousel) autoFrame = requestAnimationFrame(autoGlide);
+  if (carousel && !reducedMotion) autoFrame = requestAnimationFrame(autoGlide);
+  document.addEventListener('visibilitychange',() => {
+    if (document.hidden) {
+      if (autoFrame) cancelAnimationFrame(autoFrame);
+      autoFrame = 0;
+      lastFrame = 0;
+    } else if (carousel && !reducedMotion && !autoFrame) {
+      autoFrame = requestAnimationFrame(autoGlide);
+    }
+  });
 
   const modal = document.querySelector('#sampleModal');
   const modalDialog = modal?.querySelector('.sample-dialog');
