@@ -244,8 +244,8 @@
     if (ankiBack) ankiBack.hidden = true;
     if (ankiInput) { ankiInput.value = ''; ankiInput.disabled = false; }
     if (ankiSubmit) { ankiSubmit.hidden = false; ankiSubmit.textContent = 'تحقّق من الإجابة ↵'; }
-    if (ankiOptionalTest) ankiOptionalTest.hidden = false;
-    if (ankiToggleTest) { ankiToggleTest.textContent = 'إخفاء اختبار الكتابة'; ankiToggleTest.setAttribute('aria-expanded','true'); }
+    if (ankiOptionalTest) ankiOptionalTest.hidden = true;
+    if (ankiToggleTest) { ankiToggleTest.textContent = 'اختبر نفسك (اختياري)'; ankiToggleTest.setAttribute('aria-expanded','false'); }
     clearAnkiResult();
     ankiReviewActions?.removeAttribute('hidden');
     ankiFinished?.setAttribute('hidden','');
@@ -431,7 +431,7 @@
     ankiOptionalTest.hidden = !ankiOptionalTest.hidden;
     const expanded = !ankiOptionalTest.hidden;
     ankiToggleTest.setAttribute('aria-expanded',String(expanded));
-    ankiToggleTest.textContent = expanded ? 'إخفاء اختبار الكتابة' : 'أظهر اختبار الكتابة';
+    ankiToggleTest.textContent = expanded ? 'إخفاء اختبار الكتابة' : 'اختبر نفسك (اختياري)';
     if (expanded) ankiInput?.focus();
   });
   document.querySelector('#ankiSkipTest')?.addEventListener('click',showAnkiBack);

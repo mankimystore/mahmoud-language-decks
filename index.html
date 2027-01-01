@@ -51,10 +51,10 @@
       <div class="frontContainer" id="ankiFront">
         <div class="wordCard"><div class="wordRow"><div class="word" id="ankiFrontWord">Apple</div></div><div class="anki-pronunciation" id="ankiPronunciation" hidden></div></div>
         <div class="anki-front-options">
-          <button class="anki-optional-test" id="ankiToggleTest" type="button" aria-expanded="true" aria-controls="ankiOptionalTest">إخفاء اختبار الكتابة</button>
+          <button class="anki-optional-test" id="ankiToggleTest" type="button" aria-expanded="false" aria-controls="ankiOptionalTest">اختبر نفسك (اختياري)</button>
           <button class="anki-reveal-skip" id="ankiSkipTest" type="button">اكشف الإجابة بدون كتابة ↓</button>
         </div>
-        <div class="inputCard" id="ankiOptionalTest">
+        <div class="inputCard" id="ankiOptionalTest" hidden>
           <p class="anki-try-prompt">حاول كتابة الكلمة من ذاكرتك. حتى لو أخطأت، ستشاهد التصحيح.</p>
           <input id="answerInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="✍️ اكتب الكلمة التي تراها" aria-label="اكتب الكلمة">
           <div id="result" aria-live="polite"></div>
