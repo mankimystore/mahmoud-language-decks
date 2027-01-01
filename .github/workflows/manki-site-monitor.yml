@@ -1,0 +1,68 @@
+name: Manki Site Monitor
+
+on:
+  schedule:
+    - cron: "15 */6 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "automation/ai-engine/**"
+      - ".github/workflows/manki-site-monitor.yml"
+  push:
+    branches: [main]
+    paths:
+      - "automation/ai-engine/**"
+      - ".github/workflows/manki-site-monitor.yml"
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: manki-site-monitor
+  cancel-in-progress: true
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate AI Worker JavaScript syntax and D1 schema
+        run: |
+          node --check automation/cloudflare-worker/src/index.js
+          node --check automation/ai-engine/site-health-check.mjs
+          python - <<'PY'
+          import sqlite3
+          from pathlib import Path
+          db = sqlite3.connect(":memory:")
+          db.executescript(Path("automation/cloudflare-worker/schema.sql").read_text())
+          tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+          assert {"tasks", "reports", "agent_state"} <= tables, tables
+          print("JavaScript syntax and D1 schema checks passed.")
+          PY
+
+      - name: Run storefront health checks
+        id: health
+        continue-on-error: true
+        env:
+          SITE_URL: https://mankimystore.github.io/mahmoud-language-decks/
+        run: node automation/ai-engine/site-health-check.mjs
+
+      - name: Open an issue for a verified outage
+        if: steps.health.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          title="[Manki Monitor] Storefront availability failure"
+          existing="$(gh issue list --repo "$REPOSITORY" --state open --search 'in:title "[Manki Monitor] Storefront availability failure"' --json number --jq '.[0].number // empty')"
+          if [ -z "$existing" ]; then
+            gh issue create               --repo "$REPOSITORY"               --title "$title"               --body "The scheduled Manki site monitor could not fetch the public storefront. Review the failed workflow run for the timestamp and error details. This issue was created automatically; verify the site before taking action."
+          fi
+
+      - name: Fail workflow when storefront is unavailable
+        if: steps.health.outcome == 'failure'
+        run: exit 1
